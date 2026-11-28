@@ -1,0 +1,11 @@
+SHA-256 lines under experiments/
+
+Run tools/verify_hashes.py from the repository root to check every SHA-256 line in these folders.
+
+130 lines verify against the file as published. Files whose names end in .md are published with .text added, so they display as plain text. The hash covers the bytes as published.
+
+72 lines do not verify, and HASHES_SCRUBBED.txt lists each one. In each case the file as hashed carried a name that is kept off every public page. The published copy has that name removed, or the file is not published. The original files are kept unchanged and can be checked against these lines on request.
+
+One line cannot be checked at all: analyze_zz.py in 2026-10-22-one-neighbour-revival. The file as hashed was not kept.
+
+The OpenTimestamps proofs (.ots) date each hash line, whichever group it falls in.

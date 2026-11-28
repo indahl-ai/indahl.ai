@@ -345,6 +345,10 @@ def block_boot(groups, nboot=NBOOT, seed=SEED):
         n = sum(len(groups[k]) for k in pick); a = sum(sum(1 for o in groups[k] if o == K.ABOVE) for k in pick)
         draws.append(a / n if n else 0.0)
     draws.sort()
+    # 28 Nov 2026 (the referee, FW-060b #33): at 0 of n or n of n every resample is the same, so the percentile interval collapses to "0 to 0".
+    # There the exact Clopper-Pearson bound on the claims is used (0 of 40: 0 to 8.8 percent), which is what a 95 percent interval means.
+    if ab == 0: return 0.0, 0.0, 1 - 0.025 ** (1 / tot)
+    if ab == tot: return 1.0, 0.025 ** (1 / tot), 1.0
     return ab / tot, draws[int(0.025 * nboot)], draws[int(0.975 * nboot) - 1]
 
 def scan_other_types(P):
@@ -481,7 +485,7 @@ def main():
              frame=dict(labs=LABS, window=[FRAME_START, FRAME_END], benchmarks=bstat, labs_with_pages_read=labs_cov),
              headline=dict(field='deus.stated_above_share', share=share, lo=lo, hi=hi, n=four[K.ABOVE], of=len(read), models=len(groups), four=four,
                            cannot_tell_reasons=dict(ct_reasons), cannot_tell_direction={str(k): v for k, v in ct_dir.items()},
-                           interval='95%% percentile interval, bootstrap of whole models, %d draws, seed %d' % (NBOOT, SEED), size_that_matters=None),
+                           interval='95%% percentile interval, bootstrap of whole models, %d draws, seed %d (exact Clopper-Pearson bound when the share is 0 or 1)' % (NBOOT, SEED), size_that_matters=None),
              no_rerun=dict(field='deus.no_rerun_count', count=len(norerun), by_lab_benchmark={'%s | %s' % k: v for k, v in sorted(nr_by.items())},
                            reasons=dict(C.Counter(c['reason'].split(': ', 1)[1].split(' (')[0] for c in norerun)), rerun_is_the_claim=0,
                            rerun_is_the_claim_note='No Epoch internal row is a developer\'s own figure, and the external benchmark (HLE) was dropped, so no row was set aside as the claim repeated.'),

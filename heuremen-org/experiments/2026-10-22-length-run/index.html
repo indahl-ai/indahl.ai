@@ -1,11 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two Readout Instructions</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>measure and measure_2 on One Chip</title>
 <link rel="canonical" href="https://heuremen.org/experiments/2026-10-22-length-run/">
 <meta name="tdm-reservation" content="1">
 <meta name="tdm-policy" content="https://indahl.ai/terms#ai-training">
 <meta name="description" content="Does the phase kick on untouched qubits come once per readout, or does it grow with the length of the readout pulse? This run compares two readout instructions of different length on the same processor.">
 <meta property="og:site_name" content="Heuremen LLC">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Two Readout Instructions">
+<meta property="og:title" content="measure and measure_2 on One Chip">
 <meta property="og:description" content="Does the phase kick on untouched qubits come once per readout, or does it grow with the length of the readout pulse? This run compares two readout instructions of different length on the same processor.">
 <meta property="og:url" content="https://heuremen.org/experiments/2026-10-22-length-run/">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 
 <style>body{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;color:#18202B;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.5}a{color:#0F7173}</style></head><body>
 <p><a href="/">&larr; What&rsquo;s Lost with a Look</a></p>
-<h1>Two readout instructions on one chip, 22 October 2026</h1>
+<h1>measure and measure_2 on one chip, 22 October 2026</h1>
 <p>Does the phase kick on untouched qubits come once per readout, or does it grow with the length of the readout pulse? Each processor has two readout instructions of different length (ibm_kingston 2.180 and 1.380&thinsp;&micro;s, ibm_marrakesh 2.684 and 1.884, ibm_fez 1.660 and 1.340). Each is compared with an idle of exactly its own length, in one job, with the same 39 measured and 117 untouched qubits as the control run. The same job reads the measured qubits&rsquo; own loss against equal idles at both lengths. Plan, circuits, analysis and synthetic test were pushed before any job.</p>
 <p><a href="PLAN_LENGTH.md.text">plan</a> &middot; <a href="run_len.py">run_len.py</a> &middot; <a href="analyze_len.py">analyze_len.py</a> &middot; <a href="synth_len.py">synth_len.py</a> &middot; <a href="synth_len_results.text">synthetic results</a> &middot; <a href="fetch_len.py">fetch_len.py</a> &middot; hashes: <a href="PLAN_LENGTH.sha256.text">plan</a>, <a href="CODE_LENGTH.sha256.text">code</a></p>
 <p>Fired 22 October on the free instance, 5000 shots per circuit: <a href="job_ibm_kingston.json">kingston</a> (job dbd4po1gv2cc738hc370), <a href="job_ibm_marrakesh.json">marrakesh</a> (dbd4pqvi0auc7394mpn0), <a href="job_ibm_fez.json">fez</a> (dbd4pu0c77vs7387cihg), with IBM&rsquo;s calibration at firing saved beside each.</p>

@@ -33,7 +33,7 @@ FAMS = [
       pairs=[('P:A vs PD', 'PA', 'PD', 0), ('P:B vs PD', 'PB', 'PD', 0), ('P:C vs PD', 'PC', 'PD', 0), ('Q:A vs QD', 'QA', 'QD', 0), ('Q:C vs QD', 'QC', 'QD', 0)]),
  dict(chip='ibm_pittsburgh', name='REACH MAP (two sets of 8 single sources)', runs=[1271, 1272, 1273], roles='lookwide_roles_reach_ibm_pittsburgh.json', Ns=LOOK3,
       pairs=[('set 0: S0L vs D', 'S0L', 'D', 1), ('set 1: S1L vs D', 'S1L', 'D', 1)]),
- dict(chip='ibm_pittsburgh', name='MEILONG / STATE-DARK FLOWERS (25 looked)', runs=[1281, 1282, 1283], roles='lookwide_roles_meilong_ibm_pittsburgh.json', Ns=LOOK3,
+ dict(chip='ibm_pittsburgh', name='STATE-DARK FLOWERS (25 looked)', runs=[1281, 1282, 1283], roles='lookwide_roles_statedark_ibm_pittsburgh.json', Ns=LOOK3,
       pairs=[('looked |0>: K vs D0', 'K', 'D0', 1), ('looked |1>: S1 vs D1', 'S1', 'D1', 0), ('looked half-way: SH vs DH', 'SH', 'DH', 0)]),
 ]
 BINS = [('all', lambda d: np.ones(len(d), bool)), ('d<=2', lambda d: d <= 2), ('d=3-4', lambda d: (d >= 3) & (d <= 4)), ('d>=5', lambda d: d >= 5), ('d>=3', lambda d: d >= 3)]

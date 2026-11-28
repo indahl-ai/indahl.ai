@@ -146,6 +146,12 @@ const MEDIA_FIELDS = { name: 200, outlet: 200, email: 200, deadline: 200, questi
 export async function handleMediaInquiry(req, env, render) {
   if (req.method !== 'POST') return render('Please use the form on the media page.', 405);
   if (!env.INDAHL_INQUIRIES) return render('Media inquiries are temporarily unavailable. Please write again shortly.', 503);
+  // 28 Nov 2026 (the designer FW-060b #4): a cross-site auto-submit is refused (browsers send Origin on a form POST), and all media messages
+  // together are capped at 100 a day, so a distributed flood cannot fill the store or the inbox.
+  const og = req.headers.get('origin'); if (og && og !== 'https://indahl.ai') return render('Please use the form on the media page.', 403);
+  { const dk = 'mday:' + new Date().toISOString().slice(0, 10), dn = Number(await env.INDAHL_INQUIRIES.get(dk) || 0);
+    if (dn >= 100) return render('Media inquiries are temporarily unavailable. Please write again tomorrow.', 503);
+    await env.INDAHL_INQUIRIES.put(dk, String(dn + 1), { expirationTtl: 172800 }); }
   let raw;
   try {
     const rd = req.body ? req.body.getReader() : null, parts = []; let n = 0;

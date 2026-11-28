@@ -342,7 +342,7 @@ def apply(PAGES, page, hero_slim, HOME, bb, rows, desks=None):
                       % (E(dslug), E(dslug), E(dname), E(dslug), E(dname), li))   # 22 Nov 2026 (the owner): no timelines about our actions
     # 11 Nov 2026 night (owner: "take off the search box", "back to just desk follows"): no named-thing search on /alerts
     listing = ('<p class="su-h">The desks and divisions you tick</p>' + ''.join(blocks))
-    body = ('<section class="legal"><p>One form for every email from indahl.ai. Every page links here.</p>'
+    body = ('<section class="legal"><p>One form for every email from indahl.ai.</p>'
             '<p>New desks and new data sends one email when a new desk goes live, when a desk '
             'publishes its first value under its change rule, and when a release adds an entry to the changelog.</p>'
             '<p>Desks marked outcome changes send one email when an outcome changes. A change is what the desk&rsquo;s ledger rule counts as one: the outcome '

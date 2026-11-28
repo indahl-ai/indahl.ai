@@ -234,7 +234,7 @@ def follow_page(desk_feeds, cal_desks, names):
     cl = ''.join('<li><a href="/%s">%s</a>: <a href="/%s/calendar.ics">calendar.ics</a></li>' % (s, E(names.get(s, s.upper())), s) for s in cal_desks)
     return ('<section class="legal">'
             '<p>Every way to follow indahl.ai. None of them needs an account.</p>'
-            '<h2 id="email">Email</h2><p>The sign-up form at the foot of every page sends news of new desks and new data, and an email when an outcome changes on the chosen desks. To pick desks, use <a href="/alerts">the email updates page</a>. Every email has a one-click unsubscribe.</p>'
+            '<h2 id="email">Email</h2><p>Each page&rsquo;s footer links to its follow page, where one form sends news of new desks and new data, and an email when an outcome changes on the chosen desks. To pick desks, use <a href="/alerts">the email updates page</a>. Every email has a one-click unsubscribe.</p>'
             '<h2 id="device">Notifications on this device</h2><p>A browser or phone can show a short notification when an outcome changes: the desk, the value before and now, and a link. Press the button to turn it on for every desk, or turn it on for one desk from that desk&rsquo;s page. The browser asks for permission first. On an iPhone or iPad, add indahl.ai to the Home Screen first, then open it from there.</p>'
             + _np_all() +
             '<h2 id="calendar">Calendar</h2><p>One calendar holds the release dates published by the sources behind each desk, each event with a link to the source&rsquo;s own schedule page. Only dates the source states are listed.</p>'

@@ -288,8 +288,12 @@ def apply_main(PAGES, DESKS, packs=None):
         if h and h.get('big'):
             t = rt.get(slug); when = ('Read ' + _when(t) + '.') if t else ('As of ' + _when(D.datetime.strptime(hl['updated'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=D.timezone.utc).timestamp()) + '.')
             oc = (lv.get(slug) or {}).get('reading', {}).get('outcome')
-            snip = ('<p class="indahl-number"><a href="%s%s"><strong>%s</strong></a> %s %s%s Source: <a href="%s%s">%s, Heuremen LLC</a>.</p>'
-                    % (SITE, path, html.escape(h['big']), html.escape(_first_sentence(h['line'])), html.escape(when),
+            # 28 Nov 2026 (the designer FW-060b #32): when the sentence already states the number, bold it in place instead of gluing a second copy
+            # in front ("518 of 4,145 In 518 of 4,145 ..." on 23 desks).
+            _fs = _first_sentence(h['line']); _lk = '<a href="%s%s"><strong>%s</strong></a>' % (SITE, path, html.escape(h['big']))
+            _lead = html.escape(_fs).replace(html.escape(h['big']), _lk, 1) if h['big'] in _fs else _lk + ' ' + html.escape(_fs)
+            snip = ('<p class="indahl-number">%s %s%s Source: <a href="%s%s">%s, Heuremen LLC</a>.</p>'
+                    % (_lead, html.escape(when),
                        (' Outcome: ' + OUT_WORD[oc].lower() + '.') if oc in OUT_WORD else '', SITE, path, html.escape(name)))
             emb = ('<h3>Embed this number</h3><p>Copy this into any page. It links back here and carries no script and no tracking.</p>'
                    '<textarea class="embedcode" readonly rows="4" aria-label="Embed code for the headline number">' + html.escape(snip) + '</textarea>')

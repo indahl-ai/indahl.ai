@@ -185,7 +185,7 @@ python3 -c 'import json; print(json.load(open("../build.json"))["pages_sha256"])
 def policy_body():
     return '''<section class="legal">
 <h2>How to report</h2>
-<p>Use the <a href="/contact">inquiry form</a> and choose Security report as the reason. Tell us what you found, where, and how to see it again. We reply to every report, say when we have fixed it, and tell you before we publish anything about it.</p>
+<p>Use the <a href="/correction">correction form</a>, which is open to anyone with no agreement or work email, and start the message with SECURITY. Tell us what you found, where, and how to see it again. We reply to every report, say when we have fixed it, and tell you before we publish anything about it.</p>
 <h2>Scope</h2>
 <p>In scope: indahl.ai and its pages, feeds, API and forms, heuremen.org, heuremen.com, and the public repositories of Heuremen LLC on GitHub and Hugging Face. Out of scope: denial of service and load tests, social engineering of anyone, physical access, spam, and the services we use (Cloudflare, GitHub, Google, Zenodo), which have their own programs.</p>
 <h2>Good-faith safe harbor</h2>

@@ -690,7 +690,7 @@ async function handle(req, env) {
       }
       if (u.pathname === "/media/inquire") {   // 28 Nov 2026: no-friction media inquiries (inquire.js handleMediaInquiry)
         const escM = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-        return handleMediaInquiry(req, env, (msg, status) => msg === null ? html(INDAHL_PAGES["/media/inquire-ok"], status) : html(INDAHL_PAGES["/inquire-error"].replace("__MSG__", () => escM(msg)), status));
+        return handleMediaInquiry(req, env, (msg, status) => msg === null ? html(INDAHL_PAGES["/media/inquire-ok"], status) : html((INDAHL_PAGES["/media/inquire-error"] || INDAHL_PAGES["/inquire-error"]).replace("__MSG__", () => escM(msg)), status));
       }
       if (u.pathname === "/inquire") {
         const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -713,7 +713,7 @@ async function handle(req, env) {
       if (u.pathname === "/request") return Response.redirect("https://indahl.ai/contact", 301);
       let p = u.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
       if (p.length > 1) p = p.replace(/\/+$/, "");
-      const page = p === "/inquire-ok" || p === "/inquire-error" || p === "/inquiry" ? null : INDAHL_PAGES[p];
+      const page = p === "/inquire-ok" || p === "/inquire-error" || p === "/media/inquire-error" || p === "/inquiry" ? null : INDAHL_PAGES[p];
       return new Response(page || INDAHL_PAGES["/404"], { status: page && p !== "/404" ? 200 : 404, headers: { ...H, "content-type": "text/html; charset=utf-8" } });
     }
     return Response.redirect("https://indahl.ai/", 301);

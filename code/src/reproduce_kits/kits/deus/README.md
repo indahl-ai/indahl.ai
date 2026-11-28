@@ -14,7 +14,7 @@ Needs Python 3.9 or later with none (standard library) (PyPI). It prints one lin
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/deus/live.json served it at the feed stamp 2026-11-22T02:17:38Z, read by us at 2026-11-22T17:10:09Z. The feed bytes had sha256 `23acac122676fb7eceed73bdca95a2f46a1959c33ad0325e0d362a46550fd8db`.
+The headline as the live feed https://indahl.ai/deus/live.json served it at the feed stamp 2026-11-28T13:58:18Z, read by us at 2026-11-28T20:47:11Z. The feed bytes had sha256 `259ea4350804dfb3dfbb3b014e5277c82e42cc8597eda4da251903cb61627213`.
 
 - number: 0 of 40
 - value: 0.0
@@ -35,7 +35,7 @@ The input files are what the desk kept from its reads of the sources, with the t
 
 | File | Bytes | sha256 |
 |---|---|---|
-| summary_deus.json | 52,101 | `c719b86e409e444f760e4a8d67f206641e732cf16c4c0d90ed776a54abd1c4e8` |
+| summary_deus.json | 52,101 | `d8a8325d6c2d212c25eb0c3dff020c65135036f066ff04e88291c9ee7ec60fe5` |
 | PLAN.md | 14,976 | `b80c1d882dfb98dba239b4a6221e545c4bd5b6ac958ec27413322e93e0354cf0` |
 | data/plan_seal.json | 326 | `90c667ac466c27c6df0eb388a60afc94c1df1bfca0aec57cf00a68900fb10672` |
 | claims_text.json | 4,801 | `09c0cd8fc8c0aac713532fc733deea96d79059718e55537978690e516c9da00b` |

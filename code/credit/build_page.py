@@ -101,7 +101,7 @@ body = hl + '''<p class="meta crumb">Division: <a href="/hermes">HERMES</a></p>
 <p class="bench-note">A company with no complaint flagged not timely has a bootstrap interval of zero width. The Wilson interval, which does not draw months, is shown beside it and decides nothing. Under it %d of the below readings in 2025 would read cannot tell and %d cannot tell readings would read above. This column was added after the data. &ldquo;Servicer under contract with Federal Student Aid&rdquo; is the name the database gives, and every one of its rows records an untimely response.</p>
 <h3>Companies read each year</h3>
 %s
-<h3>The three bureaus across all five years</h3>
+<h3>Equifax, Experian and TransUnion across all five years</h3>
 <p>Shown only. Each bureau’s not timely share over the window, against the band the printed figures leave, weighted by that bureau’s complaints in each year.</p>
 %s
 <h3>All other companies pooled</h3>
@@ -111,7 +111,7 @@ body = hl + '''<p class="meta crumb">Division: <a href="/hermes">HERMES</a></p>
 <details><summary>Every company and product family read</summary>
 %s
 </details>
-<h2>How the three credit bureaus closed complaints</h2>
+<h2>How Equifax, Experian and TransUnion closed complaints</h2>
 <p>The database records how each company says it responded. Equifax, Experian and TransUnion are the database’s EQUIFAX, INC., Experian Information Solutions Inc. and TRANSUNION INTERMEDIATE HOLDINGS, INC. This part is descriptive. No stated figure exists for any one company, so there is no reading.</p>
 <h3>The latest complete year</h3>
 %s

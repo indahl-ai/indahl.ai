@@ -73,8 +73,8 @@
     }
   }
   var NOPROG = false;   // 28 Nov 2026 pixel pass: pages with no progress file polled a 404 every 5 s; stop after the first 404
-  function prog() { if (!SLUG || NOPROG) return; fetch('/progress/' + SLUG + '.json', { cache: 'no-store' }).then(function (r) { if (r.status === 404) { NOPROG = true; return null; } return r.json(); }).then(function (p) { PROG = p && p.desk ? p : null; paint(); }).catch(function () {}); }
-  function act() { fetch('/activity.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { ACT = d; paint(); }).catch(function () {}); }
+  function prog() { if (!SLUG || NOPROG || !ACT || !((ACT.live || {})[SLUG] || (ACT.read || {})[SLUG])) return;   /* 28 Nov 2026: only desks the activity list marks live or reading have a progress file */ fetch('/progress/' + SLUG + '.json', { cache: 'no-store' }).then(function (r) { if (r.status === 404) { NOPROG = true; return null; } return r.json(); }).then(function (p) { PROG = p && p.desk ? p : null; paint(); }).catch(function () {}); }
+  function act() { fetch('/activity.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { var first = !ACT; ACT = d; paint(); if (first) prog(); }).catch(function () {}); }
   run(); setInterval(run, 60000); setInterval(tick, 30000);
-  if (SLUG && !/\.|^$/.test(SLUG)) { act(); prog(); setInterval(act, 60000); setInterval(prog, 5000); setInterval(paint, 1000); }
+  if (SLUG && !/\.|^$/.test(SLUG)) { act(); setInterval(act, 60000); setInterval(prog, 5000); setInterval(paint, 1000); }
 })();

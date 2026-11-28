@@ -43,7 +43,7 @@ def render(rows, auto_period, sources, summ):
     by = {(r['platform'], r['period'], r['measure']): r for r in rows}
     o = []
     o.append('<section id="social-dsa">')
-    o.append('<h2>Two filings, one platform</h2>')
+    o.append('<h2>Transparency report against the DSA database</h2>')
     o.append('<p>Each very large online platform in the EU states its content moderation counts twice. Its transparency report gives totals for each half-year in a template the European Commission fixed. Its statements of reasons go one by one into the Commission’s DSA Transparency Database. We read the report’s figures against the count of the same platform’s statements for the same half-year, and print where the two agree as well as where they differ. YouTube, Google Maps and Google Play report their ads moderation in separate files, so their main rows leave out statements flagged as ads, and their ads are read on rows of their own.</p>')
     o.append('<p>Two of the four checks committed with the plan failed. Under the plan as committed every row would read cannot tell. We located both failures before reading the comparisons and replaced the checks in dated addenda. The readings below use those addenda, and every rule set after the data is labelled on its row.</p>')
     import datetime as _D
@@ -102,7 +102,7 @@ def render(rows, auto_period, sources, summ):
             o.append('<tr><td>%s</td><td>%s</td><td>%.1f%%</td><td>%.1f%% [%.1f%%, %.1f%%]</td><td>%+.1f [%+.1f, %+.1f]</td>%s</tr>' % (E(p), PLAB[per], r['stated_share'] * 100, r['delivered_share'] * 100, r['delivered_share_lo'] * 100, r['delivered_share_hi'] * 100, r['diff_points'], r['diff_lo_points'], r['diff_hi_points'], oc_cell(r)))
     o.append('</tbody></table></div>')
     # second reading A
-    o.append('<h3>The two automation fields inside the database</h3>')
+    o.append('<h3>Automated decision and automated detection, in the database</h3>')
     o.append('<p>Each statement carries two automation fields: whether the decision was fully, partially or not automated, and whether the content was detected by automated means. The shares below are for statements submitted from January to June 2026, with ads statements on rows of their own for YouTube, Google Maps and Google Play. No platform states a figure for these, so no outcome is given. Shares by month are in the data file.</p>')
     o.append('<div class="scroll"><table class="mtx"><thead><tr><th>Platform</th><th>Statements</th><th>Fully automated decision</th><th>Partially automated</th><th>Not automated</th><th>Automated detection</th><th>Fully automated decision, no automated detection</th></tr></thead><tbody>')
     ap = {(a['platform'], a['period']): a for a in auto_period}
@@ -128,7 +128,7 @@ def render(rows, auto_period, sources, summ):
     # label-split rows (Addendum 6.7)
     labs = [r for r in rows if r.get('measure') == 'label_split']
     if labs:
-        o.append('<h3>Splits the two filings label differently</h3>')
+        o.append('<h3>Splits the report and the database label differently</h3>')
         o.append('<p>On these splits one half reads above and the other below, for the same platform and half-year. The two filings put the same decisions on different sides of the split, so neither half is read on its own. This reading was set after the data and carries no outcome.</p>')
         o.append('<div class="scroll"><table class="mtx"><thead><tr><th>Platform</th><th>Half-year</th><th>Split</th><th>First half, database over report</th><th>Second half, database over report</th></tr></thead><tbody>')
         for r in sorted(labs, key=lambda x: (ORDER.index(x['platform']) if x['platform'] in ORDER else 99, x['period'], x['split'])):

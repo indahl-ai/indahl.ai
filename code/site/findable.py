@@ -290,11 +290,14 @@ def apply_main(PAGES, DESKS, packs=None):
             oc = (lv.get(slug) or {}).get('reading', {}).get('outcome')
             # 28 Nov 2026 (the designer FW-060b #32): when the sentence already states the number, bold it in place instead of gluing a second copy
             # in front ("518 of 4,145 In 518 of 4,145 ..." on 23 desks).
-            _fs = _first_sentence(h['line']); _lk = '<a href="%s%s"><strong>%s</strong></a>' % (SITE, path, html.escape(h['big']))
+            # 28 Nov 2026 (the referee, FW-060 round 3): the embed carries the HEADLINE sentence the page prints under the bold number (h['reading']),
+            # not the full reading (h['line']), and no outcome word: the ledger's outcome belongs to the full reading (AIRQ "above" sat beside a
+            # headline whose corrected reading is below). Built from the same headline sentence as the page, the two cannot drift.
+            _fs = _first_sentence(h.get('reading') or h['line']); _lk = '<a href="%s%s"><strong>%s</strong></a>' % (SITE, path, html.escape(h['big']))
+            # the same pairing the page prints: the bold number, then its headline sentence (bolded in place when the sentence repeats it)
             _lead = html.escape(_fs).replace(html.escape(h['big']), _lk, 1) if h['big'] in _fs else _lk + ' ' + html.escape(_fs)
-            snip = ('<p class="indahl-number">%s %s%s Source: <a href="%s%s">%s, Heuremen LLC</a>.</p>'
-                    % (_lead, html.escape(when),
-                       (' Outcome: ' + OUT_WORD[oc].lower() + '.') if oc in OUT_WORD else '', SITE, path, html.escape(name)))
+            snip = ('<p class="indahl-number">%s %s Source: <a href="%s%s">%s, Heuremen LLC</a>.</p>'
+                    % (_lead, html.escape(when), SITE, path, html.escape(name)))
             emb = ('<h3>Embed this number</h3><p>Copy this into any page. It links back here and carries no script and no tracking.</p>'
                    '<textarea class="embedcode" readonly rows="4" aria-label="Embed code for the headline number">' + html.escape(snip) + '</textarea>')
         if not bits and not emb: continue

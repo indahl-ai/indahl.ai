@@ -50,9 +50,10 @@ def main():
         print('inquiry_bell: ' + why); return 1
     if st.get('fail'): ring('inquiry bell: cleared, the inquiry store reads again'); st['fail'] = None
     rung = set(st.get('rung', []))
-    new = [n for n in sorted(names) if n.split(':', 1)[0] in ('inq', 'corr', 'notify-failed') and n not in rung]
+    new = [n for n in sorted(names) if n.split(':', 1)[0] in ('inq', 'corr', 'media', 'notify-failed') and n not in rung]
     for n in new:
         if n.startswith('inq:'): ring('NEW INQUIRY: %s %s (no personal data)' % (SITE, n[4:14]))
+        elif n.startswith('media:'): ring('NEW MEDIA INQUIRY: %s %s (no personal data; promised: acknowledged within one business day)' % (SITE, n[6:16]))   # 28 Nov 2026: the /media form
         elif n.startswith('corr:'): ring('NEW CORRECTION REQUEST: %s %s (no personal data)' % (SITE, n.split(':')[1][:10]))
         else: ring('INQUIRY MAIL FAILED: %s %s (stored; read with indahl-ai/inquiries.py)' % (SITE, n.split(':', 2)[2][:10] if n.count(':') >= 2 else '?'))
         rung.add(n)

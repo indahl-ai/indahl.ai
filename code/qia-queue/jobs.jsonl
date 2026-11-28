@@ -2059,3 +2059,4 @@
 {"id": "dc5i3ols2omc738gqa40", "backend": "ibm_kingston", "created": "2026-11-28T18:48:02.980567Z", "wait_s": 1.884861}
 {"id": "dc5i3oeq4uuc73aaauog", "backend": "ibm_fez", "created": "2026-11-28T18:48:01.465565Z", "wait_s": 1.731579}
 {"id": "dc5i3nthdvas73br6r60", "backend": "ibm_chicago", "created": "2026-11-28T18:47:59.878629Z", "wait_s": 1.40231}
+{"id": "dc5gbrdhdvas73br4a6g", "backend": "ibm_boston", "created": "2026-11-28T16:48:45.493382Z", "wait_s": 9142.210585}

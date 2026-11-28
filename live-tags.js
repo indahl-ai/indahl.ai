@@ -72,7 +72,8 @@
       s.className = 'livestrip lsp-wait' + (cyc && el >= 2 * cyc ? ' lsp-late' : '');
     }
   }
-  function prog() { if (!SLUG) return; fetch('/progress/' + SLUG + '.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (p) { PROG = p && p.desk ? p : null; paint(); }).catch(function () {}); }
+  var NOPROG = false;   // 28 Nov 2026 pixel pass: pages with no progress file polled a 404 every 5 s; stop after the first 404
+  function prog() { if (!SLUG || NOPROG) return; fetch('/progress/' + SLUG + '.json', { cache: 'no-store' }).then(function (r) { if (r.status === 404) { NOPROG = true; return null; } return r.json(); }).then(function (p) { PROG = p && p.desk ? p : null; paint(); }).catch(function () {}); }
   function act() { fetch('/activity.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) { ACT = d; paint(); }).catch(function () {}); }
   run(); setInterval(run, 60000); setInterval(tick, 30000);
   if (SLUG && !/\.|^$/.test(SLUG)) { act(); prog(); setInterval(act, 60000); setInterval(prog, 5000); setInterval(paint, 1000); }

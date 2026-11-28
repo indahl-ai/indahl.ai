@@ -707,7 +707,7 @@ def apply(PAGES):
             d = d.replace('The comparison above needs no rerun.</p>', 'The comparison above needs no rerun. The desk headlines are covered by the kits below.</p>', 1)
         j = d.rfind('</section>')
         if j > 0: d = d[:j] + table_html() + d[j:]
-        PAGES['/reproduce'] = d.replace('</head>', CSS + '</head>', 1)
+        PAGES['/reproduce'] = d   # 28 Nov 2026: CSS moved into build_site.py's shared style.css; an inline <style> here came after the sweep and the CSP blocked it
     for s in list(SPECS) + list(NOKIT):
         p = '/' + s
         if p not in PAGES or '<main class="wrap">' not in PAGES[p]: continue

@@ -70,7 +70,7 @@
    "record": "Two-qubit gate error on the chain’s edges",
    "chip": "kingston, fez, marrakesh",
    "ibm_doc": "“The reported properties come from calibration procedures that typically run about once a day. Superconducting qubits, however, can drift on shorter timescales.”",
-   "shows": "Stated: kingston 0.00103 to 0.00247 on 9 edges, mean 0.00165 · fez 0.00165 to 0.00292 · marrakesh 0.00161 to 0.00452. Measured on the same edges minutes before each main job, and that figure drives the correction. No measured-to-stated ratio is printed: the benchmark behind it may read high, and a known-answer test has not settled it."
+   "shows": "Stated: kingston 0.00103 to 0.00247 on 9 edges, mean 0.00165 · fez 0.00165 to 0.00292 · marrakesh 0.00161 to 0.00452. Measured on the same edges minutes before each main job, and that figure drives the correction. No measured-to-stated ratio is printed while the benchmark is rechecked."
   },
   {
    "n": 5,
@@ -103,5 +103,6 @@
    "how": "For spin dynamics the gain is the decay correction itself."
   }
  ],
- "method": "Method: the client’s own 10-qubit spin chain, 20 time steps, layout and shots, run twice on each processor as four interleaved copies, 19 November 2026. Their arm reads values raw. Ours corrects each value for gate decay, using gate error measured on the chain in the same session. Error is the mean absolute gap to the exact answer over steps 2 to 20. Intervals are 99 % paired, run 1. Job records for every run: quantumidleaudit.com/demo-simulation."
+ "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s own 10-qubit spin chain, 20 time steps, layout and shots, run twice on each processor as four interleaved copies, 19 November 2026. Their arm reads values raw. Ours corrects each value for gate decay, using gate error measured on the chain in the same session. Error is the mean absolute gap to the exact answer over steps 2 to 20. Intervals are 99 % paired, run 1. Job records for every run: quantumidleaudit.com/demo-simulation.",
+ "sample": "Sample report. Built from Heuremen’s own demonstration runs on its IBM account. No client data."
 }

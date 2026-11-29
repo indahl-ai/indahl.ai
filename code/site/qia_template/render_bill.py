@@ -22,6 +22,16 @@ BANNED = BANNED_PRIVATE + [r'\bphi\b', r'golden', r'Specialist', r'[Dd]arkwave',
           r'prepared by', r'\bAI\b', r'Claude', r'SHA-?256', r'\bhash\b', r'\$\s?\d', r'\bUSD\b', r'invoice total']
 
 
+def withdrawn_hits(text):
+    """29 Nov 2026 (the owner): refuse withdrawn claims; quoted corrections are allowed."""
+    import os, re as _re
+    f = os.path.expanduser('~/forge/ledger/withdrawn_claims.txt')
+    if not os.path.exists(f): return []
+    pats = [l.split(' | ')[0].strip() for l in open(f) if l.strip() and not l.startswith('#')]
+    bare = _re.sub(r'earlier version said[^“]{0,40}“[^”]*”', '', text)
+    return [p for p in pats if p in bare]
+
+
 def lint(text, where):
     """Return a list of house-style problems in one cell of text."""
     errs = []
@@ -59,7 +69,7 @@ def body(d, fx_pt, fx_break=False, rn_break=False):
            '<div class="case" style="margin-top:-8px"><div style="font:600 13pt/1.2 Cinzel,serif;letter-spacing:.12em;'
            f'color:var(--ink)">{d["case"]}</div>',
            f'<div class="meta" style="font-size:9.5pt;color:var(--ink-mid);margin-top:4px">{d["date"]} · '
-           f'{", ".join(d["chips"])}</div></div>', '']
+           f'{", ".join(d["chips"])}</div>' + (f'<div class="meta" style="font-size:9pt;font-weight:600;color:var(--ink);margin-top:3px">{d["sample"]}</div>' if d.get('sample') else '') + '</div>', '']
     dev = d['deviations']
     out.append(f'<h2>{L["dev_title"]}</h2>')
     out.append('<table class="dev">' + COLS)
@@ -113,6 +123,9 @@ def main(path):
             for q in re.findall(r'“([^”]+)”', r.get('ibm_doc', '') or ''):
                 if q.strip() not in _ok and d.get('case') != 'QIA-2026-001':
                     errs.append(f'{s_} #{r["n"]} ibm_doc: quoted IBM text not on IBM_QUOTES.txt: {q[:60]}')
+    import json as _j
+    for _w in withdrawn_hits(_j.dumps(d, ensure_ascii=False)):
+        errs.append(f'withdrawn claim (ledger/withdrawn_claims.txt): {_w}')
     if errs:
         print('REFUSED, fix the data file:'); [print('  -', e) for e in errs]; sys.exit(1)
     # 2. build, shrinking only the effects table until the footer shares page 2

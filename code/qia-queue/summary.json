@@ -1,11 +1,11 @@
 {
- "updated": "29 Nov 15:56 UTC",
- "reads_held": 37594,
+ "updated": "29 Nov 18:56 UTC",
+ "reads_held": 37699,
  "processors": [
   {
    "backend": "ibm_boston",
    "pending": 0,
-   "change_24h": 0,
+   "change_24h": -9,
    "our_jobs": 20,
    "our_median_wait": "1 s",
    "our_longest_wait": "2 min",
@@ -16,32 +16,10 @@
   {
    "backend": "ibm_chicago",
    "pending": 0,
-   "change_24h": -6,
+   "change_24h": 0,
    "our_jobs": 20,
    "our_median_wait": "1 s",
    "our_longest_wait": "15 min",
-   "our_queued_now": 0,
-   "our_oldest_queued": null,
-   "outcome": "COMMITTED"
-  },
-  {
-   "backend": "ibm_fez",
-   "pending": 0,
-   "change_24h": -2,
-   "our_jobs": 20,
-   "our_median_wait": "1 s",
-   "our_longest_wait": "8 min",
-   "our_queued_now": 0,
-   "our_oldest_queued": null,
-   "outcome": "COMMITTED"
-  },
-  {
-   "backend": "ibm_kingston",
-   "pending": 0,
-   "change_24h": -5,
-   "our_jobs": 20,
-   "our_median_wait": "2 s",
-   "our_longest_wait": "3 min",
    "our_queued_now": 0,
    "our_oldest_queued": null,
    "outcome": "COMMITTED"
@@ -53,6 +31,28 @@
    "our_jobs": 20,
    "our_median_wait": "1 s",
    "our_longest_wait": "7 min",
+   "our_queued_now": 0,
+   "our_oldest_queued": null,
+   "outcome": "COMMITTED"
+  },
+  {
+   "backend": "ibm_fez",
+   "pending": 1,
+   "change_24h": 1,
+   "our_jobs": 20,
+   "our_median_wait": "1 s",
+   "our_longest_wait": "8 min",
+   "our_queued_now": 0,
+   "our_oldest_queued": null,
+   "outcome": "COMMITTED"
+  },
+  {
+   "backend": "ibm_kingston",
+   "pending": 2,
+   "change_24h": 2,
+   "our_jobs": 20,
+   "our_median_wait": "1 s",
+   "our_longest_wait": "3 min",
    "our_queued_now": 0,
    "our_oldest_queued": null,
    "outcome": "COMMITTED"
@@ -70,13 +70,13 @@
   },
   {
    "backend": "ibm_phoenix",
-   "pending": 136,
-   "change_24h": 82,
-   "our_jobs": 20,
+   "pending": 134,
+   "change_24h": -186,
+   "our_jobs": 19,
    "our_median_wait": "1 s",
    "our_longest_wait": "63 min",
    "our_queued_now": 1,
-   "our_oldest_queued": "10.1 h",
+   "our_oldest_queued": "13.1 h",
    "outcome": "COMMITTED"
   }
  ]

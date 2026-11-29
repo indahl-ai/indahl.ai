@@ -120,5 +120,6 @@
    "how": "On marrakesh the fade moved within a day, so it is measured on the day of the run."
   }
  ],
- "method": "Method: the client’s own fidelity kernel, compiled at the client’s default, run as the self-score (a point scored against itself, exact value 1) at 8, 16, 24, 32 and 40 qubits, 12 points x 4 copies x 250 shots per size, plus all-0 and all-1 readout on the layout qubits. One job per processor, run twice, 19 November 2026. IBM’s automatic changes were off and read back. Intervals are 99 %. Job records for every run: quantumidleaudit.com/demo-ai."
+ "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s own fidelity kernel, compiled at the client’s default, run as the self-score (a point scored against itself, exact value 1) at 8, 16, 24, 32 and 40 qubits, 12 points x 4 copies x 250 shots per size, plus all-0 and all-1 readout on the layout qubits. One job per processor, run twice, 19 November 2026. IBM’s automatic changes were off and read back. Intervals are 99 %. Job records for every run: quantumidleaudit.com/demo-ai.",
+ "sample": "Sample report. Built from Heuremen’s own demonstration runs on its IBM account. No client data."
 }

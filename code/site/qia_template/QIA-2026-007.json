@@ -1,0 +1,124 @@
+{
+ "case": "QIA-2026-007",
+ "date": "Calibrated run report · machine learning kernels · run 19 November 2026 (UTC) · issued 29 November 2026",
+ "chips": [
+  "ibm_kingston",
+  "ibm_fez",
+  "ibm_marrakesh"
+ ],
+ "labels": {
+  "dev_title": "Result: the plan from IBM’s record against the chip",
+  "dev_cols": [
+   "#",
+   "Measure",
+   "Chip",
+   "Plan from IBM’s record",
+   "Measured on the chip [99 % interval where given]"
+  ],
+  "states": "Exact self-score",
+  "rn_title": "Figures the run depended on",
+  "rn_cols": [
+   "#",
+   "Figure",
+   "Chip",
+   "IBM’s stated figure",
+   "What was measured that day"
+  ],
+  "fx_title": "What changed",
+  "fx_cols": [
+   "#",
+   "Change",
+   "Source",
+   "Applied, and what it did"
+  ]
+ },
+ "deviations": [
+  {
+   "n": 1,
+   "figure": "Self-score at 40 qubits, and the shots it costs",
+   "ibm_states": "1 at any size",
+   "chip": "kingston; runs 1 and 2",
+   "ibm_doc": "0.005 (decoherence reading) to 0.257 (gate-only reading)",
+   "delivered": "Self-score 0.079 (run 1) · 0.074 (run 2). Shot bill 3.60x (run 1) · 3.84x (run 2).",
+   "deviation": "BELOW the gate-only reading. ABOVE the decoherence reading.",
+   "how": "The record brackets the real fade, but too widely to plan a run on. At 40 qubits the two readings are 50 times apart."
+  },
+  {
+   "n": 2,
+   "figure": "Self-score at 40 qubits, and the shots it costs",
+   "ibm_states": "1 at any size",
+   "chip": "fez; runs 1 and 2",
+   "ibm_doc": "Shot plan built on IBM’s published gate and readout errors",
+   "delivered": "Self-score 0.034 (run 1) · 0.028 (run 2). Shot bill 5.20x (run 1) · 6.48x (run 2).",
+   "deviation": "BELOW the reading from IBM’s record in both runs",
+   "how": "The run needs 5.20x and 6.48x the shots the plan from the record sets aside."
+  },
+  {
+   "n": 3,
+   "figure": "Self-score at 40 qubits, and the shots it costs",
+   "ibm_states": "1 at any size",
+   "chip": "marrakesh; runs 1 and 2",
+   "ibm_doc": "Shot plan built on IBM’s published gate and readout errors",
+   "delivered": "Self-score 0.012 (run 1) · 0.011 (run 2). Shot bill 10.99x (run 1) · 12.35x (run 2).",
+   "deviation": "BELOW the reading from IBM’s record in both runs",
+   "how": "The fade also moved within a day: at 8 qubits it went from 0.736 to 0.691, outside run 1’s 99 % interval (0.726 to 0.747)."
+  },
+  {
+   "n": 4,
+   "figure": "Self-score at 8, 16, 24, 32 and 40 qubits, run 1",
+   "ibm_states": "1 at any size",
+   "chip": "kingston, fez, marrakesh",
+   "ibm_doc": "Readout times gate fade, written from the live record before the run",
+   "delivered": "kingston 0.788, 0.489, 0.240, 0.117, 0.079 · fez 0.768, 0.448, 0.200, 0.057, 0.034 · marrakesh 0.736, 0.334, 0.092, 0.046, 0.012",
+   "deviation": "BELOW at every size on every chip, in both runs (30 of 30)",
+   "how": "Shot bill at 8 qubits 1.06x, 1.05x and 1.04x. At 40 qubits 3.60x, 5.20x and 10.99x. The fade repeated in direction at every size on every chip in run 2."
+  }
+ ],
+ "record_notes": [
+  {
+   "n": 5,
+   "record": "Readout on the client’s layout qubits, one-way: reads a 0 as a 1",
+   "chip": "kingston; q55",
+   "ibm_doc": "0.0010",
+   "shows": "Measured 0.0075 (run 1) and 0.0140 (run 2). Layout qubits flagged worse than the record: 11 (run 1) and 15 (run 2)."
+  },
+  {
+   "n": 6,
+   "record": "Readout on the client’s layout qubits, one-way: reads a 0 as a 1",
+   "chip": "fez; q144",
+   "ibm_doc": "A figure stated as zero",
+   "shows": "Measured 0.0050 (run 1) and 0.0095 (run 2). Layout qubits flagged worse than the record: 5 (run 1) and 4 (run 2)."
+  },
+  {
+   "n": 7,
+   "record": "Readout on the client’s layout qubits, one-way: reads a 0 as a 1",
+   "chip": "marrakesh; q63",
+   "ibm_doc": "0.0010, about one time in 1,000",
+   "shows": "Measured 0.0515 (run 1) and 0.0510 (run 2): about one time in 20, in both runs. Layout qubits flagged worse than the record: 19 (run 1) and 18 (run 2)."
+  }
+ ],
+ "effects": [
+  {
+   "n": 8,
+   "effect": "Nothing in the client’s circuit",
+   "ibm_states": "The client’s own sizes and layout",
+   "delivered": "One short job reads the fade the chip actually delivers at the client’s own sizes, on the client’s own layout.",
+   "how": "About 20 seconds per chip. Charged run time of the audit jobs, from IBM’s job records: 20, 20 and 21 seconds."
+  },
+  {
+   "n": 9,
+   "effect": "Shots priced from the measured fade instead of from the record",
+   "ibm_states": "A plan built on IBM’s published gate and readout errors",
+   "delivered": "The shot bill is the shots a kernel entry needs for the same precision, as a multiple of that plan, computed as (S/A)(1−AK)/(1−SK) at a kernel value K = 0.5.",
+   "how": "That form was settled after the data. The form written before the run, (S/A)², overstates the bill and would have printed a larger number."
+  },
+  {
+   "n": 10,
+   "effect": "Against the reading written from IBM’s record before the run",
+   "ibm_states": "Readout times gate fade, from the live record",
+   "delivered": "BELOW at every size on every chip, in both runs (30 of 30). Against the gate-only reading: BELOW. Against the all-decoherence reading: ABOVE. Both bounds are printed.",
+   "how": "On marrakesh the fade moved within a day, so it is measured on the day of the run."
+  }
+ ],
+ "method": "Method: the client’s own fidelity kernel, compiled at the client’s default, run as the self-score (a point scored against itself, exact value 1) at 8, 16, 24, 32 and 40 qubits, 12 points x 4 copies x 250 shots per size, plus all-0 and all-1 readout on the layout qubits. One job per processor, run twice, 19 November 2026. IBM’s automatic changes were off and read back. Intervals are 99 %. Job records for every run: quantumidleaudit.com/demo-ai."
+}

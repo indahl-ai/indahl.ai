@@ -1,6 +1,6 @@
 {
  "case": "QIA-2026-002",
- "date": "Calibrated run report · option pricing · run 19 November 2026 · issued 20 November 2026",
+ "date": "Calibrated run report · option pricing · run 19 November 2026 (UTC) · issued 20 November 2026",
  "chips": [
   "ibm_fez",
   "ibm_marrakesh",
@@ -79,7 +79,7 @@
    "n": 5,
    "record": "Two-qubit gate error on the run’s two pairs",
    "chip": "fez; pairs 51–58 and 58–71",
-   "ibm_doc": "“The QPU-reported properties are updated once a day, but the system may drift faster than the time between updates.”",
+   "ibm_doc": "“The reported properties come from calibration procedures that typically run about once a day. Superconducting qubits, however, can drift on shorter timescales.”",
    "shows": "Stated 0.00414 and 0.0025. Measured 0.003 to 0.00345 and 0.00172 to 0.00203: 0.69 to 0.83 times the stated figure. The record was off in the other direction."
   },
   {

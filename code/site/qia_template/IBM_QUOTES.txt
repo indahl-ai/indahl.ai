@@ -1,0 +1,3 @@
+# Verified IBM quotations allowed inside “ ” on a QIA report. One per line, exact text without the marks, followed by " | " and the page it was read on and when.
+The reported properties come from calibration procedures that typically run about once a day. Superconducting qubits, however, can drift on shorter timescales. | https://quantum.cloud.ibm.com/docs/en/tutorials/real-time-benchmarking-for-qubit-selection (read 29 Nov 2026)
+The reported properties come from calibration procedures that typically run about once a day. | https://quantum.cloud.ibm.com/docs/en/tutorials/real-time-benchmarking-for-qubit-selection (read 29 Nov 2026, first sentence of the line above)

@@ -1,0 +1,117 @@
+{
+ "case": "QIA-2026-006",
+ "date": "Calibrated run report · error correction · run 19 November 2026 (UTC) · issued 29 November 2026",
+ "chips": [
+  "ibm_kingston",
+  "ibm_fez",
+  "ibm_marrakesh"
+ ],
+ "labels": {
+  "dev_title": "Result: their run against ours",
+  "dev_cols": [
+   "#",
+   "Measure",
+   "Chip",
+   "Their run (the client’s own default compile)",
+   "Ours, calibrated [99 % interval of the difference]"
+  ],
+  "states": "Better",
+  "rn_title": "Figures the run depended on",
+  "rn_cols": [
+   "#",
+   "Figure",
+   "Chip",
+   "IBM’s own documentation",
+   "What we measured that day"
+  ],
+  "fx_title": "What we changed",
+  "fx_cols": [
+   "#",
+   "Change",
+   "Source",
+   "Applied, and what it did"
+  ]
+ },
+ "deviations": [
+  {
+   "n": 1,
+   "figure": "Logical error per round, fitted across 1 to 4 rounds, 16 copies",
+   "ibm_states": "lower",
+   "chip": "kingston; runs 1 and 2",
+   "ibm_doc": "0.173 (run 1) · 0.177 (run 2)",
+   "delivered": "0.105 (run 1) · 0.108 (run 2)",
+   "deviation": "1.64x and 1.65x lower. BELOW in both runs",
+   "how": "Calibrated minus client per round: −0.074 to −0.061 (run 1), −0.079 to −0.060 (run 2)."
+  },
+  {
+   "n": 2,
+   "figure": "Logical error per round, fitted across 1 to 4 rounds, 16 copies",
+   "ibm_states": "lower",
+   "chip": "fez; runs 1 and 2",
+   "ibm_doc": "0.226 (run 1) · 0.186 (run 2)",
+   "delivered": "0.129 (run 1) · 0.102 (run 2)",
+   "deviation": "1.74x and 1.83x lower. BELOW in both runs",
+   "how": "Calibrated minus client per round: −0.114 to −0.078 (run 1), −0.096 to −0.073 (run 2)."
+  },
+  {
+   "n": 3,
+   "figure": "Logical error per round, fitted across 1 to 4 rounds, 16 copies",
+   "ibm_states": "lower",
+   "chip": "marrakesh; runs 1 and 2",
+   "ibm_doc": "0.284 (run 1) · run 2 per-round rate not printed",
+   "delivered": "0.175 (run 1) · lower at 2, 3 and 4 rounds in run 2",
+   "deviation": "1.62x lower in run 1. BELOW",
+   "how": "Calibrated minus client per round, run 1: −0.131 to −0.087. Run 2 came after IBM recalibrated: calibrated 0.337 vs client 0.370 at 2 rounds, 0.407 vs 0.473 at 3, 0.382 vs 0.486 at 4. The client arm read worse that day, so its size is not comparable to run 1."
+  },
+  {
+   "n": 4,
+   "figure": "Logical error at each round count, 1, 2, 3 and 4 rounds, run 1",
+   "ibm_states": "lower",
+   "chip": "kingston, fez, marrakesh",
+   "ibm_doc": "kingston 0.172 · 0.204 · 0.416 · 0.378 · fez 0.204 · 0.332 · 0.452 · 0.437 · marrakesh 0.247 · 0.245 · 0.455 · 0.471",
+   "delivered": "kingston 0.113 · 0.176 · 0.236 · 0.312 · fez 0.158 · 0.245 · 0.360 · 0.345 · marrakesh 0.175 · 0.206 · 0.334 · 0.406",
+   "deviation": "Lower at every round count on all three chips. BELOW",
+   "how": "At each round count both arms run the identical compiled circuit on the same qubits. Run 2 on kingston and fez read lower at every round count again."
+  }
+ ],
+ "record_notes": [
+  {
+   "n": 5,
+   "record": "Phase turn a mid-circuit readout puts on each waiting data qubit",
+   "chip": "kingston and fez; surface-code pilot, 19 Nov",
+   "ibm_doc": "No field for it in the calibration record",
+   "shows": "Stated: nothing. Measured per readout on the data-holding qubits: median −8.49° on kingston (largest q125 −169.45°, q127 +128.83°) and −17.37° on fez. In a surface code that turn is an error in every round."
+  },
+  {
+   "n": 6,
+   "record": "Readout error on the patch qubits",
+   "chip": "kingston; surface-code pilot, 19 Nov",
+   "ibm_doc": "One symmetric readout error per qubit",
+   "shows": "q126 stated 0.0020, measured P(0|1) 0.0162: 8.3 times the stated figure. q105 4.5 times, q107 3.3 times, q87 2.8 times."
+  }
+ ],
+ "effects": [
+  {
+   "n": 7,
+   "effect": "A rotation on every data qubit after every mid-circuit readout",
+   "ibm_states": "The turn measured in an earlier job, on the exact qubits that hold each data qubit after each readout",
+   "delivered": "Applied in software: no pulse, no time, no gate added to the client’s circuit. The compiled circuit, qubits and shots are the client’s, unchanged.",
+   "how": "Both arms run the identical compiled circuit on the same qubits, read by the same decoder with uniform weights."
+  },
+  {
+   "n": 8,
+   "effect": "Against the client’s own default compile",
+   "ibm_states": "The client’s circuit and chip, decoded the same way in both arms",
+   "delivered": "Run 1: BELOW (fewer failures) per round and at every round count on all three chips. Run 2: BELOW on kingston and fez.",
+   "how": "The result is relative: on the client’s own circuit and chip, the correction cuts failures per round about 1.6 to 1.8 times."
+  },
+  {
+   "n": 9,
+   "effect": "A control the correction should not move: the Z checks",
+   "ibm_states": "Margin set before the run, ±0.002",
+   "delivered": "Moved by at most 0.003. Its interval was wider than the margin, so its word is CANNOT_TELL, on every chip in both runs.",
+   "how": "The rotation commutes with the Z checks, so only the X checks can read it."
+  }
+ ],
+ "method": "Method: the client’s own distance-3 surface-code patch, X-basis memory, held for 1 to 4 rounds, each round count compiled once by the client’s default compile, run twice on each processor as 16 interleaved copies of 2,000 shots per arm per round count, 19 November 2026. Their arm runs the compiled circuit as is. The calibrated arm adds the rotation, from the turn measured in an earlier calibration job. One decoder, exact minimum-weight matching with uniform weights, reads both arms. Logical error per round is fitted across 1 to 4 rounds per copy. Intervals are 99 % paired intervals over the copies. Job records for every run: quantumidleaudit.com/demo-error-correction."
+}

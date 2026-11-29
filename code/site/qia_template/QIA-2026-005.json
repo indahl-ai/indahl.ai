@@ -1,0 +1,107 @@
+{
+ "case": "QIA-2026-005",
+ "date": "Calibrated run report · spin dynamics · run 19 November 2026 (UTC) · issued 29 November 2026",
+ "chips": [
+  "ibm_kingston",
+  "ibm_fez",
+  "ibm_marrakesh"
+ ],
+ "labels": {
+  "dev_title": "Result: their run against ours",
+  "dev_cols": [
+   "#",
+   "Measure",
+   "Chip",
+   "Their run (values read raw)",
+   "Ours, calibrated [99 % interval of the difference]"
+  ],
+  "states": "Against",
+  "rn_title": "Figures the run depended on",
+  "rn_cols": [
+   "#",
+   "Figure",
+   "Chip",
+   "IBM’s own documentation",
+   "What we measured that day"
+  ],
+  "fx_title": "What we changed",
+  "fx_cols": [
+   "#",
+   "Change",
+   "Source",
+   "Applied, and what it did"
+  ]
+ },
+ "deviations": [
+  {
+   "n": 1,
+   "figure": "Error against the exact answer, mean over steps 2 to 20, four copies",
+   "ibm_states": "the exact neighbor correlation at each step",
+   "chip": "kingston, runs 1 and 2",
+   "ibm_doc": "0.065 (run 1) · 0.064 (run 2)",
+   "delivered": "0.020 (run 1) · 0.025 (run 2)",
+   "deviation": "3.2x closer in run 1, and closer in both runs",
+   "how": "BELOW (closer to exact) in both runs. Ours minus theirs, run 1: −0.0491 to −0.0406."
+  },
+  {
+   "n": 2,
+   "figure": "Error against the exact answer, mean over steps 2 to 20, four copies",
+   "ibm_states": "the exact neighbor correlation at each step",
+   "chip": "fez, runs 1 and 2",
+   "ibm_doc": "0.076 (run 1) · 0.076 (run 2)",
+   "delivered": "0.022 (run 1) · 0.021 (run 2)",
+   "deviation": "3.5x closer in run 1, and closer in both runs",
+   "how": "BELOW (closer to exact) in both runs. Ours minus theirs, run 1: −0.0576 to −0.0510."
+  },
+  {
+   "n": 3,
+   "figure": "Error against the exact answer, mean over steps 2 to 20, four copies",
+   "ibm_states": "the exact neighbor correlation at each step",
+   "chip": "marrakesh, runs 1 and 2",
+   "ibm_doc": "0.102 (run 1) · 0.103 (run 2)",
+   "delivered": "0.027 (run 1) · 0.077 (run 2)",
+   "deviation": "3.8x closer in run 1 and 1.3 times closer in run 2",
+   "how": "BELOW (closer to exact) in both runs. Ours minus theirs, run 1: −0.0949 to −0.0557."
+  }
+ ],
+ "record_notes": [
+  {
+   "n": 4,
+   "record": "Two-qubit gate error on the chain’s edges",
+   "chip": "kingston, fez, marrakesh",
+   "ibm_doc": "“The reported properties come from calibration procedures that typically run about once a day. Superconducting qubits, however, can drift on shorter timescales.”",
+   "shows": "Stated: kingston 0.00103 to 0.00247 on 9 edges, mean 0.00165 · fez 0.00165 to 0.00292 · marrakesh 0.00161 to 0.00452. Measured on the same edges minutes before each main job, and that figure drives the correction. No measured-to-stated ratio is printed: the benchmark behind it may read high, and a known-answer test has not settled it."
+  },
+  {
+   "n": 5,
+   "record": "Static coupling between neighbors on the chain",
+   "chip": "kingston, 9 chain edges",
+   "ibm_doc": "Record stamped 18 November 2026 (Eastern)",
+   "shows": "Listed 3.86 to 7.20 kHz. Measured 1.25 to 5.85 kHz, lower than listed on 9 of 9 edges."
+  }
+ ],
+ "effects": [
+  {
+   "n": 6,
+   "effect": "A decay correction on every value",
+   "ibm_states": "Gate error measured on the chain that day",
+   "delivered": "Gate error makes every value decay toward zero as the steps go on. Each value is corrected for that decay. Applied in the analysis only. The circuit, layout and shots are the client’s, unchanged.",
+   "how": "Both arms read the same shots, so the gap is the correction, not luck of the draw. Calibrated against the client: BELOW (closer to exact) on all three chips, in both runs."
+  },
+  {
+   "n": 7,
+   "effect": "One exponent per chip",
+   "ibm_states": "Each chip’s earlier job",
+   "delivered": "kingston 0.18, from an earlier independent run. fez and marrakesh from each chip’s own pilot. Frozen before the run. Nothing was fitted on these shots.",
+   "how": "The same frozen exponents served both runs, with a fresh gate measurement and fresh shots each time."
+  },
+  {
+   "n": 8,
+   "effect": "Against a client who already corrects with IBM’s stated gate error",
+   "ibm_states": "The same correction, at the stated figure",
+   "delivered": "Not compared. The measured-to-stated gate ratio is withdrawn and being rechecked.",
+   "how": "For spin dynamics the gain is the decay correction itself."
+  }
+ ],
+ "method": "Method: the client’s own 10-qubit spin chain, 20 time steps, layout and shots, run twice on each processor as four interleaved copies, 19 November 2026. Their arm reads values raw. Ours corrects each value for gate decay, using gate error measured on the chain in the same session. Error is the mean absolute gap to the exact answer over steps 2 to 20. Intervals are 99 % paired, run 1. Job records for every run: quantumidleaudit.com/demo-simulation."
+}

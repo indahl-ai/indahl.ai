@@ -1,0 +1,117 @@
+{
+ "case": "QIA-2026-003",
+ "date": "Calibrated run report · molecular energy · run 19 November 2026 (UTC) · issued 29 November 2026",
+ "chips": [
+  "ibm_kingston",
+  "ibm_fez",
+  "ibm_marrakesh"
+ ],
+ "labels": {
+  "dev_title": "Result: their run against ours",
+  "dev_cols": [
+   "#",
+   "Measure",
+   "Chip",
+   "Their run (bits taken as read)",
+   "Ours, calibrated"
+  ],
+  "states": "Exact energy",
+  "rn_title": "Figures the run depended on",
+  "rn_cols": [
+   "#",
+   "Figure",
+   "Chip",
+   "IBM’s live record",
+   "What we measured that day"
+  ],
+  "fx_title": "What we changed",
+  "fx_cols": [
+   "#",
+   "Change",
+   "Source",
+   "Applied, and what it did"
+  ]
+ },
+ "deviations": [
+  {
+   "n": 1,
+   "figure": "Energy error, in mHa, six copies per chip",
+   "ibm_states": "−1.85728 Ha",
+   "chip": "kingston; runs 1 and 2",
+   "ibm_doc": "12.8 (run 1) · 12.8 (run 2)",
+   "delivered": "3.5 (run 1) · 2.6 (run 2)",
+   "deviation": "3.6x lower in run 1. CONSISTENT in run 1, BELOW in run 2",
+   "how": "Ours lower in both runs. The run 1 gap, 9.3 mHa, sits inside the 10 mHa margin set before the run, so the word there is CONSISTENT. Run 2 is BELOW."
+  },
+  {
+   "n": 2,
+   "figure": "Energy error, in mHa, six copies per chip",
+   "ibm_states": "−1.85728 Ha",
+   "chip": "fez; runs 1 and 2",
+   "ibm_doc": "14.8 (run 1) · 15.3 (run 2)",
+   "delivered": "0.9 (run 1) · 2.9 (run 2)",
+   "deviation": "More than 5x lower in run 1. BELOW in both runs",
+   "how": "Ours lower in both runs."
+  },
+  {
+   "n": 3,
+   "figure": "Energy error, in mHa, six copies per chip",
+   "ibm_states": "−1.85728 Ha",
+   "chip": "marrakesh; runs 1 and 2",
+   "ibm_doc": "17.8 (run 1) · 17.0 (run 2)",
+   "delivered": "4.6 (run 1) · 2.2 (run 2)",
+   "deviation": "3.9x lower in run 1. BELOW in both runs",
+   "how": "Ours lower in both runs."
+  },
+  {
+   "n": 4,
+   "figure": "Share of shots with all five phase bits right",
+   "ibm_states": "−1.85728 Ha",
+   "chip": "kingston, fez, marrakesh",
+   "ibm_doc": "Run 1: kingston 0.764 · fez 0.715 · marrakesh 0.652",
+   "delivered": "Run 1: kingston 0.836 · fez 0.819 · marrakesh 0.746. Run 2: 0.852 · 0.788 · 0.788",
+   "deviation": "BELOW on shots with a wrong bit, on all three chips in both runs",
+   "how": "Energy error and the share of bits right agree in direction on every chip."
+  }
+ ],
+ "record_notes": [
+  {
+   "n": 5,
+   "record": "Readout error on the read qubit q55",
+   "chip": "kingston; the client’s layout",
+   "ibm_doc": "Stated q55 0.0044 (IBM’s average of both flips), live record of 18 November (Eastern)",
+   "shows": "q55 read a 0 as a 1 at 0.016 (run 1) and 0.011 (run 2) against a record of 0.0044."
+  },
+  {
+   "n": 6,
+   "record": "Two-qubit gate error on the circuit’s two edges",
+   "chip": "kingston, fez, marrakesh",
+   "ibm_doc": "kingston 0.00098 and 0.00129 · fez 0.00182 and 0.00167 · marrakesh 0.00156 and 0.00184",
+   "shows": "Measured by benchmark on the same two edges before each main job and used in the correction (item 7). Like IBM’s stated figure, the fit counts the single-qubit layer with the gate."
+  }
+ ],
+ "effects": [
+  {
+   "n": 7,
+   "effect": "Each phase bit weighted by measured gate error",
+   "ibm_states": "Gate error measured on the two edges before the run",
+   "delivered": "Applied in the analysis only, with that day’s readout table. Nothing is added to the client’s circuit.",
+   "how": "The circuit is almost all two-qubit gates, so gate error sets how often each bit comes out right. Both corrections share one readout table, so the gap between them is the gate error alone."
+  },
+  {
+   "n": 8,
+   "effect": "A readout fix alone",
+   "ibm_states": "The same day’s readout table, with no gate correction",
+   "delivered": "The client’s 12.8, 14.8 and 17.8 came down to 8.1, 9.0 and 13.6 in run 1. Ours went to 3.5, 0.9 and 4.6.",
+   "how": "Ours lower than the readout fix on every chip in both runs."
+  },
+  {
+   "n": 9,
+   "effect": "Against a client who already corrects with IBM’s stated gate error",
+   "ibm_states": "The same correction, at the stated figure",
+   "delivered": "Ours 1 to 5 mHa lower on every chip in both runs. That gap sits inside the 10 mHa margin set before the run, so the word there is CONSISTENT.",
+   "how": "The share of shots with every bit right is not compared here: the measured gate figure comes from a benchmark fit that reads high, and a larger correction can score better on that count without being more accurate."
+  }
+ ],
+ "method": "Method: the client’s own phase-estimation circuit for the hydrogen molecule, five phase bits read mid-circuit with feedforward, IBM’s default layout, run twice on each processor as six copies, 19 November 2026. Both arms read the same shots. Their arm takes the bits as read. Ours corrects each bit with gate error measured on the circuit’s two edges and that day’s readout table, both taken before the main job. Error is the absolute gap to the exact energy, −1.85728 Ha. The margin set before the run is 10 mHa. Job records for every run: quantumidleaudit.com/demo-chemistry."
+}

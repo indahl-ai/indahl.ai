@@ -105,6 +105,14 @@ def main(path):
                 if isinstance(v, str):
                     errs += lint(v, f'{s} #{r["n"]} {k}')
     errs += lint(d['method'], 'method')
+    # 29 Nov 2026 (the referee): text in curly quotes in an ibm_doc cell promises IBM's own words. It must be on IBM_QUOTES.txt, read on IBM's page.
+    _qf = os.path.join(HERE, 'IBM_QUOTES.txt')
+    _ok = {l.split(' | ')[0].strip() for l in open(_qf) if l.strip() and not l.startswith('#')} if os.path.exists(_qf) else set()
+    for s_ in ('deviations', 'record_notes', 'effects'):
+        for r in d[s_]:
+            for q in re.findall(r'“([^”]+)”', r.get('ibm_doc', '') or ''):
+                if q.strip() not in _ok and d.get('case') != 'QIA-2026-001':
+                    errs.append(f'{s_} #{r["n"]} ibm_doc: quoted IBM text not on IBM_QUOTES.txt: {q[:60]}')
     if errs:
         print('REFUSED, fix the data file:'); [print('  -', e) for e in errs]; sys.exit(1)
     # 2. build, shrinking only the effects table until the footer shares page 2

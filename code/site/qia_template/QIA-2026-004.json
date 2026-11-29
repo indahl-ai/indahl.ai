@@ -1,0 +1,124 @@
+{
+ "case": "QIA-2026-004",
+ "date": "Calibrated run report · logistics optimization · run 19 November 2026 (UTC) · issued 29 November 2026",
+ "chips": [
+  "ibm_kingston",
+  "ibm_fez",
+  "ibm_marrakesh"
+ ],
+ "labels": {
+  "dev_title": "Result: their run against ours",
+  "dev_cols": [
+   "#",
+   "Measure",
+   "Chip",
+   "Their run (counts read raw)",
+   "Ours, calibrated"
+  ],
+  "states": "Reference",
+  "rn_title": "Figures the run depended on",
+  "rn_cols": [
+   "#",
+   "Figure",
+   "Chip",
+   "IBM’s own documentation",
+   "What we measured that day"
+  ],
+  "fx_title": "What we changed",
+  "fx_cols": [
+   "#",
+   "Change",
+   "Source",
+   "Applied, and what it did"
+  ]
+ },
+ "deviations": [
+  {
+   "n": 1,
+   "figure": "Approximation ratio, measured cut over noiseless cut, 12 copies",
+   "ibm_states": "the noiseless one-layer cut, higher is better",
+   "chip": "kingston; runs 1 and 2",
+   "ibm_doc": "0.9691 (run 1) · 0.9689 (run 2)",
+   "delivered": "0.9836 (run 1) · 0.9834 (run 2)",
+   "deviation": "ABOVE in both runs: ours higher",
+   "how": "Ours minus theirs, run 1: +0.0145."
+  },
+  {
+   "n": 2,
+   "figure": "Approximation ratio, measured cut over noiseless cut, 12 copies",
+   "ibm_states": "the noiseless one-layer cut, higher is better",
+   "chip": "fez; runs 1 and 2",
+   "ibm_doc": "0.9585 (run 1) · 0.9564 (run 2)",
+   "delivered": "0.9763 (run 1) · 0.9776 (run 2)",
+   "deviation": "ABOVE in both runs: ours higher",
+   "how": "Ours minus theirs, run 1: +0.0178."
+  },
+  {
+   "n": 3,
+   "figure": "Approximation ratio, measured cut over noiseless cut, 12 copies",
+   "ibm_states": "the noiseless one-layer cut, higher is better",
+   "chip": "marrakesh; runs 1 and 2",
+   "ibm_doc": "0.9580 (run 1) · 0.9334 (run 2)",
+   "delivered": "0.9781 (run 1) · 0.9536 (run 2)",
+   "deviation": "ABOVE in both runs: ours higher",
+   "how": "Ours minus theirs, run 1: +0.0201. The whole chip read about 0.025 lower in run 2. The ordering held."
+  },
+  {
+   "n": 4,
+   "figure": "Gap between the measured cut and the noiseless cut",
+   "ibm_states": "the noiseless one-layer cut",
+   "chip": "kingston, fez, marrakesh",
+   "ibm_doc": "The client’s raw cut, as in rows 1 to 3",
+   "delivered": "Shrank 1.75 to 1.92 times in run 1 and 1.4 to 1.95 times in run 2",
+   "deviation": "The calibrated cut sits closer to the noiseless cut on every chip, in both runs",
+   "how": "The calibrated figure is the cut estimated after correction, not a single schedule the chip returned. The noiseless one-layer QAOA answer itself reaches 0.725 of the exact max cut."
+  }
+ ],
+ "record_notes": [
+  {
+   "n": 5,
+   "record": "Two-qubit gate error, stated per coupler",
+   "chip": "kingston; pairs 105–106 and 105–117",
+   "ibm_doc": "“The reported properties come from calibration procedures that typically run about once a day. Superconducting qubits, however, can drift on shorter timescales.”",
+   "shows": "Measured the same day on these two pairs, in the finance run. No measured-to-stated ratio is printed while a known-answer test settles the benchmark. No pair on the client’s layout is stated above 5 %, so all 111 edges were kept."
+  },
+  {
+   "n": 6,
+   "record": "Couplers the record states above 5 % gate error",
+   "chip": "fez; pairs 63–64, 71–72, 72–73, 102–103, 147–148, 148–149",
+   "ibm_doc": "—",
+   "shows": "Every edge whose light cone holds one of these pairs was dropped from every arm by a rule set before the run: 19 of 111 edges, 92 kept."
+  },
+  {
+   "n": 7,
+   "record": "Couplers the record states above 5 % gate error",
+   "chip": "marrakesh; pairs 40–41, 60–61, 61–76, 81–82, 82–83, 95–99",
+   "ibm_doc": "—",
+   "shows": "Dropped from every arm by the same rule: 14 of 111 edges, 97 kept."
+  }
+ ],
+ "effects": [
+  {
+   "n": 8,
+   "effect": "The cut rescaled for gate error",
+   "ibm_states": "Gate error measured on the client’s own layout before the run, with the gates in the same layers as the client’s circuit",
+   "delivered": "The measured cut shrinks with gate error, and how much depends on the error of each coupler. The cut is rescaled by the shrink that measured error predicts. Applied in the analysis only.",
+   "how": "Calibrated against the client: ABOVE (higher ratio) on all three chips, in both runs."
+  },
+  {
+   "n": 9,
+   "effect": "What the client’s circuit keeps",
+   "ibm_states": "The client’s graph, layout, angles and shots",
+   "delivered": "Unchanged. One short calibration job before the run and zero extra shots in the client’s circuit. Readout is not corrected in any arm.",
+   "how": "All three readings come from the same shots, so the gap is the correction, not luck of the draw."
+  },
+  {
+   "n": 10,
+   "effect": "Against a client who already corrects with IBM’s stated gate error",
+   "ibm_states": "The same rescale, at the stated figure",
+   "delivered": "Not scored on this report. The comparison is being rechecked before it is printed.",
+   "how": "The measurement runs gates in layers, which IBM notes reads higher than its isolated figure. With readout uncorrected in every arm, a larger correction can score higher without being more accurate. The gains against the default run above are unchanged."
+  }
+ ],
+ "method": "Method: the client’s max-cut problem on each chip’s own coupler map over its first 100 qubits (111 edges), one QAOA layer, IBM’s default layout, run twice on each processor as 12 copies of 10,000 shots, 19 November 2026. Their arm reads counts raw. Ours rescales the cut by the shrink predicted from gate error measured on the client’s layout before the run. Readout is not corrected in any arm. Intervals are 99 %, paired by copy, with the measurement’s own fit error added. Job records for every run: quantumidleaudit.com/demo-optimization."
+}

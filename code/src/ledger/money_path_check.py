@@ -192,6 +192,18 @@ def main():
     else: fail('quantumidleaudit.com/check-a-qubit answered %s or lacks the qubit form (the overview button points here)' % _st)
     _st, _ct, _bd = get('/')
     if _st == 200 and b'href="/check-a-qubit"' not in _bd: fail('the QIA overview no longer links /check-a-qubit')
+    # 29 Nov 2026 (owner: the check endpoint is part of the demo): /check-api is an overview button; its keyless replay must queue a job.
+    if _st == 200 and b'href="/check-api"' not in _bd: fail('the QIA overview no longer links /check-api')
+    _st, _ct, _bd = get('/check-api')
+    if _st == 200 and b'id="api-form"' in _bd and b'/check_api.js' in _bd: ok('quantumidleaudit.com/check-api page carries the replay form')
+    else: fail('quantumidleaudit.com/check-api answered %s or lacks the replay form (the overview button points here)' % _st)
+    try:
+        _rq = urllib.request.Request(SITE + '/api/check', data=b'{"op":"replay","family":"heron_r2"}', method='POST',
+                                     headers={'content-type': 'application/json', 'User-Agent': 'money-path-check'})
+        _rb = json.loads(urllib.request.urlopen(_rq, timeout=60).read().decode('utf-8', 'replace'))
+        if _rb.get('id'): ok('keyless replay through /api/check queued job %s' % _rb['id'])
+        else: fail('keyless replay through /api/check returned no job id: %s' % str(_rb)[:120])
+    except Exception as _e: fail('keyless replay through /api/check failed: %s' % str(_e)[:120])
     # 23 Nov 2026 (the referee review M1): Check a run left quantumidleaudit.com; its place is "Check a qubit live" (qubit.js POSTs /qubit, which the
     # qia-site worker forwards to qia_measured at indahl.ai/mcp). The old functional run (functional() below) tested a page that no longer exists.
     try:

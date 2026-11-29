@@ -37,21 +37,21 @@
    "record": "T1 dates",
    "chip": "marrakesh, record stamped 21 Oct 22:11 EDT",
    "shows": "one T1 value dated 14 Sep (895 h earlier); 14 of 154 dated more than 24 h earlier",
-   "ibm_doc": "“The QPU-reported properties are updated once a day, but the system may drift faster than the time between updates.” (IBM, real-time benchmarking tutorial)"
+   "ibm_doc": "“The reported properties come from calibration procedures that typically run about once a day.” (IBM, real-time benchmarking tutorial)"
   },
   {
    "n": 4,
    "record": "T1 and T2 dates",
    "chip": "kingston, records stamped 26 to 28 Sep",
    "shows": "one T2 value dated 2,332 h (97 days) earlier; 4 to 6 of 155 T1 values over 24 h old",
-   "ibm_doc": "“The QPU-reported properties are updated once a day, but the system may drift faster than the time between updates.” (IBM, real-time benchmarking tutorial)"
+   "ibm_doc": "“The reported properties come from calibration procedures that typically run about once a day.” (IBM, real-time benchmarking tutorial)"
   },
   {
    "n": 5,
    "record": "T1 and T2 dates",
    "chip": "marrakesh, records stamped 26 to 28 Sep",
    "shows": "9 to 10 of 154 T1 values over 24 h old, oldest 340 h (14 days); one T2 value 734 h (31 days) old",
-   "ibm_doc": "“The QPU-reported properties are updated once a day, but the system may drift faster than the time between updates.” (IBM, real-time benchmarking tutorial)"
+   "ibm_doc": "“The reported properties come from calibration procedures that typically run about once a day.” (IBM, real-time benchmarking tutorial)"
   },
   {
    "n": 6,
@@ -79,7 +79,7 @@
    "record": "Readout error between cycles",
    "chip": "fez / kingston / marrakesh",
    "shows": "per-qubit values change by a median 20 % (fez), 16 to 30 % (kingston), 29 to 62 % (marrakesh) between consecutive cycles 2 to 15 h apart (October records), and 24 to 27 % (fez), 26 to 27 % (kingston), 35 to 36 % (marrakesh) between daily September records 12 to 28 h apart; IBM’s counts are multiples of 1/4096 (4096 shots per state), where sampling alone would give about 9 / 10 / 8 %; marrakesh’s records of 22 and 23 Oct are multiples of 1/1024 (1024 shots), where sampling alone gives about twice that",
-   "ibm_doc": "“The QPU-reported properties are updated once a day, but the system may drift faster than the time between updates.” (IBM, real-time benchmarking tutorial)"
+   "ibm_doc": "“The reported properties come from calibration procedures that typically run about once a day.” (IBM, real-time benchmarking tutorial)"
   },
   {
    "n": 10,

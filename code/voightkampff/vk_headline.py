@@ -9,5 +9,5 @@ def headline(S):
          % (c['ABOVE'], c['BELOW'], c['CONSISTENT'], c['CANNOT_TELL'], reasons))
     s += ('%d more pairings returned no per-item output, and %d detectors have no independent test with released data. ' % (f['nothing_returned'], f['no_test']))
     if S.get('req13', {}).get('line'): s += 'Beside the pairings: ' + S['req13']['line'] + ' '
-    s += S['label'] + '.'
+    pass   # 28 Nov 2026 (owner): the run label prints under the headline, not in it
     return big, s

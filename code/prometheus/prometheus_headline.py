@@ -15,5 +15,5 @@ def headline(S):
         s = ('Where the NIFC wildfire outlook rated a Predictive Services Area above normal for its first month, from %s to %s, the area had more large fires '
              'than its usual count in %s percent of %d area-months, with a 95%% interval of %s to %s percent. Read against more than half, it is %s.'
              % (i0, i1, pc(h['value']), h['psa_months'], pc(h['lo']), pc(h['hi']), W(h)))
-    s += ' ' + ' '.join(S['labels']) if S.get('labels') else ''
+    # 28 Nov 2026 (owner): run labels print under the headline, not in it
     return h['display'], s

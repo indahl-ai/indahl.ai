@@ -12,5 +12,5 @@ def headline(S):
          % (n, ' and '.join(names) if len(names) <= 2 else ', '.join(names[:-1]) + ' and ' + names[-1], ', '.join(parts[:-1]) + ' and ' + parts[-1]))
     lo = min(x['share'] for x in sh if x['share'] is not None); hi = max(x['share'] for x in sh if x['share'] is not None)
     s += 'Beside it, the share of each breed’s own dogs on the stated side runs from %s to %s percent%s. ' % (pc(lo), pc(hi), ', so in every statement some dogs of the breed sit on the other side' if hi < 1 else '')
-    s += '%d statements map to no factor and are counted apart. Owner-reported behavior. %s' % (A['unmappable_count'], S['label'])
+    s += '%d statements map to no factor and are counted apart. Owner-reported behavior.' % A['unmappable_count']
     return '%d of %d' % (o['CONSISTENT'], n), s

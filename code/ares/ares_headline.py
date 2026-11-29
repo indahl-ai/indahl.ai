@@ -21,6 +21,6 @@ def headline(S):
              'Share %s percent, 95 percent interval %s to %s percent. One tracker only: UCDP %s, GDELT %s.'
              % ('{:,}'.format(h['n']), '{:,}'.format(h['of']), mname(w0), mname(w1), pc(h['value']), pc(h['lo']), pc(h['hi']),
                 '{:,}'.format(c['ucdp_only']), '{:,}'.format(c['gdelt_only'])))
-    s += ' ' + S['labels'][0] + '.' if S.get('labels') else ''
+    # 28 Nov 2026 (owner): run labels print under the headline, not in it
     big = '%s of %s' % ('{:,}'.format(h['n']), '{:,}'.format(h['of'])) if h['value'] is not None else 'none'   # the ledger row reads n of of (live_headlines show n_of)
     return big, s

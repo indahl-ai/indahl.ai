@@ -14,5 +14,5 @@ def headline(S):
     if f['CANNOT_TELL']:
         s += ' Of the cannot tell, %s have the stated score above the rerun interval and %s below it, with a setup field unnamed or different.' % (n(d.get('above', 0)), n(d.get('below', 0)))
     s += ' %s more stated scores in the frame have no independent rerun.' % n(nr)
-    s += ' ' + ' '.join(S.get('label') or [])
+    pass   # 28 Nov 2026 (owner): run labels (PRELIMINARY ...) print on the page's own line under the headline, never inside it
     return big, s

@@ -119,7 +119,7 @@ def page(path, title, desc, body):
 <main>{body}</main>
 <footer class="qfoot"><div class="wrap">
 <p class="fl"><a href="{I}/qia">QIA on indahl.ai</a><a href="{CONTACT}">Inquiries</a><a href="{I}/conflict-of-interest">Conflict of interest</a><a href="{I}/terms">Terms</a><a href="{I}/privacy">Privacy</a></p>
-<p class="fs">Quantum Idle Audit &middot; A division of Heuremen LLC. &ldquo;We found it.&rdquo;</p>
+<p class="fs">Quantum Idle Audit &middot; A division of Heuremen LLC. <a class="wfi" href="https://heuremen.org">&ldquo;We found it.&rdquo;</a></p>
 <p class="ai">Independent measurement of quantum hardware against the vendor&rsquo;s published calibration. Mutual NDA before any engagement. Nothing published without written consent. Fees are independent of findings. It runs its measurements on IBM Quantum under its own account and is not otherwise affiliated with IBM; IBM and the processor names are trademarks of IBM. &copy; 2026 Heuremen LLC. Retrieval and answering are permitted; use as AI training data is not.</p>
 </div></footer>
 </body></html>

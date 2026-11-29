@@ -3,7 +3,7 @@
   {
    "path": "vk_tick.py",
    "public_copy": "https://github.com/indahl-ai/indahl.ai/blob/main/code/voightkampff/vk_tick.py",
-   "sha256": "e23a29f5aa60d528358ef0f573790fea3b2e19a00dcec1405e8637babbf2e95e"
+   "sha256": "fdaf2c25310580d5739700f46d05d455a6bd00ed772ce49967b16e351b5bb2d5"
   },
   {
    "path": "heuremen_kit.py",
@@ -518,7 +518,7 @@
    "stored_sha256": "386b3617367a4721092140f2086d6a856281b8a3fdd322252d225d2a0c97a40e"
   }
  ],
- "made": "2026-11-22T15:57:30Z",
+ "made": "2026-11-29T02:50:07Z",
  "mode": "fetch",
  "name": "VOIGHT-KAMPFF",
  "reference": [],

@@ -10,8 +10,8 @@ Writes summary_voightkampff.json, data/voightkampff_live.json (the feed, served 
 Outcome rule (PLAN.md sections 4 and 5), delivered relative to stated, on a Wilson 95 percent interval over human texts:
   ceiling c: ABOVE if lo > c, CONSISTENT if hi <= c, else CANNOT_TELL (STRADDLES_EDGE). BELOW is not reachable.
   point p:   ABOVE if lo > p, BELOW if hi < p, CONSISTENT if lo <= p <= hi.
-  A stated figure is read only when it was in force at the test's query date (DATE_UNMATCHED otherwise), only at the maker's own operating point
-  (NO_OPERATING_POINT otherwise), and a reading outside the figure with versions unmatched or unnamed reads CANNOT_TELL (VERSION_UNMATCHED) with the
+  A stated figure is read only when it was in force at the test's query date (NO_INTERVAL_FORMABLE otherwise), only at the maker's own operating point
+  (NO_INTERVAL_FORMABLE otherwise), and a reading outside the figure with versions unmatched or unnamed reads CANNOT_TELL (NO_INTERVAL_FORMABLE) with the
   direction beside it. Nothing returned, refused and held are counted apart. Standard library only."""
 import sys as _cfsys, os as _cfos
 try:   # 22 Nov 2026: one shared Cloudflare part (lib/cf.py: kv token, rings on failure)

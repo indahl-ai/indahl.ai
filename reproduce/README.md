@@ -39,7 +39,7 @@ reproduce_kits.py is the code that makes the kits and the release gate that reru
 | [SUPPORT](support/) | fetch and verify | `9378e1e83aa28ab04128e4a2e5d34065cb9f8df38764de1fde8949ce23353f87` |
 | [TORNADO](tornado/) | fetch and verify | `81fe3c588bfc98918871070d6b762f3b513b5dc6b840b6ef1b186d73a7b34383` |
 | [TRIALS](trials/) | included | `c0198e3bcf6f733e76fda3767f5eb6d23187cc889a1194cc25803da53363736b` |
-| [VOIGHT-KAMPFF](voightkampff/) | fetch and verify | `7fb742f42ea2e38282e4bce76f5dd947cf1bbeae5443a10d659ac0c1e9e7268b` |
+| [VOIGHT-KAMPFF](voightkampff/) | fetch and verify | `a20e3cd5ca0283b8f9547c4a1c49066dde6fd855d5c9c7f3c24bb38f3c0e84db` |
 | [WATER](water/) | included | `9fa82deee3bf63d3989a180ae7ff29fed0d2d341b59a49bcbe5a37f4640537cf` |
 | [WEIGHTS](weights/) | fetch and verify | `696dd1f22c805d59a3b3ee9aa658614583d85b0c890575e8c24e0f6d1647bab8` |
 | [ZEUS](zeus/) | included | `a5bdac732f9a5db530dfe954c0db51980b8b3980c652506c8e2284bc585399f6` |

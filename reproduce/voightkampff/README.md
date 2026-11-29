@@ -10,11 +10,11 @@ This kit recomputes the VOIGHT-KAMPFF headline number and its outcome label with
 python3 run.py --check
 ```
 
-Needs Python 3.9 or later with none (standard library) (PyPI). It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `7fb742f42ea2e38282e4bce76f5dd947cf1bbeae5443a10d659ac0c1e9e7268b`.
+Needs Python 3.9 or later with none (standard library) (PyPI). It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `a20e3cd5ca0283b8f9547c4a1c49066dde6fd855d5c9c7f3c24bb38f3c0e84db`.
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/voightkampff/live.json served it at the feed stamp 2026-11-22T02:10:37Z, read by us at 2026-11-22T15:57:30Z. The feed bytes had sha256 `91e6e4418b47387a1dd1b26e35530b0db6c11acabc55593c7749c4f72b54f899`.
+The headline as the live feed https://indahl.ai/voightkampff/live.json served it at the feed stamp 2026-11-29T02:49:32Z, read by us at 2026-11-29T02:50:07Z. The feed bytes had sha256 `276a8dcb9588cc4567d37687477555154235e2e65b959ad76c19446023ff1901`.
 
 - number: 5 of 5
 - value: 5

@@ -7,6 +7,7 @@ An HTML entity (&amp; &rsquo; ...) is never touched."""
 import re
 _SKIP = re.compile(r'(<(pre|code|script|style|textarea|blockquote|q)\b[^>]*>.*?</\2>)', re.S | re.I)
 _TAG = re.compile(r'(<[^>]+>)')
+_FUNC = set('the a an it its this that these those there they we no not all every each both one two three four five six seven eight nine ten some most many any none only in on at for with from by of to as if when where while but and or so then also here which who what how why other another such same'.split())
 _QUOTE = re.compile(r'(“[^”]{0,800}”|&ldquo;.{0,800}?&rdquo;|"[^"<>]{0,800}")', re.S)
 def _fix_text(s, depth):
     out = []
@@ -23,8 +24,8 @@ def _fix_text(s, depth):
                 if depth:
                     buf.append(','); j += 1; continue
                 buf.append('.'); buf.append(' '); j += 2
-                _w = re.match(r'[a-z]+(?=[\s,.:;)!?]|$)', part[j:])   # an ordinary word, never an identifier (ibm_fez, q63, v1.6)
-                if _w and not part[j + len(_w.group(0)):j + len(_w.group(0)) + 1] in ('_', '-'): buf.append(part[j].upper()); j += 1
+                _w = re.match(r'[a-z]+(?=[\s,]|$)', part[j:])   # capitalize only a common function word; a chip, code or name keeps its case
+                if _w and _w.group(0) in _FUNC: buf.append(part[j].upper()); j += 1
                 continue
             buf.append(ch); j += 1
         out.append(''.join(buf))

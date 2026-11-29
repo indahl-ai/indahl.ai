@@ -30,6 +30,7 @@ def norm(s):
     s = re.sub(r'\\(texttt|emph|textbf|mathrm)\{([^}]*)\}', r'\2', s)
     s = s.replace('\\pm', '±').replace('$', '').replace('{', '').replace('}', '').replace('^\\circ', '°').replace('\\circ', '°')
     s = s.replace('−', '-').replace('–', '-').replace('—', '-').replace('\u2009', ' ').replace('\xa0', ' ')
+    s = re.sub(r'(?<!\d)[;,.:](?!\d)', ' ', s).lower()   # 28 Nov 2026: pages rewrite semicolons (indahl-ai/semis.py), so sentence punctuation and case are compared loosely on both sides; marks inside numbers stay
     s = s.replace('\\n', ' ')
     return re.sub(r'\s+', ' ', s).strip()
 

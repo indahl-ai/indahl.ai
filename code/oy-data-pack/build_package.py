@@ -27,7 +27,8 @@ for r in sch:
                     'school_paragraph': p['school_paragraph'], 'site_read': p['site_read'], 'sentences_total': r['sentences'], 'course_titles_total': r['course_titles'],
                     'read_in_full_label': r['read_in_full'], 'read_in_full_note': p['read_in_full_note'], 'read_in_full_date': p['read_in_full_date'],
                     'sentences_note': p['sentences_note'], 'sentences': p['sentences'], 'course_titles_note': p['course_titles_note'], 'course_titles': p['course_titles'], 'read_on': p['read_on']})
-    assert p['read_in_full_label'] == r['read_in_full'], r['unitid']
+    _n = lambda s: __import__('re').sub(r'(?<!\d)[;,.:](?!\d)', ' ', str(s)).lower().split()   # 28 Nov 2026: pages rewrite semicolons (indahl-ai/semis.py)
+    assert _n(p['read_in_full_label']) == _n(r['read_in_full']), r['unitid']
     assert r['site'] == p['site_read'].rstrip('.') or r['site'] == p['site_read'], (r['site'], p['site_read'])
 assert len(schools) == len(set(s['unitid'] for s in schools)) == len(os.listdir(X.SITE + 'oy/school'))
 # cross-check with the file the school pages are built from

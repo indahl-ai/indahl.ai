@@ -3,7 +3,7 @@
   {
    "path": "deus_read.py",
    "public_copy": "https://github.com/indahl-ai/indahl.ai/blob/main/code/deus/deus_read.py",
-   "sha256": "8d2b4eace6a65d0aea173fe2642ad54f6cf16cf5438eccd47625569cf7543bca"
+   "sha256": "a1b473ee359ca278db3176d442d63dbc4609ef0e5a392101ee845919c76c56e5"
   },
   {
    "path": "read_reruns.py",
@@ -24,13 +24,13 @@
  "desk": "deus",
  "inputs": [
   {
-   "bytes": 52101,
+   "bytes": 52184,
    "gzip_added": true,
-   "modified": "2026-11-28T13:58:18Z",
+   "modified": "2026-11-28T21:58:10Z",
    "path": "summary_deus.json",
-   "sha256": "d8a8325d6c2d212c25eb0c3dff020c65135036f066ff04e88291c9ee7ec60fe5",
+   "sha256": "a4a9acf904cd03554cbdd3d3565d35628797f5d7e682ae75f199354abe17ebbc",
    "stored": "summary_deus.json.gz",
-   "stored_sha256": "845c2a6885c47a14eec0a73ddb597be24f55ddc11e5660556feca8b2ac1a5d58"
+   "stored_sha256": "37946adc2801a6f207ad6398c59a96dbb7de9366e63e8097e0c0f75baa86fe1a"
   },
   {
    "bytes": 14976,
@@ -2868,7 +2868,7 @@
    "stored_sha256": "7316e0619f3a3b6f4ba96c463e0824552039def1be6e3aed04696405588931e2"
   }
  ],
- "made": "2026-11-28T20:47:11Z",
+ "made": "2026-11-29T02:36:09Z",
  "mode": "fetch",
  "name": "DEUS",
  "reference": [],

@@ -1,6 +1,6 @@
 {
  "feed": "https://indahl.ai/deus/live.json",
- "feed_sha256": "259ea4350804dfb3dfbb3b014e5277c82e42cc8597eda4da251903cb61627213",
+ "feed_sha256": "49919ae843f45fcd0d40f874440bbaeaf73f0794adc11a1b437ac6c63105e12b",
  "headline": {
   "desk": "DEUS",
   "display": "0 of 40",
@@ -21,6 +21,6 @@
   "outcome": null,
   "value": 0.0
  },
- "read_at": "2026-11-28T20:47:11Z",
- "stamp": "2026-11-28T13:58:18Z"
+ "read_at": "2026-11-29T02:36:09Z",
+ "stamp": "2026-11-28T21:58:10Z"
 }

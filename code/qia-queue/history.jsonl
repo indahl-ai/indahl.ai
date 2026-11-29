@@ -37543,3 +37543,10 @@
 {"backend": "ibm_marrakesh", "pending": 0, "operational": true, "outcome": "COMMITTED", "t": "2026-11-29T14:32:04Z"}
 {"backend": "ibm_phoenix", "pending": 153, "operational": true, "outcome": "COMMITTED", "t": "2026-11-29T14:32:04Z"}
 {"backend": "ibm_pittsburgh", "pending": 22, "operational": true, "outcome": "COMMITTED", "t": "2026-11-29T14:32:04Z"}
+{"backend": "ibm_boston", "pending": 3, "operational": true, "outcome": "COMMITTED", "t": "2026-11-29T14:44:06Z"}
+{"backend": "ibm_chicago", "pending": 0, "operational": true, "outcome": "COMMITTED", "t": "2026-11-29T14:44:06Z"}
+{"backend": "ibm_fez", "pending": 0, "operational": true, "outcome": "COMMITTED", "t": "2026-11-29T14:44:06Z"}
+{"backend": "ibm_kingston", "pending": 0, "operational": true, "outcome": "COMMITTED", "t": "2026-11-29T14:44:06Z"}
+{"backend": "ibm_marrakesh", "pending": 0, "operational": true, "outcome": "COMMITTED", "t": "2026-11-29T14:44:06Z"}
+{"backend": "ibm_phoenix", "pending": 130, "operational": true, "outcome": "COMMITTED", "t": "2026-11-29T14:44:06Z"}
+{"backend": "ibm_pittsburgh", "pending": 22, "operational": true, "outcome": "COMMITTED", "t": "2026-11-29T14:44:06Z"}

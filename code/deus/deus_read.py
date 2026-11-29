@@ -253,12 +253,12 @@ def read_claim(c, reruns):
     withint = [(r, p) for r, p in pos if p is not None]
     if not withint: return dict(outcome=K.CANNOT_TELL, reason=K.NO_INTERVAL_FORMABLE, direction=None, carriers=[])
     sides = {p for _, p in withint}
-    if 'above' in sides and 'below' in sides: return dict(outcome=K.CANNOT_TELL, reason='RERUNS_DISAGREE', direction=None, carriers=[])
+    if 'above' in sides and 'below' in sides: return dict(outcome=K.CANNOT_TELL, reason=K.STRADDLES_EDGE, direction=None, carriers=[])
     carriers = sorted({u for r, _ in withint for u in setup_unmatched(c['setup'], r['setup'])})
     if sides == {'inside'}: return dict(outcome=K.CONSISTENT, reason=None, direction=None, carriers=carriers)
     d = 'above' if 'above' in sides else 'below'
     if carriers or 'inside' in sides:
-        return dict(outcome=K.CANNOT_TELL, reason='SETUP_UNMATCHED' if carriers else 'RERUNS_DISAGREE', direction=d, carriers=carriers)
+        return dict(outcome=K.CANNOT_TELL, reason='NO_INTERVAL_FORMABLE' if carriers else K.STRADDLES_EDGE, direction=d, carriers=carriers)
     return dict(outcome=K.ABOVE if d == 'above' else K.BELOW, reason=None, direction=d, carriers=[])
 
 def selftest():
@@ -271,8 +271,8 @@ def selftest():
     assert read_claim(c, [R(0.88, 0.89)])['outcome'] == K.CONSISTENT
     assert read_claim(c, [R(0.8825, 0.89)])['outcome'] == K.CONSISTENT   # touches the rounding edge
     part = dict(full); part['temperature'] = None
-    x = read_claim(c, [R(0.80, 0.85, part)]); assert x['outcome'] == K.CANNOT_TELL and x['direction'] == 'above' and x['reason'] == 'SETUP_UNMATCHED'
-    assert read_claim(c, [R(0.80, 0.85), R(0.90, 0.95)])['reason'] == 'RERUNS_DISAGREE'
+    x = read_claim(c, [R(0.80, 0.85, part)]); assert x['outcome'] == K.CANNOT_TELL and x['direction'] == 'above' and x['reason'] == 'NO_INTERVAL_FORMABLE'
+    assert read_claim(c, [R(0.80, 0.85), R(0.90, 0.95)])['reason'] == K.STRADDLES_EDGE
     assert read_claim(c, [R(None, None)])['reason'] == K.NO_INTERVAL_FORMABLE
     assert read_claim(c, [R(0.88, 0.89, part)])['outcome'] == K.CONSISTENT and read_claim(c, [R(0.88, 0.89, part)])['carriers']
     e = dict(full); e['reasoning effort'] = 'max'; f = dict(full); f['reasoning effort'] = 'xhigh'
@@ -473,7 +473,7 @@ def main():
                 same = all(a['file'] == b['file'] and a['effort'] is not None and a['effort'] == b['effort'] and not a['variant'] and not b['variant'] for a in A for b in Bc)
                 if apart_up and same: o.update(outcome=K.CONSISTENT, reason=None)
                 elif apart_dn and same: o.update(outcome=K.ABOVE, reason=None)
-                else: o.update(outcome=K.CANNOT_TELL, reason='SETUP_UNMATCHED' if not same else 'INTERVALS_OVERLAP',
+                else: o.update(outcome=K.CANNOT_TELL, reason='NO_INTERVAL_FORMABLE' if not same else K.TOO_WIDE_TO_RESOLVE,
                                direction=('rerun order agrees' if apart_up else ('rerun order reversed' if apart_dn else None)))
                 o['reruns'] = dict(higher=[(a['name'], a['value'], a['lo'], a['hi']) for a in A], lower=[(b['name'], b['value'], b['lo'], b['hi']) for b in Bc])
             ords[okey] = o

@@ -245,13 +245,13 @@ def build(S, stated, gate_ok):
         cap = capture_for(m, pr.get('query_date'))
         p['capture_on_or_before_query'] = cap
         if not f: p['reasons'].append('NO_STATED_RATE')
-        if not pr.get('query_date'): p['reasons'].append('DATE_UNMATCHED'); p['date_note'] = 'the test names no date on which this detector was queried'
-        elif not cap: p['reasons'].append('DATE_UNMATCHED'); p['date_note'] = 'the Internet Archive holds no capture of the maker’s page on or before %s (first capture %s)' % (words_day(pr['query_date']), words_day(st.get('first_capture')))
-        if not p.get('measured'): p['reasons'].append('NO_OPERATING_POINT'); p['operating_note'] = 'the test kept a score for each text, and the maker’s page states no numeric cut-off'
+        if not pr.get('query_date'): p['reasons'].append('NO_INTERVAL_FORMABLE'); p['date_note'] = 'the test names no date on which this detector was queried'
+        elif not cap: p['reasons'].append('NO_INTERVAL_FORMABLE'); p['date_note'] = 'the Internet Archive holds no capture of the maker’s page on or before %s (first capture %s)' % (words_day(pr['query_date']), words_day(st.get('first_capture')))
+        if not p.get('measured'): p['reasons'].append('NO_INTERVAL_FORMABLE'); p['operating_note'] = 'the test kept a score for each text, and the maker’s page states no numeric cut-off'
         if f and p.get('measured'):
             o, why = outcome(p['measured']['lo'], p['measured']['hi'], f['form'], f['value'])
             ver_ok = bool(pr.get('version') and f.get('version') and pr['version'] == f['version'])
-            if o in (ABOVE, BELOW) and not ver_ok: p['reasons'].append('VERSION_UNMATCHED')
+            if o in (ABOVE, BELOW) and not ver_ok: p['reasons'].append('NO_INTERVAL_FORMABLE')
             if why: p['reasons'].append(why)
             p['direction'] = direction(p['measured'], f)
             p['direction_other'] = [direction(p['measured'], x) for x in st.get('fpr_other', [])]
@@ -262,7 +262,7 @@ def build(S, stated, gate_ok):
         if not gate_ok and p['outcome'] in (ABOVE, BELOW, CONSISTENT): p['outcome_before_gate'] = p['outcome']; p.update(outcome=CANNOT_TELL, reason='NO_INTERVAL_FORMABLE')
         # accuracy (secondary): read only where the test's mix matches the maker's figure. No test here matches a stated mix.
         acc = (stated.get(m) or {}).get('accuracy')
-        p['accuracy'] = dict(stated=acc, outcome=CANNOT_TELL if acc else 'NO_STATED_RATE', reason='MIX_DIFFERS' if acc else None,
+        p['accuracy'] = dict(stated=acc, outcome=CANNOT_TELL if acc else 'NO_STATED_RATE', reason='NO_INTERVAL_FORMABLE' if acc else None,
                              why='The test’s mix of human and machine text is not the mix the maker’s figure describes (%s).' % (acc or {}).get('mix', '') if acc else None)
         P.append(p)
     return P, TESTS

@@ -194,6 +194,10 @@ def main():
     if _st == 200 and b'href="/check-a-qubit"' not in _bd: fail('the QIA overview no longer links /check-a-qubit')
     # 29 Nov 2026 (owner: the check endpoint is part of the demo): /check-api is an overview button; its keyless replay must queue a job.
     if _st == 200 and b'href="/check-api"' not in _bd: fail('the QIA overview no longer links /check-api')
+    # 29 Nov 2026: Google showed no logo for the site (only a cream-on-transparent SVG icon). The favicon, PNG logo and its link must stay.
+    _st2, _ct2, _ = get('/favicon.ico'); _st3, _ct3, _ = get('/icon-512.png')
+    if _st2 == 200 and 'icon' in (_ct2 or '') and _st3 == 200 and 'png' in (_ct3 or '') and b'href="/favicon.ico"' in _bd: ok('favicon.ico and the 512 px logo are served and linked from the overview')
+    else: fail('search logo broken: /favicon.ico %s %s, /icon-512.png %s, overview link present: %s' % (_st2, _ct2, _st3, b'href="/favicon.ico"' in _bd))
     _st, _ct, _bd = get('/check-api')
     if _st == 200 and b'id="api-form"' in _bd and b'/check_api.js' in _bd: ok('quantumidleaudit.com/check-api page carries the replay form')
     else: fail('quantumidleaudit.com/check-api answered %s or lacks the replay form (the overview button points here)' % _st)

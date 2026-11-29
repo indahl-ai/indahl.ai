@@ -7,7 +7,7 @@
       template), with a fresh random password. Waits until the notebook answers, then prints the link, the password and a reply draft
       (--clip puts the draft on the clipboard; it is never sent from here). Refuses past CAP live sandboxes.
   python3 ledger/hosted_sandbox.py list         live hosted sandboxes, age, expiry
-  python3 ledger/hosted_sandbox.py sweep        terminates every hosted sandbox past its expiry (a desk_bus rider runs this)
+  python3 ledger/hosted_sandbox.py sweep        terminates every hosted sandbox past its expiry, and at a week old any with no activity (a desk_bus rider runs this)
 
 Record: ledger/gates/hosted_sandboxes.jsonl (who, pod id, created, expiry, terminated). The password is never written to the record.
 Cost: the cpu3c-2-4 pod is $0.06 an hour, so a 24 h sandbox is about $1.44. The RunPod key is read from the keychain, never printed."""
@@ -91,16 +91,77 @@ def grant(who, hours, clip, family=None, backend=None, prepared_for=None):
         subprocess.run(['pbcopy'], input=draft, text=True); print('(reply draft on the clipboard)')
 
 
+REVIEW_DAYS = 7                  # 29 Nov 2026 (owner): every pod stays up a week; at a week, any with no sign-in or activity comes down
+BASE = os.path.expanduser('~/forge/ledger/gates/hosted_activity_baseline.json')
+SCAN_GRACE = 1800                # a mail scanner opens the notebook once, minutes after the send; a person comes back or keeps working
+
+
+def activity(pid):
+    """JupyterLab's own last_activity for one pod (api/status does not bump it), or None when the notebook has never been opened."""
+    env = gql('query { pod(input:{podId:"%s"}) { env } }' % pid)['pod']['env'] or []
+    env = dict(e.split('=', 1) for e in env) if env and isinstance(env[0], str) else {e['key']: e['value'] for e in env}
+    req = urllib.request.Request('https://%s-8888.proxy.runpod.net/api/status' % pid,
+                                 headers={'Authorization': 'token ' + env.get('JUPYTER_PASSWORD', ''), 'User-Agent': 'curl/8.7.1'})
+    st = json.load(urllib.request.urlopen(req, timeout=20))
+    return st.get('last_activity') if st.get('kernels') or st.get('connections') or st.get('last_activity') else None
+
+
+def real_activity(pid, r):
+    """True when someone used the pod. Scanner opens (all 28 Nov sends) are in the baseline snapshot taken 29 Nov; activity after the
+    baseline counts. A pod with no baseline counts activity more than SCAN_GRACE after its first observed open (kept in the baseline)."""
+    import datetime
+    try: last = activity(pid)
+    except Exception: return True                        # cannot read the notebook: keep the pod, never take one down blind
+    if not last: return False
+    t = datetime.datetime.fromisoformat(last.replace('Z', '+00:00')).timestamp()
+    base = json.load(open(BASE)) if os.path.exists(BASE) else {}
+    b = base.get(pid)
+    if b is None:                                        # first sight of an open: remember it, a person shows up later than that
+        base[pid] = {'first_open': t, 'grace': SCAN_GRACE}; json.dump(base, open(BASE, 'w'), indent=1); return False
+    if isinstance(b, dict): return t > b['first_open'] + b.get('grace', SCAN_GRACE)
+    return t > b + 1
+
+
+FU = os.path.expanduser('~/forge/qia_leads/followups.jsonl')
+FU_MAP = os.path.expanduser('~/forge/ledger/gates/hosted_pod_followup_org.json')
+
+
+def followup_mark(pid, what):
+    """29 Nov 2026 (owner): the pitch follow-up is the pod-removal notice. On removal the org's waiting row is due today with
+    followup=pod_removed (template qia_leads/POD_REMOVED_FOLLOWUP.txt); a pod kept for activity turns the row back to a plain follow-up.
+    Nothing is sent from here: alerts_check rings, the operator checks the inbox for a reply and puts the draft on his clipboard."""
+    import datetime
+    try:
+        org = json.load(open(FU_MAP)).get(pid)
+        if not org: return
+        rows = [json.loads(l) for l in open(FU) if l.strip()]
+        for x in rows:
+            if x.get('org') == org and x.get('status') == 'waiting':
+                if what == 'removed': x['due'] = datetime.date.today().isoformat(); x['pod_removed'] = x['due']
+                else: x['followup'] = 'plain'; x['pod_kept'] = datetime.date.today().isoformat()
+        open(FU, 'w').write(''.join(json.dumps(x, ensure_ascii=False) + '\n' for x in rows))
+    except Exception as e: print('followup_mark failed for %s: %s' % (pid, type(e).__name__))
+
+
 def sweep(quiet=False):
     rec = {r['pod']: r for r in records() if r.get('event') == 'created'}
-    now = time.time(); n = 0
+    kept = {r['pod'] for r in records() if r.get('event') == 'kept'}
+    now = time.time(); n = k = 0
     for p in pods():
         r = rec.get(p['id'])
         exp = r['expires'] if r else 0                    # a hosted pod with no record is past its expiry by definition
         if now > exp:
             gql('mutation { podTerminate(input:{podId:"%s"}) }' % p['id']); n += 1
             write(dict(event='terminated', pod=p['id'], at=int(now), why='expired' if r else 'no record'))
-    if n or not quiet: print('sweep: %d hosted sandbox(es) terminated' % n)
+        elif p['id'] not in kept and now > r['created'] + REVIEW_DAYS * 86400:
+            if real_activity(p['id'], r):
+                write(dict(event='kept', pod=p['id'], at=int(now), why='activity in the first week')); k += 1
+                followup_mark(p['id'], 'kept')
+            else:
+                gql('mutation { podTerminate(input:{podId:"%s"}) }' % p['id']); n += 1
+                write(dict(event='terminated', pod=p['id'], at=int(now), why='no activity in the first week'))
+                followup_mark(p['id'], 'removed')
+    if n or k or not quiet: print('sweep: %d hosted sandbox(es) terminated, %d kept for activity' % (n, k))
 
 
 def revoke(which, why):

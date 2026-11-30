@@ -128,6 +128,7 @@ gone = sorted(f for f in need if not os.path.exists(B + '/heuremen.org/' + f))
 if gone: print('  missing:', gone); sys.exit(1)
 PY
 python3 "$B/ledger/internal_gate.py" --site || refuse "internal material in the site (internal_gate.py --site)"   # 22 Nov 2026 (PARTS.md audit): quickship ran this gate, ship.sh did not
+python3 "$B/ledger/client_receipt_gate.py" "$B/cloudflare-workers/heuremen-door/public" || refuse "a client receipt in the site or the Wayback queue (client_receipt_gate.py)"   # 30 Nov 2026 (the referee FW-061 #10): client receipts stay private
 fi   # end of the build and gates a fresh preflight lets a ship reuse
 if [ $CHECK = 1 ] && [ $F = 0 ]; then FP1=$(fullfp); if [ -n "$FP0" ] && [ "$FP1" = "$FP0" ]; then echo "$FP1 $(date +%s)" > "$PF"; else echo "  preflight: files moved while the gates ran; the ship will build and gate again"; fi; fi
 if [ $CHECK = 1 ]; then if [ $F = 0 ]; then echo "preflight: all gates clean (ship.sh --check: the ship's own build and gates; nothing deployed, committed or pushed)"; else echo "preflight: fix the breaches above before ship_request.sh"; fi; exit $F; fi

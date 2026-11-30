@@ -58,7 +58,8 @@ for p in [_FILE] if _FILE else _QIA_FILES if _QIA else [os.path.join(B, 'indahl-
                 print(f'  BREACH {f["rule"]:5} {rel}: {f["why"]}'); bad += 1
     for m in HANDS.finditer(open(p, encoding='utf-8', errors='replace').read()):
         print(f'  BREACH 0b.9  {rel}: say "read in full": {m.group(0)!r}'); bad += 1; break
-    # 22 Nov 2026 (the owner): no client exit or renewal wording on sale pages.
+    # 22 Nov 2026 rule REVISED 30 Nov (owner: "bring it up to industry standard"): one-year term, renewal by mutual written agreement,
+    # either party may end monitoring on 30 days' notice (MSA §13). Still refused: auto-renewal, month-to-month, "cancel any month".
     if p.endswith('.html') and re.search(r'(_qiasite|services|inquiry|pricing)', rel):
         m = re.search(r'(?i)(cancel any month|can be canceled any month|if you stop within|stopped within the 30 days|renews? (automatically|each)|auto-?renew|month[- ]to[- ]month)', open(p, encoding='utf-8', errors='replace').read())
         if m: print(f'  BREACH 0b.15 {rel}: client exit or renewal wording: {m.group(0)!r}'); bad += 1

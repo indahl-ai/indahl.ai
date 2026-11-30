@@ -1,22 +1,11 @@
 {
- "updated": "30 Nov 14:07 UTC",
- "reads_held": 38371,
+ "updated": "30 Nov 16:44 UTC",
+ "reads_held": 38462,
  "processors": [
   {
-   "backend": "ibm_boston",
-   "pending": 0,
-   "change_24h": -3,
-   "our_jobs": 20,
-   "our_median_wait": "1 s",
-   "our_longest_wait": "2.5 h",
-   "our_queued_now": 0,
-   "our_oldest_queued": null,
-   "outcome": "COMMITTED"
-  },
-  {
    "backend": "ibm_chicago",
-   "pending": 1,
-   "change_24h": -10,
+   "pending": 0,
+   "change_24h": 0,
    "our_jobs": 20,
    "our_median_wait": "1 s",
    "our_longest_wait": "22 s",
@@ -25,20 +14,9 @@
    "outcome": "COMMITTED"
   },
   {
-   "backend": "ibm_marrakesh",
-   "pending": 1,
-   "change_24h": 1,
-   "our_jobs": 20,
-   "our_median_wait": "1 s",
-   "our_longest_wait": "3 s",
-   "our_queued_now": 0,
-   "our_oldest_queued": null,
-   "outcome": "COMMITTED"
-  },
-  {
    "backend": "ibm_fez",
-   "pending": 2,
-   "change_24h": 1,
+   "pending": 0,
+   "change_24h": -1,
    "our_jobs": 20,
    "our_median_wait": "16 s",
    "our_longest_wait": "17 min",
@@ -47,9 +25,20 @@
    "outcome": "COMMITTED"
   },
   {
+   "backend": "ibm_marrakesh",
+   "pending": 0,
+   "change_24h": 0,
+   "our_jobs": 20,
+   "our_median_wait": "1 s",
+   "our_longest_wait": "3 s",
+   "our_queued_now": 0,
+   "our_oldest_queued": null,
+   "outcome": "COMMITTED"
+  },
+  {
    "backend": "ibm_kingston",
-   "pending": 3,
-   "change_24h": 2,
+   "pending": 1,
+   "change_24h": 1,
    "our_jobs": 20,
    "our_median_wait": "1 s",
    "our_longest_wait": "91 s",
@@ -59,9 +48,9 @@
   },
   {
    "backend": "ibm_pittsburgh",
-   "pending": 8,
-   "change_24h": -14,
-   "our_jobs": 12,
+   "pending": 1,
+   "change_24h": -13,
+   "our_jobs": 14,
    "our_median_wait": "1 s",
    "our_longest_wait": "1 s",
    "our_queued_now": 0,
@@ -69,14 +58,25 @@
    "outcome": "COMMITTED"
   },
   {
+   "backend": "ibm_boston",
+   "pending": 36,
+   "change_24h": 36,
+   "our_jobs": 20,
+   "our_median_wait": "1 s",
+   "our_longest_wait": "2.5 h",
+   "our_queued_now": 0,
+   "our_oldest_queued": null,
+   "outcome": "COMMITTED"
+  },
+  {
    "backend": "ibm_phoenix",
-   "pending": 163,
-   "change_24h": 79,
+   "pending": 117,
+   "change_24h": -19,
    "our_jobs": 6,
    "our_median_wait": "66 min",
-   "our_longest_wait": "14.7 h",
-   "our_queued_now": 1,
-   "our_oldest_queued": "2.3 h",
+   "our_longest_wait": "8.5 h",
+   "our_queued_now": 0,
+   "our_oldest_queued": null,
    "outcome": "COMMITTED"
   }
  ]

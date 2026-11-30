@@ -137,9 +137,9 @@ OFFERS = f'''<div class="grid">
 <div class="card"><p class="k">Full audit of a research paper</p><h3>A paper read in full and recounted</h3>
 <p>Every claim quoted, located and recomputed from the released data or rerun on hardware, delivered as a line-item report with an evidence package.</p><p class="price">{price('audit')}</p></div>
 <div class="card"><p class="k">Monitoring</p><h3>Calibration watched over time</h3>
-<p>The processors a team depends on, read against their published calibration, with each deviation reported.</p><p class="price">{price('monitor')}</p></div>
-<div class="card"><p class="k">30-day pilot</p><h3>Monitoring on your own processors, for a month</h3>
-<p>Your backends and qubits read against their published calibration for 30 days: signed receipts for each run, one variance report, and the measured corrections.</p><p class="price">{price('pilot')}</p></div>
+<p>The processors a team depends on: our measurement of them, read against IBM’s published calibration, with every deviation past the threshold set in the agreement reported.</p><p class="price">{price('monitor')}</p></div>
+<div class="card"><p class="k">30-day pilot</p><h3>Monitoring on the processors you use, for a month</h3>
+<p>The processors you use, our measurement of them read against their published calibration for 30 days, with one variance report of every deviation past the agreed threshold.</p><p class="price">{price('pilot')}</p></div>
 </div>''' 
 
 SHEET = '''<div class="sheet" aria-label="Report format">

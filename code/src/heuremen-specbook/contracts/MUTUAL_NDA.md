@@ -18,7 +18,7 @@ Confidential Information does not include information that the Recipient can sho
 (d) is independently developed by the Recipient without use of the Discloser’s Confidential Information.
 
 ## 4. Independent work (no restriction on Heuremen’s own research)
-Counterparty acknowledges that Heuremen conducts and publishes independent research, including measurements of commercially available systems made on Heuremen’s own accounts, from public records and from information described in §3. Nothing in this Agreement restricts Heuremen from conducting, publishing or commercialising such work, or any results, methods, code or findings that do not use Counterparty’s Confidential Information, whether made before, during or after the term of this Agreement, and whether or not they concern systems that Counterparty makes, sells, uses or competes with. The burden of showing that a disclosure by Heuremen used Counterparty’s Confidential Information rests on Counterparty.
+Counterparty acknowledges that Heuremen conducts and publishes independent research, including measurements of commercially available systems made on Heuremen’s own accounts, from public records and from information described in §3. Nothing in this Agreement restricts Heuremen from conducting, publishing or commercializing such work, or any results, methods, code or findings that do not use Counterparty’s Confidential Information, whether made before, during or after the term of this Agreement, and whether or not they concern systems that Counterparty makes, sells, uses or competes with. The burden of showing that a disclosure by Heuremen used Counterparty’s Confidential Information rests on Counterparty.
 
 ## 5. Obligations
 The Recipient shall: use Confidential Information only for the Purpose; protect it with at least the care it uses for its own information of similar sensitivity, and no less than reasonable care; and disclose it only to its employees, members, contractors and professional advisers who need to know it for the Purpose and are bound by confidentiality obligations no less protective than these.
@@ -34,8 +34,8 @@ If the Recipient is required by law, regulation or court order to disclose Confi
 ## 7. Return or destruction
 On the Discloser’s written request, or at the end of the discussions, the Recipient shall return or destroy the Discloser’s Confidential Information within thirty (30) days, except copies retained in automatic backups or as required by law, which remain subject to this Agreement.
 
-## 8. No licence, no warranty
-All Confidential Information remains the property of the Discloser. No licence under any patent, copyright or other right is granted except the limited right to use it for the Purpose. Confidential Information is provided “as is”.
+## 8. No license, no warranty
+All Confidential Information remains the property of the Discloser. No license under any patent, copyright or other right is granted except the limited right to use it for the Purpose. Confidential Information is provided “as is”.
 
 ## 9. Term
 This Agreement covers disclosures made within two (2) years of its date. Obligations for each item of Confidential Information last three (3) years from its disclosure, and for trade secrets and credentials for as long as they remain such.
@@ -50,11 +50,11 @@ This Agreement is governed by the laws of the State of New Jersey, without regar
 If any provision of this Agreement is held unenforceable, it shall be enforced to the maximum extent permitted and the remaining provisions remain in full force.
 
 ## 12. Electronic acceptance
-Counterparty may accept this Agreement electronically through Heuremen’s inquiry process. Acceptance is made by a person who reads this Agreement, confirms their authority to bind Counterparty, and gives their full name, title and organisation from an identity verified by that process. Heuremen records the version of this Agreement accepted, the time, and the verified identity. The Agreement takes effect when Heuremen confirms acceptance in writing. Each Party agrees that this electronic acceptance and record have the same effect as a handwritten signature.
+Counterparty may accept this Agreement electronically through Heuremen’s inquiry process. Acceptance is made by a person who reads this Agreement, confirms their authority to bind Counterparty, and gives their full name, title and organization from an identity verified by that process. Heuremen records the version of this Agreement accepted, the time, and the verified identity. The Agreement takes effect when Heuremen confirms acceptance in writing. Each Party agrees that this electronic acceptance and record have the same effect as a handwritten signature.
 
 ---
 
-**HEURÉMEN LLC**
+**HEUREMEN LLC**
 By: ______________________
 Name: [LEGAL NAME]
 Title: Managing Member

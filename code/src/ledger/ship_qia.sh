@@ -47,6 +47,8 @@ G=$(python3 "$B/heuremen-specbook/site_gate.py" --qia "$OUT" 2>&1) || fail "site
 G=$(python3 "$L/house_terms.py" check "$Q/public" 2>&1) || fail "house_terms: $(echo "$G" | head -1)"; echo "  $(echo "$G" | tail -1)"
 G=$(python3 "$L/internal_gate.py" --tree "$Q/public" 2>&1) || fail "internal_gate: $(echo "$G" | grep -v '^\s*$' | head -1)"; echo "  internal gate: clean"
 G=$(python3 "$L/demo_replay_gate.py" 2>&1) || fail "demo_replay_gate: $(echo "$G" | tail -2 | head -1)"; echo "  $(echo "$G" | tail -1)"   # 24 Nov 2026: page figures must match the public replay code
+G=$(python3 "$B/heuremen-specbook/legal_name_gate.py" 2>&1) || fail "legal_name_gate: $(echo "$G" | sed -n 2p)"; echo "  $G"   # 30 Nov 2026: no accent in legal text
+G=$(python3 "$L/client_receipt_gate.py" "$Q/public" 2>&1) || fail "client_receipt_gate: $(echo "$G" | sed -n 2p)"; echo "  $G"   # 30 Nov 2026 (the referee FW-061 #10): client receipts stay private
 G=$(python3 - "$Q/public" "$L" <<'PY'
 import os, re, sys
 top, L = sys.argv[1], sys.argv[2]

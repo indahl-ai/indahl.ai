@@ -37,7 +37,7 @@
    "n": 1,
    "figure": "Approximation ratio, measured cut over noiseless cut, 12 copies",
    "ibm_states": "the noiseless one-layer cut, higher is better",
-   "chip": "kingston; runs 1 and 2",
+   "chip": "kingston, runs 1 and 2",
    "ibm_doc": "0.9691 (run 1) · 0.9689 (run 2)",
    "delivered": "0.9836 (run 1) · 0.9834 (run 2)",
    "deviation": "ABOVE in both runs: ours higher",
@@ -47,7 +47,7 @@
    "n": 2,
    "figure": "Approximation ratio, measured cut over noiseless cut, 12 copies",
    "ibm_states": "the noiseless one-layer cut, higher is better",
-   "chip": "fez; runs 1 and 2",
+   "chip": "fez, runs 1 and 2",
    "ibm_doc": "0.9585 (run 1) · 0.9564 (run 2)",
    "delivered": "0.9763 (run 1) · 0.9776 (run 2)",
    "deviation": "ABOVE in both runs: ours higher",
@@ -57,7 +57,7 @@
    "n": 3,
    "figure": "Approximation ratio, measured cut over noiseless cut, 12 copies",
    "ibm_states": "the noiseless one-layer cut, higher is better",
-   "chip": "marrakesh; runs 1 and 2",
+   "chip": "marrakesh, runs 1 and 2",
    "ibm_doc": "0.9580 (run 1) · 0.9334 (run 2)",
    "delivered": "0.9781 (run 1) · 0.9536 (run 2)",
    "deviation": "ABOVE in both runs: ours higher",
@@ -78,21 +78,21 @@
   {
    "n": 5,
    "record": "Two-qubit gate error, stated per coupler",
-   "chip": "kingston; pairs 105–106 and 105–117",
+   "chip": "kingston, pairs 105–106 and 105–117",
    "ibm_doc": "“The reported properties come from calibration procedures that typically run about once a day. Superconducting qubits, however, can drift on shorter timescales.”",
-   "shows": "Measured the same day on these two pairs, in the finance run, single-qubit layer included as in IBM’s figure: 1.45 to 1.49 times stated. No pair on the client’s layout is stated above 5 %, so all 111 edges were kept."
+   "shows": "Measured the same day on these two pairs, in the finance run, single-qubit layer included as in IBM’s figure: 1.45 to 1.49 times stated. No pair on the client’s layout is stated above 5%, so all 111 edges were kept."
   },
   {
    "n": 6,
-   "record": "Couplers the record states above 5 % gate error",
-   "chip": "fez; pairs 63–64, 71–72, 72–73, 102–103, 147–148, 148–149",
+   "record": "Couplers the record states above 5% gate error",
+   "chip": "fez, pairs 63–64, 71–72, 72–73, 102–103, 147–148, 148–149",
    "ibm_doc": "—",
    "shows": "Every edge whose light cone holds one of these pairs was dropped from every arm by a rule set before the run: 19 of 111 edges, 92 kept."
   },
   {
    "n": 7,
-   "record": "Couplers the record states above 5 % gate error",
-   "chip": "marrakesh; pairs 40–41, 60–61, 61–76, 81–82, 82–83, 95–99",
+   "record": "Couplers the record states above 5% gate error",
+   "chip": "marrakesh, pairs 40–41, 60–61, 61–76, 81–82, 82–83, 95–99",
    "ibm_doc": "—",
    "shows": "Dropped from every arm by the same rule: 14 of 111 edges, 97 kept."
   }
@@ -113,6 +113,6 @@
    "how": "All three readings come from the same shots, so the gap is the correction, not luck of the draw."
   }
  ],
- "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s max-cut problem on each chip’s own coupler map over its first 100 qubits (111 edges), one QAOA layer, IBM’s default layout, run twice on each processor as 12 copies of 10,000 shots, 19 November 2026. Their arm reads counts raw. Ours rescales the cut by the shrink predicted from gate error measured on the client’s layout before the run. Readout is not corrected in any arm. Intervals are 99 %, paired by copy, with the measurement’s own fit error added. Job records for every run: quantumidleaudit.com/demo-optimization.",
+ "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s max-cut problem on each chip’s own coupler map over its first 100 qubits (111 edges), one QAOA layer, IBM’s default layout, run twice on each processor as 12 copies of 10,000 shots, 19 November 2026. Their arm reads counts raw. Ours rescales the cut by the shrink predicted from gate error measured on the client’s layout before the run. Readout is not corrected in any arm. Intervals are 99%, paired by copy, with the measurement’s own fit error added. Job records for every run: https://quantumidleaudit.com/demo-optimization.",
  "sample": "Sample report. Built from Heuremen’s own demonstration runs on its IBM account. No client data."
 }

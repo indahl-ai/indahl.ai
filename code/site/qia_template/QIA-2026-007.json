@@ -13,7 +13,7 @@
    "Measure",
    "Chip",
    "Plan from IBM’s record",
-   "Measured on the chip [99 % interval where given]"
+   "Measured on the chip [99% interval where given]"
   ],
   "states": "Exact self-score",
   "rn_title": "Figures the run depended on",
@@ -37,7 +37,7 @@
    "n": 1,
    "figure": "Self-score at 40 qubits, and the shots it costs",
    "ibm_states": "1 at any size",
-   "chip": "kingston; runs 1 and 2",
+   "chip": "kingston, runs 1 and 2",
    "ibm_doc": "0.005 (decoherence reading) to 0.257 (gate-only reading)",
    "delivered": "Self-score 0.079 (run 1) · 0.074 (run 2). Shot bill 3.60x (run 1) · 3.84x (run 2).",
    "deviation": "BELOW the gate-only reading. ABOVE the decoherence reading.",
@@ -47,7 +47,7 @@
    "n": 2,
    "figure": "Self-score at 40 qubits, and the shots it costs",
    "ibm_states": "1 at any size",
-   "chip": "fez; runs 1 and 2",
+   "chip": "fez, runs 1 and 2",
    "ibm_doc": "Shot plan built on IBM’s published gate and readout errors",
    "delivered": "Self-score 0.034 (run 1) · 0.028 (run 2). Shot bill 5.20x (run 1) · 6.48x (run 2).",
    "deviation": "BELOW the reading from IBM’s record in both runs",
@@ -57,11 +57,11 @@
    "n": 3,
    "figure": "Self-score at 40 qubits, and the shots it costs",
    "ibm_states": "1 at any size",
-   "chip": "marrakesh; runs 1 and 2",
+   "chip": "marrakesh, runs 1 and 2",
    "ibm_doc": "Shot plan built on IBM’s published gate and readout errors",
    "delivered": "Self-score 0.012 (run 1) · 0.011 (run 2). Shot bill 10.99x (run 1) · 12.35x (run 2).",
    "deviation": "BELOW the reading from IBM’s record in both runs",
-   "how": "The fade also moved within a day: at 8 qubits it went from 0.736 to 0.691, outside run 1’s 99 % interval (0.726 to 0.747)."
+   "how": "The fade also moved within a day: at 8 qubits it went from 0.736 to 0.691, outside run 1’s 99% interval (0.726 to 0.747)."
   },
   {
    "n": 4,
@@ -78,21 +78,21 @@
   {
    "n": 5,
    "record": "Readout on the client’s layout qubits, one-way: reads a 0 as a 1",
-   "chip": "kingston; q55",
+   "chip": "kingston, q55",
    "ibm_doc": "0.0010",
    "shows": "Measured 0.0075 (run 1) and 0.0140 (run 2). Layout qubits flagged worse than the record: 11 (run 1) and 15 (run 2)."
   },
   {
    "n": 6,
    "record": "Readout on the client’s layout qubits, one-way: reads a 0 as a 1",
-   "chip": "fez; q144",
+   "chip": "fez, q144",
    "ibm_doc": "A figure stated as zero",
    "shows": "Measured 0.0050 (run 1) and 0.0095 (run 2). Layout qubits flagged worse than the record: 5 (run 1) and 4 (run 2)."
   },
   {
    "n": 7,
    "record": "Readout on the client’s layout qubits, one-way: reads a 0 as a 1",
-   "chip": "marrakesh; q63",
+   "chip": "marrakesh, q63",
    "ibm_doc": "0.0010, about one time in 1,000",
    "shows": "Measured 0.0515 (run 1) and 0.0510 (run 2): about one time in 20, in both runs. Layout qubits flagged worse than the record: 19 (run 1) and 18 (run 2)."
   }
@@ -120,6 +120,6 @@
    "how": "On marrakesh the fade moved within a day, so it is measured on the day of the run."
   }
  ],
- "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s own fidelity kernel, compiled at the client’s default, run as the self-score (a point scored against itself, exact value 1) at 8, 16, 24, 32 and 40 qubits, 12 points x 4 copies x 250 shots per size, plus all-0 and all-1 readout on the layout qubits. One job per processor, run twice, 19 November 2026. IBM’s automatic changes were off and read back. Intervals are 99 %. Job records for every run: quantumidleaudit.com/demo-ai.",
+ "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s own fidelity kernel, compiled at the client’s default, run as the self-score (a point scored against itself, exact value 1) at 8, 16, 24, 32 and 40 qubits, 12 points x 4 copies x 250 shots per size, plus all-0 and all-1 readout on the layout qubits. One job per processor, run twice, 19 November 2026. IBM’s automatic changes were off and read back. Intervals are 99%. Job records for every run: https://quantumidleaudit.com/demo-ai.",
  "sample": "Sample report. Built from Heuremen’s own demonstration runs on its IBM account. No client data."
 }

@@ -13,7 +13,7 @@
    "Measure",
    "Chip",
    "Their run (the client’s own default compile)",
-   "Ours, calibrated [99 % interval of the difference]"
+   "Ours, calibrated [99% interval of the difference]"
   ],
   "states": "Better",
   "rn_title": "Figures the run depended on",
@@ -37,7 +37,7 @@
    "n": 1,
    "figure": "Logical error per round, fitted across 1 to 4 rounds, 16 copies",
    "ibm_states": "lower",
-   "chip": "kingston; runs 1 and 2",
+   "chip": "kingston, runs 1 and 2",
    "ibm_doc": "0.173 (run 1) · 0.177 (run 2)",
    "delivered": "0.105 (run 1) · 0.108 (run 2)",
    "deviation": "1.64x and 1.65x lower. BELOW in both runs",
@@ -47,7 +47,7 @@
    "n": 2,
    "figure": "Logical error per round, fitted across 1 to 4 rounds, 16 copies",
    "ibm_states": "lower",
-   "chip": "fez; runs 1 and 2",
+   "chip": "fez, runs 1 and 2",
    "ibm_doc": "0.226 (run 1) · 0.186 (run 2)",
    "delivered": "0.129 (run 1) · 0.102 (run 2)",
    "deviation": "1.74x and 1.83x lower. BELOW in both runs",
@@ -57,7 +57,7 @@
    "n": 3,
    "figure": "Logical error per round, fitted across 1 to 4 rounds, 16 copies",
    "ibm_states": "lower",
-   "chip": "marrakesh; runs 1 and 2",
+   "chip": "marrakesh, runs 1 and 2",
    "ibm_doc": "0.284 (run 1)",
    "delivered": "0.175 (run 1) · lower at 2, 3 and 4 rounds in run 2",
    "deviation": "1.62x lower in run 1. BELOW",
@@ -78,14 +78,14 @@
   {
    "n": 5,
    "record": "Phase turn a mid-circuit readout puts on each waiting data qubit",
-   "chip": "kingston and fez; surface-code pilot, 19 Nov",
+   "chip": "kingston and fez, surface-code trial run, 19 Nov",
    "ibm_doc": "No field for it in the calibration record",
    "shows": "Stated: nothing. Measured per readout on the data-holding qubits: median −8.49° on kingston (largest q125 −169.45°, q127 +128.83°) and −17.37° on fez. In a surface code that turn is an error in every round."
   },
   {
    "n": 6,
    "record": "Readout error on the patch qubits",
-   "chip": "kingston; surface-code pilot, 19 Nov",
+   "chip": "kingston, surface-code trial run, 19 Nov",
    "ibm_doc": "One symmetric readout error per qubit",
    "shows": "q126 stated 0.0020, measured P(0|1) 0.0162: 8.3 times the stated figure. q105 4.5 times, q107 3.3 times, q87 2.8 times."
   }
@@ -113,6 +113,6 @@
    "how": "The rotation commutes with the Z checks, so only the X checks can read it."
   }
  ],
- "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s own distance-3 surface-code patch, X-basis memory, held for 1 to 4 rounds, each round count compiled once by the client’s default compile, run twice on each processor as 16 interleaved copies of 2,000 shots per arm per round count, 19 November 2026. Their arm runs the compiled circuit as is. The calibrated arm adds the rotation, from the turn measured in an earlier calibration job. One decoder, exact minimum-weight matching with uniform weights, reads both arms. Logical error per round is fitted across 1 to 4 rounds per copy. Intervals are 99 % paired intervals over the copies. Job records for every run: quantumidleaudit.com/demo-error-correction.",
+ "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s own distance-3 surface-code patch, X-basis memory, held for 1 to 4 rounds, each round count compiled once by the client’s default compile, run twice on each processor as 16 interleaved copies of 2,000 shots per arm per round count, 19 November 2026. Their arm runs the compiled circuit as is. The calibrated arm adds the rotation, from the turn measured in an earlier calibration job. One decoder, exact minimum-weight matching with uniform weights, reads both arms. Logical error per round is fitted across 1 to 4 rounds per copy. Intervals are 99% paired intervals over the copies. Job records for every run: https://quantumidleaudit.com/demo-error-correction.",
  "sample": "Sample report. Built from Heuremen’s own demonstration runs on its IBM account. No client data."
 }

@@ -37,7 +37,7 @@
    "n": 1,
    "figure": "Energy error, in mHa, six copies per chip",
    "ibm_states": "−1.85728 Ha",
-   "chip": "kingston; runs 1 and 2",
+   "chip": "kingston, runs 1 and 2",
    "ibm_doc": "12.8 (run 1) · 12.8 (run 2)",
    "delivered": "3.5 (run 1) · 2.6 (run 2)",
    "deviation": "3.6x lower in run 1. CONSISTENT in run 1, BELOW in run 2",
@@ -47,7 +47,7 @@
    "n": 2,
    "figure": "Energy error, in mHa, six copies per chip",
    "ibm_states": "−1.85728 Ha",
-   "chip": "fez; runs 1 and 2",
+   "chip": "fez, runs 1 and 2",
    "ibm_doc": "14.8 (run 1) · 15.3 (run 2)",
    "delivered": "0.9 (run 1) · 2.9 (run 2)",
    "deviation": "More than 5x lower in run 1. BELOW in both runs",
@@ -57,7 +57,7 @@
    "n": 3,
    "figure": "Energy error, in mHa, six copies per chip",
    "ibm_states": "−1.85728 Ha",
-   "chip": "marrakesh; runs 1 and 2",
+   "chip": "marrakesh, runs 1 and 2",
    "ibm_doc": "17.8 (run 1) · 17.0 (run 2)",
    "delivered": "4.6 (run 1) · 2.2 (run 2)",
    "deviation": "3.9x lower in run 1. BELOW in both runs",
@@ -78,7 +78,7 @@
   {
    "n": 5,
    "record": "Readout error on the read qubit q55",
-   "chip": "kingston; the client’s layout",
+   "chip": "kingston, the client’s layout",
    "ibm_doc": "Stated q55 0.0044 (IBM’s average of both flips), live record of 18 November (Eastern)",
    "shows": "q55 read a 0 as a 1 at 0.016 (run 1) and 0.011 (run 2) against a record of 0.0044."
   },
@@ -113,6 +113,6 @@
    "how": "Every bit right, ours against that correction: higher on fez and marrakesh in run 1 (by 0.037 and 0.040) and on kingston and marrakesh in run 2 (by 0.030 and 0.059). The other two gaps, 0.016 and 0.020, sit inside the 0.02 margin set before the run."
   }
  ],
- "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s own phase-estimation circuit for the hydrogen molecule, five phase bits read mid-circuit with feedforward, IBM’s default layout, run twice on each processor as six copies, 19 November 2026. Both arms read the same shots. Their arm takes the bits as read. Ours corrects each bit with gate error measured on the circuit’s two edges and that day’s readout table, both taken before the main job. Error is the absolute gap to the exact energy, −1.85728 Ha. The margin set before the run is 10 mHa. Job records for every run: quantumidleaudit.com/demo-chemistry.",
+ "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s own phase-estimation circuit for the hydrogen molecule, five phase bits read mid-circuit with feedforward, IBM’s default layout, run twice on each processor as six copies, 19 November 2026. Both arms read the same shots. Their arm takes the bits as read. Ours corrects each bit with gate error measured on the circuit’s two edges and that day’s readout table, both taken before the main job. Error is the absolute gap to the exact energy, −1.85728 Ha. The margin set before the run is 10 mHa. Job records for every run: https://quantumidleaudit.com/demo-chemistry.",
  "sample": "Sample report. Built from Heuremen’s own demonstration runs on its IBM account. No client data."
 }

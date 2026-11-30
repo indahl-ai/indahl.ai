@@ -1,19 +1,19 @@
 {
  "feed": "https://indahl.ai/campus/live.json",
- "feed_sha256": "60d7fc248f80f3dd4c31e4e60016206853316fd1f6212245c45a2bb7c7d02652",
+ "feed_sha256": "dfdd630c6e4da58ecaab50d8b5057ceb5082a2442a36a40d8cfaffcd577dadb6",
  "headline": {
   "desk": "CAMPUS",
-  "display": "269 of 305",
+  "display": "271 of 306",
   "hi": null,
   "keys": [
-   2
+   3
   ],
   "lo": null,
-  "n": 269,
-  "of": 305,
+  "n": 271,
+  "of": 306,
   "outcome": null,
-  "value": 269
+  "value": 271
  },
- "read_at": "2026-11-22T18:39:43Z",
- "stamp": "22 Nov 16:58"
+ "read_at": "2026-11-30T20:46:53Z",
+ "stamp": "30 Nov 19:52"
 }

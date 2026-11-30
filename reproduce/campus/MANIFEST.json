@@ -9,16 +9,16 @@
  "desk": "campus",
  "inputs": [
   {
-   "bytes": 19183154,
+   "bytes": 32233483,
    "gzip_added": true,
-   "modified": "2026-11-22T17:09:10Z",
+   "modified": "2026-11-30T20:02:03Z",
    "path": "data/reads.jsonl",
-   "sha256": "606eeeef6d9d9a70c1509e9df48241cf9d2fe5bf953c68ece11dc13dfc8ce53d",
+   "sha256": "0c48ae5564ec3f84527727fafc5287fc7330b2dadb3f0a7e06ddb4639dfd1eae",
    "stored": "data/reads.jsonl.gz",
-   "stored_sha256": "f8d7af42921bc2f02858cad00d70f9ec8519ab0bb64d120f30ac69697a5260db"
+   "stored_sha256": "6899b099908cc7adde889b21730db77bd88cfc5f55c3a4aff2d59bfd22e66974"
   }
  ],
- "made": "2026-11-22T18:39:43Z",
+ "made": "2026-11-30T20:46:53Z",
  "mode": "fetch",
  "name": "CAMPUS",
  "reference": [

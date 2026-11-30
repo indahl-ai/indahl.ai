@@ -22,6 +22,12 @@ BANNED = BANNED_PRIVATE + [r'\bphi\b', r'golden', r'Specialist', r'[Dd]arkwave',
           r'prepared by', r'\bAI\b', r'Claude', r'SHA-?256', r'\bhash\b', r'\$\s?\d', r'\bUSD\b', r'invoice total']
 
 
+def _link(t):
+    """30 Nov 2026: printed URLs are real links and never break across a line (a break after "demo-" left half a URL)."""
+    import re as _r
+    return _r.sub(r'(https://[^\s<]+?)(\.?)(?=\s|$)', lambda m: '<a href="%s" style="white-space:nowrap;color:inherit">%s</a>%s' % (m.group(1), m.group(1), m.group(2)), t)
+
+
 def withdrawn_hits(text):
     """29 Nov 2026 (the owner): refuse withdrawn claims; quoted corrections are allowed."""
     import os, re as _re
@@ -87,7 +93,7 @@ def body(d, fx_pt, fx_break=False, rn_break=False):
     for r in d['effects']:
         out.append('<tr>' + cell(r['n']) + cell(r['effect']) + cell(r['ibm_states']) +
                    cell(r['delivered'] + f'<div class="h">{r["how"]}</div>') + '</tr>')
-    out += ['</table>', '', f'<p class="small">{html.escape(d["method"], quote=False)}</p>',
+    out += ['</table>', '', f'<p class="small">{_link(html.escape(d["method"], quote=False))}</p>',
             '<div style="margin-top:8px;text-align:left;font:10pt/1.3 Lora,Georgia,serif;color:var(--ink-mid)">'
             f'{FOOTER}</div>']
     return '\n'.join(out)

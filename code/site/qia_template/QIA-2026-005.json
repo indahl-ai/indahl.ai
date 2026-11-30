@@ -13,7 +13,7 @@
    "Measure",
    "Chip",
    "Their run (values read raw)",
-   "Ours, calibrated [99 % interval of the difference]"
+   "Ours, calibrated [99% interval of the difference]"
   ],
   "states": "Against",
   "rn_title": "Figures the run depended on",
@@ -92,10 +92,10 @@
    "n": 7,
    "effect": "One exponent per chip",
    "ibm_states": "Each chip’s earlier job",
-   "delivered": "kingston 0.18, from an earlier independent run. fez and marrakesh from each chip’s own pilot. Frozen before the run. Nothing was fitted on these shots.",
+   "delivered": "kingston 0.18, from an earlier independent run. fez and marrakesh from each chip’s own trial run. Frozen before the run. Nothing was fitted on these shots.",
    "how": "The same frozen exponents served both runs, with a fresh gate measurement and fresh shots each time."
   }
  ],
- "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s own 10-qubit spin chain, 20 time steps, layout and shots, run twice on each processor as four interleaved copies, 19 November 2026. Their arm reads values raw. Ours corrects each value for gate decay, using gate error measured on the chain in the same session. Error is the mean absolute gap to the exact answer over steps 2 to 20. Intervals are 99 % paired, run 1. Job records for every run: quantumidleaudit.com/demo-simulation.",
+ "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s own 10-qubit spin chain, 20 time steps, layout and shots, run twice on each processor as four interleaved copies, 19 November 2026. Their arm reads values raw. Ours corrects each value for gate decay, using gate error measured on the chain in the same session. Error is the mean absolute gap to the exact answer over steps 2 to 20. Intervals are 99% paired, run 1. Job records for every run: https://quantumidleaudit.com/demo-simulation.",
  "sample": "Sample report. Built from Heuremen’s own demonstration runs on its IBM account. No client data."
 }

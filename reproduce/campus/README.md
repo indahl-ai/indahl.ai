@@ -10,14 +10,14 @@ This kit recomputes the CAMPUS headline number and its outcome label with the de
 python3 run.py --check
 ```
 
-Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `975e05958a91b4d456f879d871322bb9f9474b09d22abd58595490103ad9d20b`.
+Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `39921a429f4744e49332e94f316d00b5a189b95ecd057991ceae1e3437226604`.
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/campus/live.json served it at the feed stamp 22 Nov 16:58, read by us at 2026-11-22T18:39:43Z. The feed bytes had sha256 `60d7fc248f80f3dd4c31e4e60016206853316fd1f6212245c45a2bb7c7d02652`.
+The headline as the live feed https://indahl.ai/campus/live.json served it at the feed stamp 30 Nov 19:52, read by us at 2026-11-30T20:46:53Z. The feed bytes had sha256 `dfdd630c6e4da58ecaab50d8b5057ceb5082a2442a36a40d8cfaffcd577dadb6`.
 
-- number: 269 of 305
-- value: 269
+- number: 271 of 306
+- value: 271
 - outcome: none, this headline carries no outcome label
 
 The live page can move inside the interval between releases. Each move outside it, or a change of label, gets a new row in the indahl.ai ledger, and a release is refused until this kit reproduces the number that row covers. The headline fields are the ones the ledger reads (`kit.json`, headline).
@@ -40,7 +40,7 @@ As the CAMPUS data pack lists them. Credit each source when using its values.
 
 | File | Bytes | sha256 |
 |---|---|---|
-| data/reads.jsonl | 19,183,154 | `606eeeef6d9d9a70c1509e9df48241cf9d2fe5bf953c68ece11dc13dfc8ce53d` |
+| data/reads.jsonl | 32,233,483 | `0c48ae5564ec3f84527727fafc5287fc7330b2dadb3f0a7e06ddb4639dfd1eae` |
 
 ## Code
 

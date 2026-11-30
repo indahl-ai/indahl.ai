@@ -13,7 +13,7 @@
    "Measure",
    "Chip",
    "Their run (fit with no noise term)",
-   "Ours, calibrated [99 % interval of the difference]"
+   "Ours, calibrated [99% interval of the difference]"
   ],
   "states": "Exact price",
   "rn_title": "Figures the run depended on",
@@ -37,7 +37,7 @@
    "n": 1,
    "figure": "Error in the option price, mean per copy over 32 copies",
    "ibm_states": "8.2543",
-   "chip": "fez; runs 1 and 2",
+   "chip": "fez, runs 1 and 2",
    "ibm_doc": "1.046 (run 1) · 1.079 (run 2)",
    "delivered": "0.067 (run 1) · 0.069 (run 2)",
    "deviation": "15.5x lower in run 1 and more than 15 times lower in run 2. Ours better in both runs",
@@ -47,17 +47,17 @@
    "n": 2,
    "figure": "Error in the option price, mean per copy over 32 copies",
    "ibm_states": "8.2543",
-   "chip": "kingston; runs 1 and 2",
+   "chip": "kingston, runs 1 and 2",
    "ibm_doc": "0.532 (run 1) · 0.586 (run 2)",
    "delivered": "0.209 (run 1) · 0.068 (run 2)",
-   "deviation": "2.5x and 8.6x lower; ours better in both runs",
+   "deviation": "2.5x and 8.6x lower, ours better in both runs",
    "how": "Ours minus theirs: −0.336 to −0.309 (run 1), −0.623 to −0.412 (run 2)."
   },
   {
    "n": 3,
    "figure": "Error in the option price, mean per copy over 32 copies",
    "ibm_states": "8.2543",
-   "chip": "marrakesh; runs 1 and 2 (layout-fault control)",
+   "chip": "marrakesh, runs 1 and 2 (layout-fault control)",
    "ibm_doc": "1.910 (run 1) · 1.854 (run 2)",
    "delivered": "0.360 (run 1) · 0.357 (run 2)",
    "deviation": "5.3x and 5.2x lower than the client, but not a calibrated result: this chip is our layout-fault control",
@@ -68,31 +68,31 @@
    "figure": "Error with all 32 copies pooled into one estimate",
    "ibm_states": "8.2543",
    "chip": "fez, marrakesh, kingston",
-   "ibm_doc": "fez 8.4 % and 17.8 % off · marrakesh 23.1 % and 22.5 % · kingston 6.4 % and 6.2 %",
-   "delivered": "fez 0.36 % and 0.75 % off · marrakesh 4.34 % and 4.34 % · kingston 2.55 % and 0.01 %",
-   "deviation": "More shots do not fix the default price; the calibrated price lands within 4.4 %",
-   "how": "Percent of the exact price, run 1 and run 2. Pooling 128,000 shots per rung leaves the client’s price 6 to 23 % off."
+   "ibm_doc": "fez 8.4% and 17.8% off · marrakesh 23.1% and 22.5% · kingston 6.4% and 6.2%",
+   "delivered": "fez 0.36% and 0.75% off · marrakesh 4.34% and 4.34% · kingston 2.55% and 0.01%",
+   "deviation": "More shots do not fix the default price. The calibrated price lands within 4.4%",
+   "how": "Percent of the exact price, run 1 and run 2. Pooling 128,000 shots per rung leaves the client’s price 6 to 23% off."
   }
  ],
  "record_notes": [
   {
    "n": 5,
    "record": "Two-qubit gate error on the run’s two pairs",
-   "chip": "fez; pairs 51–58 and 58–71",
+   "chip": "fez, pairs 51–58 and 58–71",
    "ibm_doc": "“The reported properties come from calibration procedures that typically run about once a day. Superconducting qubits, however, can drift on shorter timescales.”",
    "shows": "Stated 0.00414 and 0.0025. Measured the same session on these pairs, single-qubit layer included as in IBM’s figure: 0.69 to 0.72 times stated in run 1."
   },
   {
    "n": 6,
    "record": "Two-qubit gate error on the run’s two pairs",
-   "chip": "marrakesh; pairs 133–134 and 134–135",
+   "chip": "marrakesh, pairs 133–134 and 134–135",
    "ibm_doc": "—",
    "shows": "Stated 0.0168 and 0.002: the record itself puts one pair of the layout it picks at about eight times the error of its neighbor. Measured the same session on these pairs, single-qubit layer included as in IBM’s figure: 1.18 to 1.24 times stated in run 1."
   },
   {
    "n": 7,
    "record": "Two-qubit gate error on the run’s two pairs",
-   "chip": "kingston; pairs 105–106 and 105–117",
+   "chip": "kingston, pairs 105–106 and 105–117",
    "ibm_doc": "—",
    "shows": "Stated 0.00115 and 0.00103. Measured the same session on these pairs, single-qubit layer included as in IBM’s figure: 1.45 to 1.49 times stated in run 1, 1.56 and 2.47 times in run 2."
   }
@@ -109,10 +109,10 @@
    "n": 9,
    "effect": "How strongly the fade is weighted, per chip",
    "ibm_states": "Each chip’s earlier hardware run",
-   "delivered": "fez 1.35 · marrakesh 1.50 · kingston 0.63. Frozen before the run; nothing was fitted on these shots.",
-   "how": "On marrakesh the weight sits at the edge of the range searched: the layout carries a fault a fade term cannot absorb, which is where the 4.3 % left over sits. The plan keeps marrakesh as a layout-fault control, not a calibration."
+   "delivered": "fez 1.35 · marrakesh 1.50 · kingston 0.63. Frozen before the run. Nothing was fitted on these shots.",
+   "how": "On marrakesh the weight sits at the edge of the range searched: the layout carries a fault a fade term cannot absorb, which is where the 4.3% left over sits. The plan keeps marrakesh as a layout-fault control, not a calibration."
   }
  ],
- "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s own amplitude-estimation circuit, layout and shots, run twice on each processor as 32 interleaved copies, 19 November 2026. Their arm fits with no noise term; ours adds a fade term from gate error measured on the chip in the same session. Error is the absolute gap to the exact price, 8.2543. Intervals are 99 %. Job records for every run: quantumidleaudit.com/demo-finance.",
+ "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s own amplitude-estimation circuit, layout and shots, run twice on each processor as 32 interleaved copies, 19 November 2026. Their arm fits with no noise term. Ours adds a fade term from gate error measured on the chip in the same session. Error is the absolute gap to the exact price, 8.2543. Intervals are 99%. Job records for every run: https://quantumidleaudit.com/demo-finance.",
  "sample": "Sample report. Built from Heuremen’s own demonstration runs on its IBM account. No client data."
 }

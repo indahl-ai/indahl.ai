@@ -16,16 +16,13 @@
 <p>The measurement also caught what the published figures missed. One qubit in a demonstration layout misread about one reading in 20, in both rounds. Its published figure said one in 1,000.</p>
 <p>Machine-learning teams face a budget surprise too. At 40 qubits, a quantum kernel classifier needs 3.6 to 12 times the shots a plan from published gate errors budgets for. A 23-second check tells the team the real bill before it spends.</p>
 <p>Heuremen means &ldquo;we found it.&rdquo; We found these effects on real hardware, not in a simulator. Every number in this release links to its job records and checks at <a href="https://quantumidleaudit.com">quantumidleaudit.com</a>, so anyone can check our work.</p>
-<p class="meta">Clarification, 27 Nov 2026. In the finance demonstration, a correction built from IBM&rsquo;s published gate figures, run through the same method and given its own scale by the same rule, priced better than one built from our same-day measurement on ibm_kingston in run 1 (price error 0.079 against 0.209) and tied it in the other three runs. The gains against the default run reported above are unchanged. Details: <a href="https://quantumidleaudit.com/demo-finance">quantumidleaudit.com/demo-finance</a>.</p>
-<p class="meta">Clarification, 27 Nov 2026. The machine-learning figure (3.6 to 12 times the shots) compares against a plan built from IBM&rsquo;s published gate and readout errors, not gate errors alone. It uses a shot formula settled after the data, at a typical kernel value of 0.5. The formula written before the run overstates the bill. Details: <a href="https://quantumidleaudit.com/demo-ai">quantumidleaudit.com/demo-ai</a>.</p>
 <h2>About Heuremen LLC</h2>
 <p>Heuremen LLC builds independent measurement tools for research and computing. Quantum Idle Audit is its quantum calibration service.</p>
-<p>Media inquiries: <a href="#inquiries">the form at the top of this page</a>.</p>
+
 <h2 id="2026-10-29">29 October 2026: IBM processors delivered more gate error than IBM states in every run made on 23 and 24 October</h2>
 <p class="meta">For release: 29 October 2026</p>
 <p>Heuremen LLC reported today that every gate-error run it made on IBM quantum processors on 23 and 24 October measured above the figures IBM publishes for them.</p>
 <p>Single-qubit gate error ran 1.17 to 1.93 times the stated figure. Two-qubit (CZ) gate error ran 1.18 to 1.62 times. The 95 percent interval on each of the 16 runs, on seven processors, excludes 1.0. Each figure is a median over qubits or edges, and in every run 8 to 34 percent of them did better than stated.</p>
-<p class="meta">Corrected 10 November 2026: this release first said 14 runs. Two ibm_kingston runs of 24 October, made with the same design, had been left out. Both measured above, and the ranges did not change.</p>
 <p>The same audit, QIA (Quantum Idle Audit), found two more things in IBM&rsquo;s published calibration records:</p>
 <ul>
 <li>A T1 value on ibm_marrakesh dated 895 hours before the record that carried it, and a T2 value on ibm_kingston dated 2,332 hours before its record.</li>

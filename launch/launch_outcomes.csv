@@ -1,4 +1,4 @@
 path,label,outcome,n,of,share,lo,hi,who,lead,later_than_24h,earlier_than_24h,over_24h,reason
-/cells[0],All providers,CANNOT_TELL,27,,0.0,0.0,0.125,All providers,1 day,0,0,0,TOO_WIDE_TO_RESOLVE
-/cells[1],All providers,CANNOT_TELL,16,,0.5,0.28,0.72,All providers,7 days,8,0,8,TOO_WIDE_TO_RESOLVE
+/cells[0],All providers,CANNOT_TELL,28,,0.0,0.0,0.121,All providers,1 day,0,0,0,TOO_WIDE_TO_RESOLVE
+/cells[1],All providers,CANNOT_TELL,17,,0.471,0.262,0.69,All providers,7 days,8,0,8,TOO_WIDE_TO_RESOLVE
 /cells[2],All providers,CANNOT_TELL,1,,0.0,0.0,0.793,All providers,30 days,0,0,0,TOO_WIDE_TO_RESOLVE

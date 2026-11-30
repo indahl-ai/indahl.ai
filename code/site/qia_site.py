@@ -15,7 +15,7 @@ import json as _stdj; STD_NAME = _stdj.load(open(os.path.join(HERE, '..', 'fault
 SAMPLE_PDF = '/qia-2026-002.pdf'   # 20 Nov 2026 (the owner): the sample is a calibrated run report; the IBM bill stays on indahl.ai/qia only
 SAMPLE_DOI = 'https://doi.org/10.5281/zenodo.23169755'
 CONTACT = I + '/contact'
-PRICES = {'audit': '$500', 'monitor': '$2,500 a month', 'pilot': '$2,500 for 30 days'}   # 18 Nov 2026: the owner's decided sheet    # the owner's numbers go here, e.g. 'From $X'
+PRICES = {'audit': '$500', 'monitor': 'From $750 a month', 'pilot': 'From $750 for 30 days'}   # 30 Nov 2026 (the owner): tiered prices   # 18 Nov 2026: the owner's decided sheet    # the owner's numbers go here, e.g. 'From $X'
 
 
 def price(k):

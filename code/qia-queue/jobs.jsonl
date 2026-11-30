@@ -2360,3 +2360,7 @@
 {"id": "dc6u2cts2omc738ikfag", "backend": "ibm_marrakesh", "created": "2026-11-30T20:48:51.655626Z", "wait_s": 1.411145}
 {"id": "dc6u2cdhdvas73bt2n60", "backend": "ibm_kingston", "created": "2026-11-30T20:48:50.024881Z", "wait_s": 1.398172}
 {"id": "dc6u2bls2omc738ikf7g", "backend": "ibm_boston", "created": "2026-11-30T20:48:46.832462Z", "wait_s": 1.149563}
+{"id": "dc6uuj5s2omc738im7r0", "backend": "ibm_pittsburgh", "created": "2026-11-30T21:49:00.606428Z", "wait_s": 1.376556}
+{"id": "dc6uuidhdvas73bt4img", "backend": "ibm_kingston", "created": "2026-11-30T21:48:57.135052Z", "wait_s": 1844.534388}
+{"id": "dc6uuiinj2vs73dng010", "backend": "ibm_marrakesh", "created": "2026-11-30T21:48:59.039267Z", "wait_s": 2050.393579}
+{"id": "dc6u2c5hdvas73bt2n50", "backend": "ibm_fez", "created": "2026-11-30T20:48:48.551015Z", "wait_s": 5597.876453}

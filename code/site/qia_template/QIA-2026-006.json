@@ -58,7 +58,7 @@
    "figure": "Logical error per round, fitted across 1 to 4 rounds, 16 copies",
    "ibm_states": "lower",
    "chip": "marrakesh; runs 1 and 2",
-   "ibm_doc": "0.284 (run 1) · run 2 per-round rate not printed",
+   "ibm_doc": "0.284 (run 1)",
    "delivered": "0.175 (run 1) · lower at 2, 3 and 4 rounds in run 2",
    "deviation": "1.62x lower in run 1. BELOW",
    "how": "Calibrated minus client per round, run 1: −0.131 to −0.087. Run 2 came after IBM recalibrated: calibrated 0.337 vs client 0.370 at 2 rounds, 0.407 vs 0.473 at 3, 0.382 vs 0.486 at 4. The client arm read worse that day, so its size is not comparable to run 1."

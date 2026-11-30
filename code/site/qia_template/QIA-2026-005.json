@@ -70,7 +70,7 @@
    "record": "Two-qubit gate error on the chain’s edges",
    "chip": "kingston, fez, marrakesh",
    "ibm_doc": "“The reported properties come from calibration procedures that typically run about once a day. Superconducting qubits, however, can drift on shorter timescales.”",
-   "shows": "Stated: kingston 0.00103 to 0.00247 on 9 edges, mean 0.00165 · fez 0.00165 to 0.00292 · marrakesh 0.00161 to 0.00452. Measured on the same edges minutes before each main job, and that figure drives the correction. No measured-to-stated ratio is printed while the benchmark is rechecked."
+   "shows": "Stated: kingston 0.00103 to 0.00247 on 9 edges, mean 0.00165 · fez 0.00165 to 0.00292 · marrakesh 0.00161 to 0.00452. Measured on the same edges minutes before each main job, and that figure drives the correction."
   },
   {
    "n": 5,
@@ -94,13 +94,6 @@
    "ibm_states": "Each chip’s earlier job",
    "delivered": "kingston 0.18, from an earlier independent run. fez and marrakesh from each chip’s own pilot. Frozen before the run. Nothing was fitted on these shots.",
    "how": "The same frozen exponents served both runs, with a fresh gate measurement and fresh shots each time."
-  },
-  {
-   "n": 8,
-   "effect": "Against a client who already corrects with IBM’s stated gate error",
-   "ibm_states": "The same correction, at the stated figure",
-   "delivered": "Not compared. The measured-to-stated gate ratio is withdrawn and being rechecked.",
-   "how": "For spin dynamics the gain is the decay correction itself."
   }
  ],
  "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s own 10-qubit spin chain, 20 time steps, layout and shots, run twice on each processor as four interleaved copies, 19 November 2026. Their arm reads values raw. Ours corrects each value for gate decay, using gate error measured on the chain in the same session. Error is the mean absolute gap to the exact answer over steps 2 to 20. Intervals are 99 % paired, run 1. Job records for every run: quantumidleaudit.com/demo-simulation.",

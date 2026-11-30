@@ -80,21 +80,21 @@
    "record": "Two-qubit gate error on the run’s two pairs",
    "chip": "fez; pairs 51–58 and 58–71",
    "ibm_doc": "“The reported properties come from calibration procedures that typically run about once a day. Superconducting qubits, however, can drift on shorter timescales.”",
-   "shows": "Stated 0.00414 and 0.0025. Measured the same session on these pairs. No measured-to-stated ratio is printed while a known-answer test settles the benchmark."
+   "shows": "Stated 0.00414 and 0.0025. Measured the same session on these pairs, single-qubit layer included as in IBM’s figure: 0.69 to 0.72 times stated in run 1."
   },
   {
    "n": 6,
    "record": "Two-qubit gate error on the run’s two pairs",
    "chip": "marrakesh; pairs 133–134 and 134–135",
    "ibm_doc": "—",
-   "shows": "Stated 0.0168 and 0.002: the record itself puts one pair of the layout it picks at about eight times the error of its neighbor. Measured the same session on these pairs. No measured-to-stated ratio is printed while a known-answer test settles the benchmark."
+   "shows": "Stated 0.0168 and 0.002: the record itself puts one pair of the layout it picks at about eight times the error of its neighbor. Measured the same session on these pairs, single-qubit layer included as in IBM’s figure: 1.18 to 1.24 times stated in run 1."
   },
   {
    "n": 7,
    "record": "Two-qubit gate error on the run’s two pairs",
    "chip": "kingston; pairs 105–106 and 105–117",
    "ibm_doc": "—",
-   "shows": "Stated 0.00115 and 0.00103. Measured the same session on these pairs. No measured-to-stated ratio is printed while a known-answer test settles the benchmark."
+   "shows": "Stated 0.00115 and 0.00103. Measured the same session on these pairs, single-qubit layer included as in IBM’s figure: 1.45 to 1.49 times stated in run 1, 1.56 and 2.47 times in run 2."
   }
  ],
  "effects": [

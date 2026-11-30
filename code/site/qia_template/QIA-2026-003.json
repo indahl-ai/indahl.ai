@@ -110,7 +110,7 @@
    "effect": "Against a client who already corrects with IBM’s stated gate error",
    "ibm_states": "The same correction, at the stated figure",
    "delivered": "Ours 1 to 5 mHa lower on every chip in both runs. That gap sits inside the 10 mHa margin set before the run, so the word there is CONSISTENT.",
-   "how": "The share of shots with every bit right is not compared here: the measured gate figure comes from a benchmark fit that reads high, and a larger correction can score better on that count without being more accurate."
+   "how": "Every bit right, ours against that correction: higher on fez and marrakesh in run 1 (by 0.037 and 0.040) and on kingston and marrakesh in run 2 (by 0.030 and 0.059). The other two gaps, 0.016 and 0.020, sit inside the 0.02 margin set before the run."
   }
  ],
  "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s own phase-estimation circuit for the hydrogen molecule, five phase bits read mid-circuit with feedforward, IBM’s default layout, run twice on each processor as six copies, 19 November 2026. Both arms read the same shots. Their arm takes the bits as read. Ours corrects each bit with gate error measured on the circuit’s two edges and that day’s readout table, both taken before the main job. Error is the absolute gap to the exact energy, −1.85728 Ha. The margin set before the run is 10 mHa. Job records for every run: quantumidleaudit.com/demo-chemistry.",

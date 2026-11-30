@@ -80,7 +80,7 @@
    "record": "Two-qubit gate error, stated per coupler",
    "chip": "kingston; pairs 105–106 and 105–117",
    "ibm_doc": "“The reported properties come from calibration procedures that typically run about once a day. Superconducting qubits, however, can drift on shorter timescales.”",
-   "shows": "Measured the same day on these two pairs, in the finance run. No measured-to-stated ratio is printed while a known-answer test settles the benchmark. No pair on the client’s layout is stated above 5 %, so all 111 edges were kept."
+   "shows": "Measured the same day on these two pairs, in the finance run, single-qubit layer included as in IBM’s figure: 1.45 to 1.49 times stated. No pair on the client’s layout is stated above 5 %, so all 111 edges were kept."
   },
   {
    "n": 6,
@@ -111,13 +111,6 @@
    "ibm_states": "The client’s graph, layout, angles and shots",
    "delivered": "Unchanged. One short calibration job before the run and zero extra shots in the client’s circuit. Readout is not corrected in any arm.",
    "how": "All three readings come from the same shots, so the gap is the correction, not luck of the draw."
-  },
-  {
-   "n": 10,
-   "effect": "Against a client who already corrects with IBM’s stated gate error",
-   "ibm_states": "The same rescale, at the stated figure",
-   "delivered": "Not scored on this report. The comparison is being rechecked before it is printed.",
-   "how": "The measurement runs gates in layers, which IBM notes reads higher than its isolated figure. With readout uncorrected in every arm, a larger correction can score higher without being more accurate. The gains against the default run above are unchanged."
   }
  ],
  "method": "Method: “The client” here is a stand-in: the same circuit run as a client would submit it, without the calibration. the client’s max-cut problem on each chip’s own coupler map over its first 100 qubits (111 edges), one QAOA layer, IBM’s default layout, run twice on each processor as 12 copies of 10,000 shots, 19 November 2026. Their arm reads counts raw. Ours rescales the cut by the shrink predicted from gate error measured on the client’s layout before the run. Readout is not corrected in any arm. Intervals are 99 %, paired by copy, with the measurement’s own fit error added. Job records for every run: quantumidleaudit.com/demo-optimization.",

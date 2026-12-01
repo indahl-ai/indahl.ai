@@ -10,14 +10,14 @@ This kit recomputes the CADENCE headline number and its outcome label with the d
 python3 run.py --check
 ```
 
-Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `a3b2bae6cd474e95b99655cc00bcd99019772cb2e299294792883679fb981e37`.
+Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `56f17ef1786d995a1ffcce89ee18911f52a392e6bd150a587140445edc9d094e`.
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/cadence/live.json served it at the feed stamp 28 Nov 15:48, read by us at 2026-11-28T16:30:22Z. The feed bytes had sha256 `e3a5c96bda649e7bfcd13200e007cedfe18cde230ff7381891b8eba11d7906cc`.
+The headline as the live feed https://indahl.ai/cadence/live.json served it at the feed stamp 01 Dec 10:48, read by us at 2026-12-01T11:49:16Z. The feed bytes had sha256 `fa9691661cab9924c2cb5ee3d22e3afaf79538c02420cf5a85056e7883bf6a55`.
 
-- number: 641 of 1,243
-- value: 641
+- number: 640 of 1,247
+- value: 640
 - outcome: none, this headline carries no outcome label
 
 The live page can move inside the interval between releases. Each move outside it, or a change of label, gets a new row in the indahl.ai ledger, and a release is refused until this kit reproduces the number that row covers. The headline fields are the ones the ledger reads (`kit.json`, headline).
@@ -36,14 +36,14 @@ As the CADENCE data pack lists them. Credit each source when using its values.
 
 | File | Bytes | sha256 |
 |---|---|---|
-| data/portal_bls.json | 828 | `857eec71a865e4a3f9299c58dfaf241524c506353a5e01225eb5b458b00f0bbf` |
-| data/portal_cdc.json | 125,724 | `d0e2de02939982cc7213664be91de8b3b51b40385ab5043596f365ecfc2a0f52` |
-| data/portal_cms.json | 2,287,301 | `835e026b7a69d7191d4ebeedfec152413a084e2ff61d9176a5c4dcd826253a65` |
-| data/portal_energy.json | 98,897 | `0cbfbf77e697814dc26b1af2b37b718c5247b250d01c8f9f84b76fc04abbd1e2` |
-| data/portal_healthcare_gov.json | 39,053 | `fc789364a4c55ef27322dc18acc3e5c167d679c108df8bf4ad5025ebf16784fe` |
-| data/portal_healthdata_gov.json | 449,464 | `7df402ddd5ddd9aaa18253cd627c84599233e89576b15c8ece0dd48b3938df00` |
-| data/portal_labor.json | 98,682 | `654b4d1f5f4b2c1e1a221d2f7e897b2a8bd00e83ae1f75d554ad3b911c0781bf` |
-| data/portal_veterans_affairs.json | 205,198 | `40ad68bee5afa42ee0e1425d08cb2c82a4450713dbc65481bb134815e7539d35` |
+| data/portal_bls.json | 828 | `56d1f2bc1e10294effc054bea18b312523f023793d61866784dde6bdf4035c5b` |
+| data/portal_cdc.json | 128,742 | `68d4a7a374c6403faa14112307115b380bc7c069b5462bb6e8b049ff6ea397ad` |
+| data/portal_cms.json | 2,287,991 | `76a256fbfc4f29289ef8c8f86a9774de378f8988ac2f84cd706ffaa5bfcda83d` |
+| data/portal_energy.json | 98,897 | `acf40e96dbdd75b3a965ce93f4f3271c70253aacd8f7e211cc3af6e7b955bade` |
+| data/portal_healthcare_gov.json | 39,052 | `a17904bce0f35eb178e8cd040829ba67dc199d3a1f0ad5b0bf01998ccaae1e35` |
+| data/portal_healthdata_gov.json | 449,464 | `9b877bf68898ac6ed37b06ee148efda69bb0337fdeb768e35473964b13121518` |
+| data/portal_labor.json | 98,683 | `e7b34454146ca0a55955427c90a13421ca3fc18024fdfacd2aa59668e5da303d` |
+| data/portal_veterans_affairs.json | 205,198 | `fb22c3385056ad28fed418b3c45ade4407737e26ee62f63404de8f29a807fb41` |
 
 ## Code
 

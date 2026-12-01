@@ -11,77 +11,77 @@
   {
    "bytes": 828,
    "gzip_added": true,
-   "modified": "2026-11-27T16:47:50Z",
+   "modified": "2026-11-30T19:48:31Z",
    "path": "data/portal_bls.json",
-   "sha256": "857eec71a865e4a3f9299c58dfaf241524c506353a5e01225eb5b458b00f0bbf",
+   "sha256": "56d1f2bc1e10294effc054bea18b312523f023793d61866784dde6bdf4035c5b",
    "stored": "data/portal_bls.json.gz",
-   "stored_sha256": "8bcac40fe8341dec090ef22547d45bbeebd29465edb6d9ad43da0d8b49e4146c"
+   "stored_sha256": "94c3cc500fafa429236e3d09b02f2b783c23aa83bd0105aea2b89371cf6f963e"
   },
   {
-   "bytes": 125724,
+   "bytes": 128742,
    "gzip_added": true,
-   "modified": "2026-11-28T07:48:39Z",
+   "modified": "2026-12-01T10:48:27Z",
    "path": "data/portal_cdc.json",
-   "sha256": "d0e2de02939982cc7213664be91de8b3b51b40385ab5043596f365ecfc2a0f52",
+   "sha256": "68d4a7a374c6403faa14112307115b380bc7c069b5462bb6e8b049ff6ea397ad",
    "stored": "data/portal_cdc.json.gz",
-   "stored_sha256": "aafb995aaafed262d2b0d86ec38f194e8b401c7aa452dfb0316d6f2a42934456"
+   "stored_sha256": "1cad66d8c7299ae76c69a2b8b0a8fcc5ce98b340b8616e84c6067a085b32eee6"
   },
   {
-   "bytes": 2287301,
+   "bytes": 2287991,
    "gzip_added": true,
-   "modified": "2026-11-28T06:48:30Z",
+   "modified": "2026-12-01T09:48:11Z",
    "path": "data/portal_cms.json",
-   "sha256": "835e026b7a69d7191d4ebeedfec152413a084e2ff61d9176a5c4dcd826253a65",
+   "sha256": "76a256fbfc4f29289ef8c8f86a9774de378f8988ac2f84cd706ffaa5bfcda83d",
    "stored": "data/portal_cms.json.gz",
-   "stored_sha256": "bccb92ea048923302e2e2ebc7ac76d970d26ea2610d302c098d595a92ebf3880"
+   "stored_sha256": "9842ec10234804b8c67d9067ffa7cdbd08cb293db55189fe92a39fd56b98a124"
   },
   {
    "bytes": 98897,
    "gzip_added": true,
-   "modified": "2026-11-28T09:47:49Z",
+   "modified": "2026-11-30T11:48:35Z",
    "path": "data/portal_energy.json",
-   "sha256": "0cbfbf77e697814dc26b1af2b37b718c5247b250d01c8f9f84b76fc04abbd1e2",
+   "sha256": "acf40e96dbdd75b3a965ce93f4f3271c70253aacd8f7e211cc3af6e7b955bade",
    "stored": "data/portal_energy.json.gz",
-   "stored_sha256": "1cd4e7c39885898fbedd8fb10b72bd14b2e6f09284b010ac2c5b0668ed2115b3"
+   "stored_sha256": "f816db52abed84b3c68c632f559c10ef7e8f8d376031e95adbc7073740824f01"
   },
   {
-   "bytes": 39053,
+   "bytes": 39052,
    "gzip_added": true,
-   "modified": "2026-11-28T14:48:23Z",
+   "modified": "2026-11-30T16:48:09Z",
    "path": "data/portal_healthcare_gov.json",
-   "sha256": "fc789364a4c55ef27322dc18acc3e5c167d679c108df8bf4ad5025ebf16784fe",
+   "sha256": "a17904bce0f35eb178e8cd040829ba67dc199d3a1f0ad5b0bf01998ccaae1e35",
    "stored": "data/portal_healthcare_gov.json.gz",
-   "stored_sha256": "c5d893653606d790ad4bb60d4c1c888f98f8d8ae580c87c670c21b0bcfe7f000"
+   "stored_sha256": "34d6291a5213592674c4be275df20fcf96160bd810fd6dcf0249311ffc2f930c"
   },
   {
    "bytes": 449464,
    "gzip_added": true,
-   "modified": "2026-11-28T15:48:47Z",
+   "modified": "2026-11-30T17:48:55Z",
    "path": "data/portal_healthdata_gov.json",
-   "sha256": "7df402ddd5ddd9aaa18253cd627c84599233e89576b15c8ece0dd48b3938df00",
+   "sha256": "9b877bf68898ac6ed37b06ee148efda69bb0337fdeb768e35473964b13121518",
    "stored": "data/portal_healthdata_gov.json.gz",
-   "stored_sha256": "3ffc240ccdf99ed140ef02a28dd7592522e78d53376bf8f67a36da02d7dd0d70"
+   "stored_sha256": "440bac7e7f41e28cd6b48f6bdd9292d1d11161a828cfe8bf5e0f0846a18e98f4"
   },
   {
-   "bytes": 98682,
+   "bytes": 98683,
    "gzip_added": true,
-   "modified": "2026-11-28T10:47:56Z",
+   "modified": "2026-11-30T12:48:42Z",
    "path": "data/portal_labor.json",
-   "sha256": "654b4d1f5f4b2c1e1a221d2f7e897b2a8bd00e83ae1f75d554ad3b911c0781bf",
+   "sha256": "e7b34454146ca0a55955427c90a13421ca3fc18024fdfacd2aa59668e5da303d",
    "stored": "data/portal_labor.json.gz",
-   "stored_sha256": "136cd040da30e651019e44ac471712b04fa4fcbc460c671c98413102acb519b5"
+   "stored_sha256": "58c4f7082de702582d0d4ec0b44f4d3beccd90dc849d0695ab383b6612858c85"
   },
   {
    "bytes": 205198,
    "gzip_added": true,
-   "modified": "2026-11-28T08:48:55Z",
+   "modified": "2026-12-01T11:48:28Z",
    "path": "data/portal_veterans_affairs.json",
-   "sha256": "40ad68bee5afa42ee0e1425d08cb2c82a4450713dbc65481bb134815e7539d35",
+   "sha256": "fb22c3385056ad28fed418b3c45ade4407737e26ee62f63404de8f29a807fb41",
    "stored": "data/portal_veterans_affairs.json.gz",
-   "stored_sha256": "0094adec8c8cb609699daabc3803a3c5471f6a654f55ecf87e915e3a4655ebda"
+   "stored_sha256": "daa3feac2a99f508b14c33c4c8385a2e3257f41232144d831f954a4e24973cc0"
   }
  ],
- "made": "2026-11-28T16:30:22Z",
+ "made": "2026-12-01T11:49:16Z",
  "mode": "inputs",
  "name": "CADENCE",
  "reference": [

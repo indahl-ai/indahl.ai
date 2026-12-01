@@ -2372,3 +2372,10 @@
 {"id": "dc70melhdvas73bt75i0", "backend": "ibm_marrakesh", "created": "2026-11-30T23:48:10.951052Z", "wait_s": 1.910785}
 {"id": "dc70meanj2vs73dnihc0", "backend": "ibm_kingston", "created": "2026-11-30T23:48:09.326534Z", "wait_s": 1.811495}
 {"id": "dc6uuhuq4uuc73ac922g", "backend": "ibm_chicago", "created": "2026-11-30T21:48:55.249487Z", "wait_s": 7549.201747}
+{"id": "dc71il5hdvas73bt8v40", "backend": "ibm_pittsburgh", "created": "2026-12-01T00:48:20.275867Z", "wait_s": 1.319491}
+{"id": "dc71ikls2omc738iqd20", "backend": "ibm_marrakesh", "created": "2026-12-01T00:48:18.584015Z", "wait_s": 1.28442}
+{"id": "dc71ik6q4uuc73acde8g", "backend": "ibm_kingston", "created": "2026-12-01T00:48:17.052567Z", "wait_s": 1.959362}
+{"id": "dc6vq86q4uuc73aca60g", "backend": "ibm_fez", "created": "2026-11-30T22:48:00.615197Z", "wait_s": 10045.304838}
+{"id": "dc72eqlhdvas73btabt0", "backend": "ibm_pittsburgh", "created": "2026-12-01T01:48:27.026094Z", "wait_s": 0.713611}
+{"id": "dc72eqdhdvas73btabrg", "backend": "ibm_marrakesh", "created": "2026-12-01T01:48:25.405768Z", "wait_s": 1.468776}
+{"id": "dc72epts2omc738iron0", "backend": "ibm_kingston", "created": "2026-12-01T01:48:23.689154Z", "wait_s": 1.777017}

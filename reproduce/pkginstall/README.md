@@ -10,15 +10,15 @@ This kit recomputes the PKGINSTALL headline number and its outcome label with th
 python3 run.py --check
 ```
 
-Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `51b66bc97927f8161690c7c6aeb3e86f18081af65ab3768f31e5ed84488ed08f`.
+Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `f3f8833cc26578670bf7804ca4a493e278c1c05f66d4a1513242d394043e31c5`.
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/pkginstall/live.json served it at the feed stamp 22 Nov 17:00, read by us at 2026-11-22T18:39:51Z. The feed bytes had sha256 `abb014717dba91ab43102d812ae91277d87c43515c877df969d01b1aeb8e9eb2`.
+The headline as the live feed https://indahl.ai/pkginstall/live.json served it at the feed stamp 01 Dec 07:51, read by us at 2026-12-01T08:48:59Z. The feed bytes had sha256 `2409d94774fba34badcb177e4a50ea57cb12939f15dec30fed6b0df10a7b36ad`.
 
-- number: 523 of 524
-- value: 0.0019
-- interval: 0.0003 to 0.0107
+- number: 531 of 531
+- value: 0.0
+- interval: 0.0 to 0.0072
 - outcome: CONSISTENT
 
 The live page can move inside the interval between releases. Each move outside it, or a change of label, gets a new row in the indahl.ai ledger, and a release is refused until this kit reproduces the number that row covers. The headline fields are the ones the ledger reads (`kit.json`, headline).
@@ -43,9 +43,9 @@ As the PKGINSTALL data pack lists them. Credit each source when using its values
 
 | File | Bytes | sha256 |
 |---|---|---|
-| data/projects.json | 157,667 | `59a58bf089e2b1df6feed4d40b6e1b913860c974a6fe200a7d6389dd24be9bf5` |
-| data/listdate.txt | 19 | `ce00e09e717676959017c3ccf380945489c8e20154f04283a3e6692ba0b6d399` |
-| summary_pkginstall.json | 1,172 | `abb014717dba91ab43102d812ae91277d87c43515c877df969d01b1aeb8e9eb2` |
+| data/projects.json | 158,560 | `6d3d76f600d020b3199960e91b68d873a75fb5619e1288c3b61e49649323ff9b` |
+| data/listdate.txt | 19 | `39d56b0f60083c7fd3780c9f3bc893f085efb1f44cac663c60a6efe9cbfce361` |
+| summary_pkginstall.json | 1,166 | `2409d94774fba34badcb177e4a50ea57cb12939f15dec30fed6b0df10a7b36ad` |
 
 ## Code
 

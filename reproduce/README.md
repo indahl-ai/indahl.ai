@@ -27,7 +27,7 @@ reproduce_kits.py is the code that makes the kits and the release gate that reru
 | [LAUNCH](launch/) | fetch and verify | `27411d642ca138921f14ad8b58829bf84e61fc19c522577ea8c96eade81501e4` |
 | [LETHE](linkrot/) | included | `301f97cf489129761a35a170d88462950cf5031aa6802d687099656974967a60` |
 | [NEO](neo/) | fetch and verify | `b62d2bfc2f939c7d3818b1055004b755ae1417b21c4a08edce93d7d9860b7cd9` |
-| [PKGINSTALL](pkginstall/) | fetch and verify | `51b66bc97927f8161690c7c6aeb3e86f18081af65ab3768f31e5ed84488ed08f` |
+| [PKGINSTALL](pkginstall/) | fetch and verify | `f3f8833cc26578670bf7804ca4a493e278c1c05f66d4a1513242d394043e31c5` |
 | [PKGLICENSE](pkglicense/) | fetch and verify | `46ab84f4bef32aaa4d529cf50cf780da6697bf1850dab424d7115153b5766933` |
 | [PROMETHEUS](prometheus/) | fetch and verify | `75765f774094ce3738a5bbbf8bf3da76344397a2caf3b9d277b437b3944f8961` |
 | [QUAKE](quake/) | included | `026cc97e8c5e51a5906ae1d2edb2a209a7aaa5e48a145d66b83f27ea504b7dc1` |

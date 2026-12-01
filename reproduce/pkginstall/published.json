@@ -1,17 +1,17 @@
 {
  "feed": "https://indahl.ai/pkginstall/live.json",
- "feed_sha256": "abb014717dba91ab43102d812ae91277d87c43515c877df969d01b1aeb8e9eb2",
+ "feed_sha256": "2409d94774fba34badcb177e4a50ea57cb12939f15dec30fed6b0df10a7b36ad",
  "headline": {
   "desk": "PKGINSTALL",
-  "display": "523 of 524",
-  "hi": 0.0107,
+  "display": "531 of 531",
+  "hi": 0.0072,
   "keys": [],
-  "lo": 0.0003,
-  "n": 1,
-  "of": 524,
+  "lo": 0.0,
+  "n": 0,
+  "of": 531,
   "outcome": "CONSISTENT",
-  "value": 0.0019
+  "value": 0.0
  },
- "read_at": "2026-11-22T18:39:51Z",
- "stamp": "22 Nov 17:00"
+ "read_at": "2026-12-01T08:48:59Z",
+ "stamp": "01 Dec 07:51"
 }

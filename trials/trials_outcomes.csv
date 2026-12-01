@@ -1,7 +1,7 @@
 path,label,outcome,n,of,share,lo,hi,posted,no_results,in_review,share_no_results,reason,sponsors,defined,completed_after,scored,share_lo,share_hi,largest_sponsor_n
 /all,all,ABOVE,22416,,0.2161,0.2107,0.2215,17573,4843,0,0.2161,,,,,,,,
 /all/sponsor_clustered,sponsor_clustered,,,,,0.1963,0.2358,,,,,,5285,"2026-11-10, after the data",,,,,
-/lag_zone,lag_zone,ABOVE,223,,0.6054,0.54,0.6672,88,135,0,0.6054,,,,2025-09-01,False,,,
+/lag_zone,lag_zone,ABOVE,442,,0.6267,0.5807,0.6705,165,277,0,0.6267,,,,2025-09-01,False,,,
 /by_class/FED,FED,ABOVE,241,,0.2324,0.1835,0.2896,185,56,0,0.2324,,51,,,,,,
 /by_class/INDIV,INDIV,ABOVE,24,,0.4583,0.2789,0.6493,13,11,0,0.4583,,18,,,,,,
 /by_class/INDUSTRY,INDUSTRY,ABOVE,11252,,0.2172,0.2097,0.2249,8808,2444,0,0.2172,,2933,,,,,,
@@ -176,5 +176,5 @@ path,label,outcome,n,of,share,lo,hi,posted,no_results,in_review,share_no_results
 /by_year/2023,2023,ABOVE,3416,,0.2398,0.2257,0.2544,2597,819,0,0.2398,,,,,,,,
 /by_year/2024,2024,ABOVE,3284,,0.2945,0.2791,0.3103,2317,967,0,0.2945,,,,,,,,
 /by_year/2025,2025,ABOVE,1803,,0.401,0.3786,0.4238,1080,723,0,0.401,,,,,,,,
-/cancelled/tests/Stopped records with no reason given,Stopped records with no reason given,CONSISTENT,25,1679,0.0149,0.0101,0.0219,,,,,,,,,,0.0101,0.0219,24
-/cancelled/tests/Withdrawn records that list participants enrolled,Withdrawn records that list participants enrolled,CONSISTENT,0,1107,0.0,0.0,0.0035,,,,,,,,,,0.0,0.0035,
+/cancelled/tests/Stopped records with no reason given,Stopped records with no reason given,CONSISTENT,25,1702,0.0147,0.01,0.0216,,,,,,,,,,0.01,0.0216,24
+/cancelled/tests/Withdrawn records that list participants enrolled,Withdrawn records that list participants enrolled,CONSISTENT,0,1123,0.0,0.0,0.0034,,,,,,,,,,0.0,0.0034,

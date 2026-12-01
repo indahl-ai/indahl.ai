@@ -11,11 +11,11 @@
   {
    "bytes": 828,
    "gzip_added": true,
-   "modified": "2026-11-30T19:48:31Z",
+   "modified": "2026-12-01T20:48:27Z",
    "path": "data/portal_bls.json",
-   "sha256": "56d1f2bc1e10294effc054bea18b312523f023793d61866784dde6bdf4035c5b",
+   "sha256": "831c8487e9dfcd98e5f57263574a793391997d053c57d30435b61c4336a099b5",
    "stored": "data/portal_bls.json.gz",
-   "stored_sha256": "94c3cc500fafa429236e3d09b02f2b783c23aa83bd0105aea2b89371cf6f963e"
+   "stored_sha256": "364a88486c8c43489ff278355ff4163b31a8334f4530e6204f8ef8fc9475e076"
   },
   {
    "bytes": 128742,
@@ -38,38 +38,38 @@
   {
    "bytes": 98897,
    "gzip_added": true,
-   "modified": "2026-11-30T11:48:35Z",
+   "modified": "2026-12-01T12:48:30Z",
    "path": "data/portal_energy.json",
-   "sha256": "acf40e96dbdd75b3a965ce93f4f3271c70253aacd8f7e211cc3af6e7b955bade",
+   "sha256": "29321ba4396c6b3a46b123cb652dcc77decb93b9cd5b0b1692490fff1b502cfa",
    "stored": "data/portal_energy.json.gz",
-   "stored_sha256": "f816db52abed84b3c68c632f559c10ef7e8f8d376031e95adbc7073740824f01"
+   "stored_sha256": "bdb6cfe3074120bfeda827670008c5c7bd96a6781d9dfc66c8646e14eb7f3edb"
   },
   {
    "bytes": 39052,
    "gzip_added": true,
-   "modified": "2026-11-30T16:48:09Z",
+   "modified": "2026-12-01T17:48:06Z",
    "path": "data/portal_healthcare_gov.json",
-   "sha256": "a17904bce0f35eb178e8cd040829ba67dc199d3a1f0ad5b0bf01998ccaae1e35",
+   "sha256": "2b1f266d920d01bcfbece837ce09a6d8b3ae2ae738edea50cd68904965f0b7eb",
    "stored": "data/portal_healthcare_gov.json.gz",
-   "stored_sha256": "34d6291a5213592674c4be275df20fcf96160bd810fd6dcf0249311ffc2f930c"
+   "stored_sha256": "befa1ebde7510d338b26a9694e02c111a5747b96a30fcad1ed172a4bf9065ec7"
   },
   {
-   "bytes": 449464,
+   "bytes": 452358,
    "gzip_added": true,
-   "modified": "2026-11-30T17:48:55Z",
+   "modified": "2026-12-01T18:48:40Z",
    "path": "data/portal_healthdata_gov.json",
-   "sha256": "9b877bf68898ac6ed37b06ee148efda69bb0337fdeb768e35473964b13121518",
+   "sha256": "f9468b859fece96843dd970fbb7de370ce69731c705a9083e3a63d2401088d72",
    "stored": "data/portal_healthdata_gov.json.gz",
-   "stored_sha256": "440bac7e7f41e28cd6b48f6bdd9292d1d11161a828cfe8bf5e0f0846a18e98f4"
+   "stored_sha256": "69233a91bc215fdf85ff08f0706666056ad9c2e7cb8675c6e0655d62fede13d3"
   },
   {
    "bytes": 98683,
    "gzip_added": true,
-   "modified": "2026-11-30T12:48:42Z",
+   "modified": "2026-12-01T13:48:37Z",
    "path": "data/portal_labor.json",
-   "sha256": "e7b34454146ca0a55955427c90a13421ca3fc18024fdfacd2aa59668e5da303d",
+   "sha256": "305caa210a2475cded2f857f424d43fc620be7bfdd95d5148ad630475a3f25d4",
    "stored": "data/portal_labor.json.gz",
-   "stored_sha256": "58c4f7082de702582d0d4ec0b44f4d3beccd90dc849d0695ab383b6612858c85"
+   "stored_sha256": "94e02a5f313940c40555a7301c6c478afe1f3f250b04eec2e05bb4a460682c87"
   },
   {
    "bytes": 205198,
@@ -81,7 +81,7 @@
    "stored_sha256": "daa3feac2a99f508b14c33c4c8385a2e3257f41232144d831f954a4e24973cc0"
   }
  ],
- "made": "2026-12-01T11:49:16Z",
+ "made": "2026-12-01T20:48:54Z",
  "mode": "inputs",
  "name": "CADENCE",
  "reference": [

@@ -1,4 +1,4 @@
 path,label,outcome,n,of,share,lo,hi,share_lo,share_hi,reason,nothing_returned
-/comparison/1 A cms-hpt.txt at the root of the domain,1 A cms-hpt.txt at the root of the domain,CANNOT_TELL,530,1043,0.5081,0.4778,0.5384,0.4778,0.5384,NO_INTERVAL_FORMABLE,285
-/comparison/2 The file it links resolves to data,2 The file it links resolves to data,CONSISTENT,10,464,0.0216,0.0117,0.0392,0.0117,0.0392,,47
-/comparison/3 The file starts with the template header,3 The file starts with the template header,CONSISTENT,1,293,0.0034,0.0006,0.0191,0.0006,0.0191,,0
+/comparison/1 A cms-hpt.txt at the root of the domain,1 A cms-hpt.txt at the root of the domain,CANNOT_TELL,521,1024,0.5088,0.4782,0.5393,0.4782,0.5393,NO_INTERVAL_FORMABLE,282
+/comparison/2 The file it links resolves to data,2 The file it links resolves to data,CONSISTENT,9,450,0.02,0.0106,0.0376,0.0106,0.0376,,47
+/comparison/3 The file starts with the template header,3 The file starts with the template header,CONSISTENT,1,292,0.0034,0.0006,0.0191,0.0006,0.0191,,0

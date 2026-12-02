@@ -121,6 +121,8 @@ def samples(proc):
     }
 
 
+UPSTREAM = re.compile(r'arXiv did not answer', re.I)
+upstream = []
 UNREAD = re.compile(r'could not be read|did not answer|no store|not available|missing |no record was saved|source could not', re.I)
 
 
@@ -140,7 +142,10 @@ def judge(where, st, j, raw, tool):
     if d is None or d == {} or d == []: return fail(where, 'data source returned nothing (%s)' % sc.get('source'))
     if isinstance(d, dict):
         if d.get('error') and d.get('outcome') not in ('REFUSED',): return fail(where, 'data.error: %s' % str(d['error'])[:160])
-        if d.get('outcome') == 'CANNOT_TELL' and UNREAD.search(str(d.get('reason') or d.get('note') or '')): return fail(where, 'source unreadable: %s' % str(d.get('reason') or d.get('note'))[:160])
+        why = str(d.get('reason') or d.get('note') or '')
+        # 2 Dec 2026: a third party (arXiv) not answering is their outage, not a broken deploy. It rings as UPSTREAM and does not roll the ship back.
+        if d.get('outcome') == 'CANNOT_TELL' and UPSTREAM.search(why): return upstream.append('%s: %s' % (where, why[:160]))
+        if d.get('outcome') == 'CANNOT_TELL' and UNREAD.search(why): return fail(where, 'source unreadable: %s' % why[:160])
     oks.append(where)
 
 
@@ -218,6 +223,15 @@ def main():
     if not QUIET:
         for o in oks: print('ok   ' + o)
     for f in fails: print('FAIL ' + f)
+    for u in upstream: print('UPSTREAM ' + u)
+    try: ulast = json.load(open(STATE + '.upstream')).get('u', [])
+    except Exception: ulast = None
+    ukey = sorted(upstream)
+    if ukey != ulast:
+        for u in upstream: ring('MCP UPSTREAM DOWN (ship not blocked): ' + u)
+        if not upstream and ulast: ring('mcp gate: upstream answers again')
+        try: json.dump({'u': ukey}, open(STATE + '.upstream', 'w'))
+        except Exception: pass
     key = sorted(re.sub(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', 'T', f) for f in fails)
     try: last = json.load(open(STATE)).get('fails', [])
     except Exception: last = None

@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:   # 2 Dec 2026: overlapping runs raced on the same file and failed their rebase (9 failures); runs now queue
+  group: time
+  cancel-in-progress: false
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -13,15 +16,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: One round of public time servers
         working-directory: time
-        run: |
-          python3 ntp_probe.py github-azure ../data_time_round.jsonl 1 > /dev/null
-          mkdir -p ../data/time
-          tail -n 400 ../data_time_round.jsonl > ../data/time/latest.jsonl
-          echo "runner: $(uname -sr), $(curl -s https://api.ipify.org >/dev/null 2>&1; echo ip hidden)" > ../data/time/runner.txt
+        run: python3 ntp_probe.py github-azure ../data_time_round.jsonl 1 > /dev/null
       - name: Save the round
+        # 2 Dec 2026: rebuild on the newest main each try instead of rebasing
         run: |
           git config user.name "Heuremen LLC"
           git config user.email "349448817+indahl-ai@users.noreply.github.com"
-          git add data/time
-          git commit -m "TIME round from the GitHub runner network" || exit 0
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i*7)); done; exit 1
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p data/time
+            tail -n 400 data_time_round.jsonl > data/time/latest.jsonl
+            echo "runner: $(uname -sr), ip hidden" > data/time/runner.txt
+            git add data/time
+            git commit -q -m "TIME round from the GitHub runner network" || exit 0
+            git push -q origin HEAD:main && exit 0
+            sleep $((i*7))
+          done; exit 1

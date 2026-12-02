@@ -6,6 +6,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:   # 2 Dec 2026: overlapping runs raced on the same file and failed their rebase (9 failures); runs now queue
+  group: linkrot
+  cancel-in-progress: false
 jobs:
   probe:
     runs-on: ubuntu-latest

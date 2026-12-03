@@ -1,2 +1,2 @@
 path,label,outcome,n,of,share,lo,hi,held,moved,removed_early,share_lo,share_hi,reason
-/test,test,CANNOT_TELL,,17,0.4118,0.2161,0.6399,10,3,4,0.2161,0.6399,TOO_WIDE_TO_RESOLVE
+/test,test,CANNOT_TELL,,18,0.4444,0.2456,0.6628,10,4,4,0.2456,0.6628,TOO_WIDE_TO_RESOLVE

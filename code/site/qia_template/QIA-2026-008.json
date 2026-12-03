@@ -1,0 +1,137 @@
+{
+ "case": "QIA-2026-008",
+ "date": "Calibrated readout report · Amazon Braket · run 3 December 2026 (UTC) · issued 3 December 2026",
+ "chips": [
+  "Rigetti Cepheus-1-108Q",
+  "IQM Garnet"
+ ],
+ "labels": {
+  "dev_title": "Result: measured readout against the vendor’s published figure",
+  "dev_cols": [
+   "#",
+   "Measure",
+   "Processor",
+   "Vendor’s published figure (Braket device properties)",
+   "Measured [95% interval where given]"
+  ],
+  "states": "Published",
+  "rn_title": "Figures the check depended on",
+  "rn_cols": [
+   "#",
+   "Figure",
+   "Processor",
+   "Source",
+   "What the record shows"
+  ],
+  "fx_title": "How the check ran",
+  "fx_cols": [
+   "#",
+   "Step",
+   "Source",
+   "Done, and what it showed"
+  ]
+ },
+ "deviations": [
+  {
+   "n": 1,
+   "figure": "Readout error, median over qubits",
+   "ibm_states": "1 − READOUT fidelity, median 3.1%",
+   "chip": "Rigetti Cepheus-1-108Q, 107 qubits (the device lists 107)",
+   "ibm_doc": "READOUT fidelity per qubit, Braket device properties, updated 3 December 2026, 00:02 UTC",
+   "delivered": "Median 3.5%. A 0 read as a 1: 2.5%. A 1 read as a 0: 4.5%.",
+   "deviation": "Per qubit: 30 ABOVE, 11 BELOW, 66 CONSISTENT, 0 CANNOT TELL",
+   "how": "A world with no gap puts about 3 of 107 qubits ABOVE by chance at this interval. The count reads 30."
+  },
+  {
+   "n": 2,
+   "figure": "Readout error, one qubit",
+   "ibm_states": "1 − READOUT fidelity 15.0%",
+   "chip": "Rigetti Cepheus-1-108Q, q41",
+   "ibm_doc": "READOUT fidelity, Braket device properties",
+   "delivered": "27.3% [25.5% to 29.0%]. A 0 read as a 1: 7.1%. A 1 read as a 0: 47.4%.",
+   "deviation": "ABOVE the published figure",
+   "how": "One of the three qubits furthest above the published figure on this processor in this round, in percentage points, picked after the data."
+  },
+  {
+   "n": 3,
+   "figure": "Readout error, one qubit",
+   "ibm_states": "1 − READOUT fidelity 33.3%",
+   "chip": "Rigetti Cepheus-1-108Q, q45",
+   "ibm_doc": "READOUT fidelity, Braket device properties",
+   "delivered": "39.8% [37.6% to 41.9%]. A 0 read as a 1: 41.8%. A 1 read as a 0: 37.7%.",
+   "deviation": "ABOVE the published figure",
+   "how": "One of the three qubits furthest above the published figure on this processor in this round, in percentage points, picked after the data."
+  },
+  {
+   "n": 4,
+   "figure": "Readout error, one qubit",
+   "ibm_states": "1 − READOUT fidelity 3.7%",
+   "chip": "Rigetti Cepheus-1-108Q, q4",
+   "ibm_doc": "READOUT fidelity, Braket device properties",
+   "delivered": "7.6% [6.5% to 8.7%]. A 0 read as a 1: 1.9%. A 1 read as a 0: 13.3%.",
+   "deviation": "ABOVE the published figure",
+   "how": "One of the three qubits furthest above the published figure on this processor in this round, in percentage points, picked after the data."
+  },
+  {
+   "n": 5,
+   "figure": "Readout error, median over qubits",
+   "ibm_states": "1 − READOUT fidelity, median 1.0%",
+   "chip": "IQM Garnet, 18 qubits",
+   "ibm_doc": "READOUT fidelity per qubit, Braket device properties, updated 2 December 2026, 02:47 UTC",
+   "delivered": "Median 1.5%. A 0 read as a 1: 1.2%. A 1 read as a 0: 1.7%.",
+   "deviation": "Per qubit: 6 ABOVE, 3 BELOW, 9 CONSISTENT, 0 CANNOT TELL",
+   "how": "Against this figure. Row 6 sets the same readings against the other readout figure IQM publishes for the same qubits."
+  },
+  {
+   "n": 6,
+   "figure": "Readout error by direction, median over qubits",
+   "ibm_states": "0 to 1: 1.7%. 1 to 0: 2.3%.",
+   "chip": "IQM Garnet, 18 qubits",
+   "ibm_doc": "READOUT_ERROR_0_TO_1 and READOUT_ERROR_1_TO_0 per qubit, Braket device properties",
+   "delivered": "Measured 0 to 1: 1.2%. 1 to 0: 1.7%.",
+   "deviation": "Per qubit and direction: 5 ABOVE, 14 BELOW, 17 CONSISTENT",
+   "how": "Against these figures the same processor reads better than published. The verdict on Garnet depends on which of the two published figures is the reference."
+  }
+ ],
+ "record_notes": [
+  {
+   "n": 7,
+   "record": "The two readout figures IQM publishes for the same qubits",
+   "chip": "IQM Garnet, 18 qubits",
+   "ibm_doc": "READOUT fidelity, and the two directional readout errors",
+   "shows": "1 − READOUT fidelity is lower than the mean of the two directional errors on 18 of 18 qubits. Medians 1.0% against 2.0%."
+  },
+  {
+   "n": 8,
+   "record": "Qubits in the published figures that were not read",
+   "chip": "IQM Garnet, q12 and q17",
+   "ibm_doc": "Braket device properties and connectivity graph",
+   "shows": "q17 carries full published figures but is outside the device connectivity graph, and Braket rejected a task that named it as an invalid qubit (error kept with the round). q12 is published with T1 and T2 of zero and no gate or READOUT fidelity (its directional readout errors, 3.8% and 19.8%, are published)."
+  },
+  {
+   "n": 9,
+   "record": "Published figures while the tasks queued",
+   "chip": "Both processors",
+   "ibm_doc": "updatedAt, Braket device properties",
+   "shows": "Read at submission and again at collection. Unchanged on both processors: Rigetti 3 December 2026, 00:02 UTC. IQM 2 December 2026, 02:47 UTC."
+  }
+ ],
+ "effects": [
+  {
+   "n": 10,
+   "effect": "Every offered qubit prepared in |0⟩ and in |1⟩, twice, in one task",
+   "ibm_states": "Program set, Amazon Braket",
+   "delivered": "Prepared |0⟩, prepared |1⟩, then both again, 500 shots per copy, native gates in a verbatim box, qubit rewiring off.",
+   "how": "The two copies agree on every qubit within 3 standard errors (largest gap 2.8 on Rigetti, 2.7 on IQM), so the same-task repeat floor holds."
+  },
+  {
+   "n": 11,
+   "effect": "One task per processor",
+   "ibm_states": "Braket task records",
+   "delivered": "Task creation to completion: 11 seconds (Rigetti Cepheus-1-108Q), 34 seconds (IQM Garnet).",
+   "how": "The check needs no change to a client’s circuit."
+  }
+ ],
+ "method": "Method: one program set per processor on Amazon Braket, 3 December 2026 (UTC), round 20261203T0014Z. Every offered qubit prepared in |0⟩ and in |1⟩, twice each, 500 shots per copy. Readout error per direction with a 95% Wilson interval. The interval on the average combines the two directions’ half-widths in quadrature, halved. The average of the two directions is set against 1 − the vendor’s published READOUT fidelity. ABOVE means the interval sits wholly above the published figure, BELOW wholly below. Each processor stands alone. Rounds: https://indahl.ai/qia.",
+ "sample": "Sample report. Built from Heuremen LLC’s own runs on its Amazon Braket account. No client data."
+}

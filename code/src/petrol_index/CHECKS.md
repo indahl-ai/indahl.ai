@@ -44,3 +44,23 @@ packs: P
 - P8: cannot tell: page body rebuilt by build_page.py and lint_copy.py reported 0 hits, but the page was not rendered in a browser or served because nothing is deployed from this session
 - P9: holds: plain sentences without semicolons in the added page text, no count of our own things in any heading, lint_copy.py 0 hits
 - P10: holds: the lead number is still labelled as chosen after the run, and the addendum is dated 12 Nov 2026 and written before any reading under the new rule
+
+## 2026-12-03 07:35 EIA September 2026 monthly print added to PETROL part 2 (ledger row petrol.part2.eia)
+packs: P
+- I: holds: width 331 tb/d and the 2015-2019 baseline unchanged, sealed before outcomes
+- II: holds: one new month scored as its own row, no netting, earlier 80 rows unchanged (5 ABOVE, 22 BELOW, 53 CONSISTENT)
+- III: holds: signed gap printed, weekly average 13,946.25 against monthly 13,991, d = -44.75 tb/d
+- V: holds: same ruler, minus 331 to plus 331 tb/d
+- VI: holds: four outcomes kept, September 2026 reads CONSISTENT, 0 CANNOT_TELL in part 2
+- R: holds: counts read from petrol_index/summary_petrol.json part2.counts written 3 Dec 00:50 ET, monthly_last 2026-09, 81 scored rows
+- X: holds: no earlier reading was wrong, the ledger row was one month behind the feed and check_ledger.py caught it (auto ship refused 08:50Z), which is the guard working
+- P1: n/a: no quotation
+- P2: holds: source is EIA weekly and monthly files already named on the page
+- P3: n/a: no setting labels touched
+- P4: holds: no cause named
+- P5: holds: published value against published value, width is our yardstick
+- P6: holds: claim says only the new window and counts
+- P7: holds: ledger row edited first, surfaces none
+- P8: n/a: no page copy edited by hand
+- P9: holds: plain sentences, no semicolons
+- P10: holds: no new lead chosen

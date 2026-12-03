@@ -321,6 +321,13 @@
 "name": "ibm_cairo",
 "url": "/e/backend/ibm-cairo"
 },
+"backend/ibm-chicago": {
+"feed": false,
+"kind": "backend",
+"kword": "quantum backend",
+"name": "ibm_chicago",
+"url": "/e/backend/ibm-chicago"
+},
 "backend/ibm-cleveland": {
 "feed": false,
 "kind": "backend",

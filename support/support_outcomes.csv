@@ -1,7 +1,7 @@
 path,label,outcome,n,of,share,lo,hi,tested,unreleased,share_lo,share_hi,reason,wilson_lo,wilson_hi,products_tested
-/all,all,ABOVE,,,0.2341,0.1591,0.315,410,96,0.1591,0.315,,0.1957,0.2775,221
-/product_level/Products with at least one unreleased supported cycle,Products with at least one unreleased supported cycle,ABOVE,,,0.1946,0.1478,0.2518,221,43,0.1478,0.2518,,,,
-/product_level/Products where every tested supported cycle is unreleased,Products where every tested supported cycle is unreleased,ABOVE,,,0.095,0.063,0.1409,221,21,0.063,0.1409,,,,
+/all,all,ABOVE,,,0.2353,0.1594,0.3128,408,96,0.1594,0.3128,,0.1967,0.2788,219
+/product_level/Products with at least one unreleased supported cycle,Products with at least one unreleased supported cycle,ABOVE,,,0.1963,0.1492,0.254,219,43,0.1492,0.254,,,,
+/product_level/Products where every tested supported cycle is unreleased,Products where every tested supported cycle is unreleased,ABOVE,,,0.0959,0.0636,0.1421,219,21,0.0636,0.1421,,,,
 /by_product/amazon-neptune,amazon-neptune,CANNOT_TELL,,,1.0,0.7961,1.0,15,15,0.7961,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/jira-service-management,jira-service-management,CANNOT_TELL,,,0.8571,0.4869,0.9743,7,6,0.4869,0.9743,TOO_WIDE_TO_RESOLVE,,,
 /by_product/jira-software,jira-software,CANNOT_TELL,,,0.8571,0.4869,0.9743,7,6,0.4869,0.9743,TOO_WIDE_TO_RESOLVE,,,

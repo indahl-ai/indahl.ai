@@ -1,0 +1,35 @@
+python 3.14.7 | scipy 1.18.1
+
+record ibm_fez_properties_record_2026-06-21T11-36-49Z.json | last_update_date 2026-06-21 07:36:49-04:00 | prep figures 312
+  exact multiples of 1/1024: prob_meas1_prep0 36 of 156, prob_meas0_prep1 35 of 156 (71 of 312 values)
+  exact multiples of 1/2048: prob_meas1_prep0 74 of 156, prob_meas0_prep1 78 of 156 (152 of 312 values)
+  exact multiples of 1/4096: prob_meas1_prep0 156 of 156, prob_meas0_prep1 156 of 156 (312 of 312 values)
+  exact multiples of 1/8192: prob_meas1_prep0 156 of 156, prob_meas0_prep1 156 of 156 (312 of 312 values)
+  numerators at 1/8192: 0 odd, 312 even
+  readout_error exact at 1/8192: 156 of 156; equals mean(e0,e1): 148 of 156
+
+record ibm_fez_properties_record_2026-06-21T14-26-32Z.json | last_update_date 2026-06-21 10:26:32-04:00 | prep figures 312
+  exact multiples of 1/1024: prob_meas1_prep0 36 of 156, prob_meas0_prep1 35 of 156 (71 of 312 values)
+  exact multiples of 1/2048: prob_meas1_prep0 74 of 156, prob_meas0_prep1 78 of 156 (152 of 312 values)
+  exact multiples of 1/4096: prob_meas1_prep0 156 of 156, prob_meas0_prep1 156 of 156 (312 of 312 values)
+  exact multiples of 1/8192: prob_meas1_prep0 156 of 156, prob_meas0_prep1 156 of 156 (312 of 312 values)
+  numerators at 1/8192: 0 odd, 312 even
+  readout_error exact at 1/8192: 156 of 156; equals mean(e0,e1): 148 of 156
+
+ASSUMPTION (N) rounded to 1/4096, one N for all qubits: smallest N reaching every published value N_min = 4023
+Test B at N = 4096 (counts k = round(value * N)): rejected 3 of 156: [17, 72, 132]
+Test B at N = 4023 (counts k = round(value * N)): rejected 3 of 156: [17, 72, 132]
+
+WORST CASE for N > 4096 on the qubits rejected at 4096 (each figure shifted 1/8192 toward observed P(1) = 0.5068):
+N,p_B_q17,p_B_q72,p_B_q132,all_rejected
+4097,3.372e-10,3.379e-09,8.774e-34,True
+5000,1.789e-10,1.475e-09,1.919e-34,True
+8192,5.914e-11,2.188e-10,8.838e-36,True
+10000,4.651e-11,9.331e-11,3.104e-36,True
+16384,1.886e-11,2.365e-11,3.525e-37,True
+40960,5.996e-12,2.907e-12,2.168e-38,True
+65536,4.601e-12,1.399e-12,7.157e-39,True
+100000,3.608e-12,8.468e-13,2.613e-39,True
+204800,2.269e-12,4.048e-13,1.296e-39,True
+409600,1.780e-12,2.457e-13,4.807e-40,True
+largest p across the grid: 3.379e-09 | Bonferroni threshold 6.410e-06

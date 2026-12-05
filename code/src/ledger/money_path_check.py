@@ -26,6 +26,19 @@ QUIET = '--quiet' in sys.argv
 fails, oks = [], []
 
 
+
+def _rp_cause():
+    """5 Dec 2026: the worker only says 'could not be queued'; ask the RunPod endpoint itself why (key read from keychain, never printed)."""
+    try:
+        import re as _r, subprocess as _sp, os as _o
+        w = open(_o.path.expanduser('~/forge/cloudflare-workers/qia-site/worker.js')).read()
+        rp = _r.search(r'RP *= *"([^"]+)"', w).group(1)
+        k = _sp.run(['security', 'find-generic-password', '-s', 'runpod-api-key', '-w'], capture_output=True, text=True).stdout.strip()
+        urllib.request.urlopen(urllib.request.Request(rp + '/health', headers={'Authorization': 'Bearer ' + k}), timeout=20)
+        return ' | RunPod endpoint healthy, fault is in the worker'
+    except urllib.error.HTTPError as e: return ' | RunPod endpoint says HTTP %s %s' % (e.code, e.read()[:80].decode('utf-8', 'replace'))
+    except Exception as e: return ' | RunPod probe failed: %s' % str(e)[:60]
+
 def ring(msg):
     line = '%s %s' % (time.strftime('%Y-%m-%dT%H:%M:%S'), msg.replace('\n', ' ')[:600])
     try:
@@ -212,7 +225,7 @@ def main():
         # answering in the worker's own words proves the route, KV and limiter are up; any other error still fails.
         _eb = _e.read().decode('utf-8', 'replace') if hasattr(_e, 'read') else ''
         if _e.code == 429 and 'Daily replay limit reached from here' in _eb: ok('keyless replay through /api/check answered: this checker\'s IP is at its own daily cap (limiter working)')
-        else: fail('keyless replay through /api/check failed: HTTP %s %s' % (_e.code, _eb[:100]))
+        else: fail('keyless replay through /api/check failed: HTTP %s %s%s' % (_e.code, _eb[:100], _rp_cause()))
     except Exception as _e: fail('keyless replay through /api/check failed: %s' % str(_e)[:120])
     # 23 Nov 2026 (the referee review M1): Check a run left quantumidleaudit.com; its place is "Check a qubit live" (qubit.js POSTs /qubit, which the
     # qia-site worker forwards to qia_measured at indahl.ai/mcp). The old functional run (functional() below) tested a page that no longer exists.

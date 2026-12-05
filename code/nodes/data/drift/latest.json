@@ -1,7 +1,7 @@
 {
- "t": "2026-12-05T15:48:31Z",
+ "t": "2026-12-05T18:48:52Z",
  "control": "PASSED",
- "repo_commit": "3b9248d10d34b7e6752164c50c9fbd39fba16249",
+ "repo_commit": "ad9d14650ee60988d49570a1f6aa939970ec0b90",
  "settle_rounds": 0,
  "pages": {
   "/": "MATCH",
@@ -76,22 +76,22 @@
    "state": "FRESH"
   },
   "uptime/live.json": {
-   "age_h": 0.04,
+   "age_h": 0.05,
    "limit_h": 1.5,
    "state": "FRESH"
   },
   "forecast/live.json": {
-   "age_h": 0.01,
+   "age_h": 0.05,
    "limit_h": 1.5,
    "state": "FRESH"
   },
   "cadence/live.json": {
-   "age_h": 1.01,
+   "age_h": 0.01,
    "limit_h": 1.5,
    "state": "FRESH"
   },
   "trials/live.json": {
-   "age_h": 1.94,
+   "age_h": 0.93,
    "limit_h": 15.6,
    "state": "FRESH"
   },
@@ -111,22 +111,22 @@
    "state": "FRESH"
   },
   "support/live.json": {
-   "age_h": 1.78,
+   "age_h": 0.78,
    "limit_h": 15.6,
    "state": "FRESH"
   },
   "pkglicense/live.json": {
-   "age_h": 1.91,
+   "age_h": 0.91,
    "limit_h": 22.1,
    "state": "FRESH"
   },
   "hflicense/live.json": {
-   "age_h": 1.91,
+   "age_h": 0.91,
    "limit_h": 21.5,
    "state": "FRESH"
   },
   "hfsize/live.json": {
-   "age_h": 1.94,
+   "age_h": 0.95,
    "limit_h": 20.8,
    "state": "FRESH"
   },
@@ -136,27 +136,27 @@
    "state": "FRESH"
   },
   "secrecords/live.json": {
-   "age_h": 1.94,
+   "age_h": 0.95,
    "limit_h": 20.2,
    "state": "FRESH"
   },
   "qia/audit.json": {
-   "age_h": 73.26,
+   "age_h": 76.26,
    "limit_h": 2.5,
    "state": "STALE"
   },
   "qia/stability.json": {
-   "age_h": 73.44,
+   "age_h": 76.45,
    "limit_h": 2.5,
    "state": "STALE"
   },
   "qia/ibm.json": {
-   "age_h": 73.28,
+   "age_h": 76.28,
    "limit_h": 2.5,
    "state": "STALE"
   },
   "qia/queue.json": {
-   "age_h": 72.28,
+   "age_h": 75.28,
    "limit_h": 3,
    "state": "STALE"
   },
@@ -166,32 +166,32 @@
    "state": "FRESH"
   },
   "pkginstall/live.json": {
-   "age_h": 1.94,
+   "age_h": 0.95,
    "limit_h": 19.5,
    "state": "FRESH"
   },
   "revise/live.json": {
-   "age_h": 1.94,
+   "age_h": 0.95,
    "limit_h": 11.7,
    "state": "FRESH"
   },
   "fedsep/live.json": {
-   "age_h": 1.94,
+   "age_h": 0.95,
    "limit_h": 11.7,
    "state": "FRESH"
   },
   "hpt/live.json": {
-   "age_h": 100.11,
+   "age_h": 103.11,
    "limit_h": 565.5,
    "state": "FRESH"
   },
   "weights/live.json": {
-   "age_h": 1.94,
+   "age_h": 0.95,
    "limit_h": 11.7,
    "state": "FRESH"
   },
   "airline/live.json": {
-   "age_h": 0.11,
+   "age_h": 0.15,
    "limit_h": 1.5,
    "state": "FRESH"
   },
@@ -206,7 +206,7 @@
    "state": "FRESH"
   },
   "campus/live.json": {
-   "age_h": 1.94,
+   "age_h": 0.95,
    "limit_h": 23.4,
    "state": "FRESH"
   },
@@ -221,47 +221,47 @@
    "state": "FRESH"
   },
   "water/live.json": {
-   "age_h": 1.88,
+   "age_h": 4.88,
    "limit_h": 12.0,
    "state": "FRESH"
   },
   "wiki/live.json": {
-   "age_h": 80.94,
+   "age_h": 83.95,
    "limit_h": 180,
    "state": "FRESH"
   },
   "activity.json": {
-   "age_h": 0.06,
+   "age_h": 0.01,
    "limit_h": 1.5,
    "state": "FRESH"
   },
   "headlines.json": {
-   "age_h": 0.01,
+   "age_h": -0.0,
    "limit_h": 1.0,
    "state": "FRESH"
   },
   "qia/cal.json": {
-   "age_h": 73.28,
+   "age_h": 76.28,
    "limit_h": 2.5,
    "state": "STALE"
   },
   "qia/offchain.json": {
-   "age_h": 73.68,
+   "age_h": 76.68,
    "limit_h": 7.5,
    "state": "STALE"
   },
   "iris/live.json": {
-   "age_h": 312.21,
+   "age_h": 315.21,
    "limit_h": 1.5,
    "state": "STALE"
   },
   "qia/records/index.json": {
-   "age_h": 73.48,
+   "age_h": 76.48,
    "limit_h": 9,
    "state": "STALE"
   },
   "qia/yo.json": {
-   "age_h": 73.08,
+   "age_h": 76.08,
    "limit_h": 40,
    "state": "STALE"
   },
@@ -271,87 +271,87 @@
    "state": "FRESH"
   },
   "social/live.json": {
-   "age_h": 1.84,
+   "age_h": 4.85,
    "limit_h": 72.2,
    "state": "FRESH"
   },
   "neo/live.json": {
-   "age_h": 1.94,
+   "age_h": 0.95,
    "limit_h": 40,
    "state": "FRESH"
   },
   "cone/live.json": {
-   "age_h": 1.94,
+   "age_h": 0.95,
    "limit_h": 40,
    "state": "FRESH"
   },
   "flu/live.json": {
-   "age_h": 1.94,
+   "age_h": 0.95,
    "limit_h": 40,
    "state": "FRESH"
   },
   "quake/live.json": {
-   "age_h": 1.94,
+   "age_h": 0.95,
    "limit_h": 40,
    "state": "FRESH"
   },
   "solar/live.json": {
-   "age_h": 1.94,
+   "age_h": 0.95,
    "limit_h": 40,
    "state": "FRESH"
   },
   "steo/live.json": {
-   "age_h": 1.88,
+   "age_h": 4.88,
    "limit_h": 40,
    "state": "FRESH"
   },
   "tornado/live.json": {
-   "age_h": 1.88,
+   "age_h": 4.88,
    "limit_h": 40,
    "state": "FRESH"
   },
   "predictions/live.json": {
-   "age_h": 1.84,
+   "age_h": 4.85,
    "limit_h": 40,
    "state": "FRESH"
   },
   "rank/live.json": {
-   "age_h": 1.88,
+   "age_h": 4.88,
    "limit_h": 40,
    "state": "FRESH"
   },
   "seasonal/live.json": {
-   "age_h": 1.88,
+   "age_h": 4.88,
    "limit_h": 40,
    "state": "FRESH"
   },
   "credit/live.json": {
-   "age_h": 54.13,
+   "age_h": 57.13,
    "limit_h": 240,
    "state": "FRESH"
   },
   "census/live.json": {
-   "age_h": 1.88,
+   "age_h": 4.88,
    "limit_h": 40,
    "state": "FRESH"
   },
   "petrol/live.json": {
-   "age_h": 57.98,
+   "age_h": 60.98,
    "limit_h": 200,
    "state": "FRESH"
   },
   "iris/lab/stan.json": {
-   "age_h": 429.16,
+   "age_h": 432.16,
    "limit_h": 1.5,
    "state": "STALE"
   },
   "zeus/live.json": {
-   "age_h": 1.88,
+   "age_h": 4.88,
    "limit_h": 26,
    "state": "FRESH"
   },
   "seldon/live.json": {
-   "age_h": 1.88,
+   "age_h": 4.88,
    "limit_h": 26,
    "state": "FRESH"
   }

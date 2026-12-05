@@ -1,10 +1,10 @@
 path,label,outcome,n,of,share,lo,hi,tested,unreleased,share_lo,share_hi,reason,wilson_lo,wilson_hi,products_tested
-/all,all,ABOVE,,,0.2353,0.1594,0.3128,408,96,0.1594,0.3128,,0.1967,0.2788,219
+/all,all,ABOVE,,,0.2353,0.1586,0.3141,408,96,0.1586,0.3141,,0.1967,0.2788,219
 /product_level/Products with at least one unreleased supported cycle,Products with at least one unreleased supported cycle,ABOVE,,,0.1963,0.1492,0.254,219,43,0.1492,0.254,,,,
-/product_level/Products where every tested supported cycle is unreleased,Products where every tested supported cycle is unreleased,ABOVE,,,0.0959,0.0636,0.1421,219,21,0.0636,0.1421,,,,
+/product_level/Products where every tested supported cycle is unreleased,Products where every tested supported cycle is unreleased,ABOVE,,,0.105,0.071,0.1527,219,23,0.071,0.1527,,,,
 /by_product/amazon-neptune,amazon-neptune,CANNOT_TELL,,,1.0,0.7961,1.0,15,15,0.7961,1.0,TOO_WIDE_TO_RESOLVE,,,
-/by_product/jira-service-management,jira-service-management,CANNOT_TELL,,,0.8571,0.4869,0.9743,7,6,0.4869,0.9743,TOO_WIDE_TO_RESOLVE,,,
-/by_product/jira-software,jira-software,CANNOT_TELL,,,0.8571,0.4869,0.9743,7,6,0.4869,0.9743,TOO_WIDE_TO_RESOLVE,,,
+/by_product/jira-service-management,jira-service-management,CANNOT_TELL,,,1.0,0.6097,1.0,6,6,0.6097,1.0,TOO_WIDE_TO_RESOLVE,,,
+/by_product/jira-software,jira-software,CANNOT_TELL,,,1.0,0.6097,1.0,6,6,0.6097,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/confluence,confluence,CANNOT_TELL,,,0.8333,0.4365,0.9699,6,5,0.4365,0.9699,TOO_WIDE_TO_RESOLVE,,,
 /by_product/amazon-msk,amazon-msk,CANNOT_TELL,,,1.0,0.5101,1.0,4,4,0.5101,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/horizon,horizon,CANNOT_TELL,,,0.8,0.3755,0.9638,5,4,0.3755,0.9638,TOO_WIDE_TO_RESOLVE,,,

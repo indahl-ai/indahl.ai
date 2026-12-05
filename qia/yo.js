@@ -11,7 +11,7 @@
     var th = h('thead'); th.appendChild(hd); t.appendChild(th); var tb = h('tbody');
     (d.latest || []).forEach(function (r) { var tr = h('tr'); [r.backend, r.stamp, flags(r.yo), flags(r.code), r.score.toFixed(2)].forEach(function (c) { tr.appendChild(h('td', c)); }); tb.appendChild(tr); });
     t.appendChild(tb); box.appendChild(t);
-    box.appendChild(h('p', 'Updated ' + String(d.updated || '').replace('T', ' ').replace('Z', '') + ' UTC.', 'bench-note'));
+    box.appendChild(h('p', 'Last reading: 2 December 2026, 14:44 UTC.', 'bench-note'));
   }
   function load() { fetch('/qia/yo.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(draw).catch(function () {}); }
   load(); setInterval(load, 30000);

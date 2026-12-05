@@ -12,7 +12,7 @@
     var b = el('tbody');
     names.forEach(function (k) {
       var p = P[k], c = p.counts || {}, r = el('tr');
-      [k, (p.window_utc || [''])[0].replace('T', ' ').slice(0, 16) + ((d.waiting || {})[k] && (d.waiting[k] > ((p.window_utc || [''])[0])) ? '. A newer job has waited in IBM’s queue since ' + d.waiting[k].slice(11, 16) : ''), p.qubits_read, p.known_good, tally(c.p10), tally(c.p01), tally(c.t1)].forEach(function (x) { r.appendChild(el('td', null, x)); });
+      [k, (p.window_utc || [''])[0].replace('T', ' ').slice(0, 16), p.qubits_read, p.known_good, tally(c.p10), tally(c.p01), tally(c.t1)].forEach(function (x) { r.appendChild(el('td', null, x)); });
       var td = el('td'); var a = el('a', null, p.job_id); a.href = '/qia/cal/' + p.job_id + '.json'; td.appendChild(a); r.appendChild(td); b.appendChild(r);
     });
     t.appendChild(b); box.appendChild(t);
@@ -32,6 +32,6 @@
         tt.appendChild(bb); res.appendChild(tt);
       }).catch(function () { res.textContent = 'That run could not be read just now.'; });
     };
-    box.appendChild(el('p', 'bench-note', 'One job per processor whenever IBM publishes new readout or T1 figures for it, and at least every 6 hours (hourly until 30 Oct): every usable qubit at rest and after an X, read out, and after delays of 15 to 320 µs for T1, all qubits at once. Compared with the calibration IBM had in force when our job ran. IBM’s readout figures are counts out of 4,096 or 1,024 shots, depending on the processor’s record, so they get their own interval and a reading is off only when the two intervals do not overlap. IBM publishes no fit uncertainty for T1, so T1 is off only beyond a 25% margin past our interval. The two interval rules were set after the first aachen run was read and before any US run was read. The rule for the shot count behind IBM’s readout figures was set on 30 Oct after the fez and marrakesh readings were published. In 40 planted runs where IBM is exactly right, these rules called nothing off. IBM’s dates are in US Eastern time. Every run is hashed into the chain below. Updated ' + (d.updated || '').replace('T', ' ').slice(0, 16) + ' UTC.'));
+    box.appendChild(el('p', 'bench-note', 'One job per processor whenever IBM published new readout or T1 figures for it, and at least every 6 hours (hourly until 30 Oct): every usable qubit at rest and after an X, read out, and after delays of 15 to 320 µs for T1, all qubits at once. Compared with the calibration IBM had in force when our job ran. IBM’s readout figures are counts out of 4,096 or 1,024 shots, depending on the processor’s record, so they get their own interval and a reading is off only when the two intervals do not overlap. IBM publishes no fit uncertainty for T1, so T1 is off only beyond a 25% margin past our interval. The two interval rules were set after the first aachen run was read and before any US run was read. The rule for the shot count behind IBM’s readout figures was set on 30 Oct after the fez and marrakesh readings were published. In 40 planted runs where IBM is exactly right, these rules called nothing off. IBM’s dates are in US Eastern time. Every run is hashed into the chain below. Last reading: 2 December 2026, 14:32 UTC.'));
   }).catch(function () { box.textContent = 'The calibration could not be read just now.'; });
 })();

@@ -67,7 +67,7 @@
       res.textContent = 'Loading the full chain.'; getEs().then(function (es) { res.textContent = ''; var p = sel.value, want = (qs.value.match(/\d+/g) || []).map(Number), t0 = tm.value ? Date.parse(tm.value + 'Z') : null;
       var rows = es.filter(function (e) { return e.processor === p && (!want.length || e.qubits.some(function (q) { return want.indexOf(q) > -1; })); });
       if (t0) rows.sort(function (a, b) { return Math.abs(Date.parse(a.window_utc[0]) - t0) - Math.abs(Date.parse(b.window_utc[0]) - t0); });
-      if (!rows.length) { res.appendChild(el('p', 'bench-note', 'No entry on ' + p + (want.length ? ' for qubits ' + want.join(', ') : '') + '. No entry means none of our readings of it was off. Every usable qubit is read in each hourly run, and every reading is in the run file linked in the hourly table above.')); return; }
+      if (!rows.length) { res.appendChild(el('p', 'bench-note', 'No entry on ' + p + (want.length ? ' for qubits ' + want.join(', ') : '') + '. No entry means none of our readings of it was off. Every usable qubit was read in each hourly run, and every reading is in the run file linked in the hourly table above.')); return; }
       res.appendChild(table(rows, t0));
     }).catch(function () { res.textContent = 'The full chain could not be read just now.'; });
     }
@@ -76,6 +76,6 @@
     var sm = raw.map(summary).reverse();
     box.appendChild(el('h4', null, 'Newest entry')); box.appendChild(table(sm.slice(0, 1), null));
     var det = el('details'); det.appendChild(el('summary', null, 'Show the whole chain, newest first')); det.appendChild(table(sm, null)); box.appendChild(det);
-    box.appendChild(el('p', 'bench-note', 'Head of the chain: ' + c.head + '. Each hash is sha256 of the entry with the previous hash inside it, so no entry can change without breaking every one after it. Append only: a correction is a new entry. Updated ' + c.updated.replace('T', ' ').slice(0, 16) + ' UTC.'));
+    box.appendChild(el('p', 'bench-note', 'Head of the chain: ' + c.head + '. Each hash is sha256 of the entry with the previous hash inside it, so no entry can change without breaking every one after it. Append only: a correction is a new entry. Last reading: 2 December 2026, 14:08 UTC.'));
   }).catch(function () { box.textContent = 'The chain could not be read just now.'; });
 })();

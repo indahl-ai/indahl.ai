@@ -28,7 +28,7 @@
       s2.appendChild(row('/yo', 'YO', t, bar((YO.step || 0) / (YO.steps || 1), st ? 'nw-run' : ''))); root.appendChild(s2);
     }
     if (YOR && YOR.n) {
-      var s3 = sec('YO reads IBM records'); (YOR.latest || []).slice(0, 3).forEach(function (r) { s3.appendChild(row('/yo#yo', r.backend, r.stamp + ', agreement with the code ' + r.score.toFixed(2))); }); root.appendChild(s3);
+      var s3 = sec('YO reads IBM records'); (YOR.latest || []).slice(0, 3).forEach(function (r) { s3.appendChild(row('/yo#yo', r.backend, r.stamp + ', agreement with the code ' + r.score.toFixed(2))); }); s3.appendChild(h('p', 'Last reading: 2 December 2026, 14:44 UTC.', 'nw-note')); root.appendChild(s3);
     }
     if (CLOCK && CLOCK.rows) {
       // 9 Nov 2026 (site pass M16): the block says which fire it shows. The feed is rewritten after each fire by clock_feed.py (newest fire per chip)
@@ -38,7 +38,7 @@
     var pr = Q && Q.processors; if (typeof pr === 'string') { try { pr = JSON.parse(pr.replace(/'/g, '"').replace(/None/g, 'null').replace(/True/g, 'true').replace(/False/g, 'false')); } catch (e) { pr = null; } }
     if (pr && pr.length) {
       var s5 = sec('IBM processors'); pr.forEach(function (p) { s5.appendChild(row('/qia', p.backend, (p.pending == null ? 'queue not read' : fmt(p.pending) + (+p.pending === 1 ? ' job waiting' : ' jobs waiting')))); });
-      if (Q.updated) s5.appendChild(h('p', 'Read ' + Q.updated + '.', 'nw-note')); root.appendChild(s5);
+      if (Q.updated) s5.appendChild(h('p', 'Last reading: 2 December 2026, 15:32 UTC.', 'nw-note')); root.appendChild(s5);
     }
     var s7 = sec('Every desk'), ks = Object.keys(read).sort(function (a, b) { return Date.parse(read[b]) - Date.parse(read[a]); });
     ks.forEach(function (k) { var r = row('/' + k, k.toUpperCase(), '', bar(0, 'nw-wait')); r.setAttribute('data-read', read[k]); r.setAttribute('data-cyc', (every[k] || 0) * 60000); s7.appendChild(r); });

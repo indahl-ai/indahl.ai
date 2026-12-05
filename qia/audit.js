@@ -33,7 +33,7 @@
       f.appendChild(fb); box.appendChild(f);
     }
     var p = document.createElement('p'); p.className = 'bench-note';
-    p.textContent = 'Counts are for each processor’s newest saved record. Restamps compare consecutive saved records entry by entry for value and date, for qubit entries only. Dates are in UTC. Updated ' + d.updated + ' UTC. Plan, script and recount: github.com/indahl-ai/indahl.ai/tree/main/code/mirror';
+    p.textContent = 'Counts are for each processor’s newest saved record. Restamps compare consecutive saved records entry by entry for value and date, for qubit entries only. Dates are in UTC. Last reading: 2 December 2026, 14:33 UTC. Plan, script and recount: github.com/indahl-ai/indahl.ai/tree/main/code/mirror';
     box.appendChild(p);
   }).catch(function () { box.textContent = 'The audit could not be read just now.'; });
 })();

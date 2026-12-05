@@ -13,6 +13,6 @@
       r.appendChild(td(p.median_age_t1_h, 1)); r.appendChild(td(p.median_age_t2_h, 1)); r.appendChild(td(p.flagged_over_2, 1)); r.appendChild(td(p.flagged_over_2_5, 1)); r.appendChild(td(p.clean_throughout, 1)); r.appendChild(td(p.too_few ? 'too few records' : 'read')); b.appendChild(r);
     });
     t.appendChild(b); box.textContent = ''; box.appendChild(t);
-    var p = document.createElement('p'); p.className = 'bench-note'; p.textContent = 'A row is read once 20 records and 14 days are held for that processor. A share is printed as a count, then its Wilson 95% interval in brackets. This table describes what IBM published about itself and tests no claim. Updated ' + d.updated + ' UTC.'; box.appendChild(p);
+    var p = document.createElement('p'); p.className = 'bench-note'; p.textContent = 'A row is read once 20 records and 14 days are held for that processor. A share is printed as a count, then its Wilson 95% interval in brackets. This table describes what IBM published about itself and tests no claim. Last reading: 2 December 2026, 14:22 UTC.'; box.appendChild(p);
   }).catch(function () { box.textContent = 'The index could not be read just now.'; });
 })();

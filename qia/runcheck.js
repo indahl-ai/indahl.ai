@@ -349,7 +349,7 @@
     out.appendChild(el('h4', null, 'The record in force at the start'));
     out.appendChild(el('p', null, 'The latest record in the indahl.ai mirror stamped at or before the start was stamped ' + second(r.under.stamp) + ' UTC, ' + fmtFixed(age, 1) + ' hours before the start. File: ' + r.under.file + '. If IBM recalibrated after it and before the run, the record in force is not in the indahl.ai mirror.'));
     if (r.inForce.length > 1) out.appendChild(el('p', 'bench-note', 'The indahl.ai mirror holds ' + r.inForce.length + ' files with that stamp. ' + (r.conflict ? 'Their figures differ, so which one was in force is not known. The flags below are for the first file.' : 'Their figures are the same.')));
-    if (m.newest && Date.parse(m.newest) < e) out.appendChild(el('p', 'bench-note', 'The newest indahl.ai record for ' + b + ' is stamped ' + utcShow(m.newest) + ' UTC, earlier than the end of the run, so later records may exist that are not here yet.'));
+    if (m.newest && Date.parse(m.newest) < e) out.appendChild(el('p', 'bench-note', 'The newest indahl.ai record for ' + b + ' is stamped ' + utcShow(m.newest) + ' UTC, earlier than the end of the run, so later records may exist that are not here.'));
     if (r.missing.length) out.appendChild(el('p', 'bench-note', 'Not in this record, so not checked: qubits ' + r.missing.join(', ') + '.'));
     out.appendChild(el('h4', null, 'Flags in that record, for ' + (q.all ? 'every qubit' : 'qubits in the run')));
     if (!r.flags.length) out.appendChild(el('p', null, 'Nothing flagged in the figures this check reads.'));
@@ -360,7 +360,7 @@
         r.flags.map(function (x) { return { qubit: x.qubit, check: x.check, field: x.field, detail: String(x.detail).replace(/; /g, ', '), outcome: x.outcome }; })));
     }
     out.appendChild(el('h4', null, 'Records IBM stamped during the run'));
-    if (!r.during.length) out.appendChild(el('p', null, (m.newest && Date.parse(m.newest) < e) ? 'None in the indahl.ai mirror so far. The indahl.ai records stop before the end of the run, so a later record may still appear.' : 'None. No record in the indahl.ai mirror was stamped between the start and the end of the run.'));
+    if (!r.during.length) out.appendChild(el('p', null, (m.newest && Date.parse(m.newest) < e) ? 'None in the indahl.ai mirror. The indahl.ai records stop before the end of the run, so a later record may exist.' : 'None. No record in the indahl.ai mirror was stamped between the start and the end of the run.'));
     else {
       var ul = el('ul'); r.during.forEach(function (x) { ul.appendChild(el('li', null, second(x.stamp) + ' UTC, ' + x.file)); }); out.appendChild(ul);
       if (!r.changes.length) out.appendChild(el('p', null, 'The T1, T2 and error figures on these qubits did not change in those records.'));

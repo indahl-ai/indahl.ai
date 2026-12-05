@@ -46,7 +46,7 @@ export const DESKS_LIVE = [
 "id": "yo",
 "title": "YO",
 "url": "https://indahl.ai/yo",
-"what": "A small language model trained on IBM calibration records: live reads and every test"
+"what": "A small language model trained on IBM calibration records: its reads and every test"
 },
 {
 "id": "hfsize",

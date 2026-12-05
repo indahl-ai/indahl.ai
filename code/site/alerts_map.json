@@ -4240,7 +4240,7 @@
 "mode": "update",
 "name": "YO",
 "src": "feed limit",
-"what": "A small language model trained on IBM calibration records: live reads and every test"
+"what": "A small language model trained on IBM calibration records: its reads and every test"
 },
 "zeus": {
 "div": "hermes",

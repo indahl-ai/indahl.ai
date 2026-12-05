@@ -23,7 +23,7 @@
     t.appendChild(tb); box.textContent = ''; box.appendChild(t);
     var p = document.createElement('p'); p.className = 'bench-note';
     var lost = 0, known = false; bs.forEach(function (b) { if (b.versions_replaced != null) { known = true; lost += b.versions_replaced; } });
-    p.textContent = 'Read from IBM’s published properties for each processor about every half hour. Every record that IBM restamps or changes is saved whole, from ' + (bs[0].since || '') + ' onward. Records saved is the number of saved files. A restamp is a saved record after the first. A changed entry means any qubit or gate entry changed in value or date, and the audit table below counts qubit entries only. ' + (known && lost ? 'Until 30 Oct a record was saved under its stamp alone, so ' + lost + ' earlier versions that IBM changed under an unchanged stamp were overwritten. No record is replaced now. ' : '') + 'Updated ' + (d.updated || '') + ' UTC.';
+    p.textContent = 'Read from IBM’s published properties for each processor. Every record that IBM restamped or changed was saved whole, from ' + (bs[0].since || '') + ' to the last reading. Records saved is the number of saved files. A restamp is a saved record after the first. A changed entry means any qubit or gate entry changed in value or date, and the audit table below counts qubit entries only. ' + (known && lost ? 'Until 30 Oct a record was saved under its stamp alone, so ' + lost + ' earlier versions that IBM changed under an unchanged stamp were overwritten. No record is replaced now. ' : '') + 'Last reading: 2 December 2026, 14:32 UTC.';
     box.appendChild(p);
   }).catch(function () { box.textContent = 'The mirror could not be read just now.'; });
 })();

@@ -1,5 +1,6 @@
 path,label,outcome,n,of,share,lo,hi,who,lead,later_than_24h,earlier_than_24h,over_24h,reason
-/cells[0],All providers,CANNOT_TELL,31,,0.0,0.0,0.11,All providers,1 day,0,0,0,STRADDLES_EDGE
-/cells[1],SpaceX,CANNOT_TELL,10,,0.0,0.0,0.278,SpaceX,1 day,0,0,0,TOO_WIDE_TO_RESOLVE
-/cells[2],All providers,CANNOT_TELL,20,,0.45,0.258,0.658,All providers,7 days,9,0,9,TOO_WIDE_TO_RESOLVE
-/cells[3],All providers,CANNOT_TELL,1,,0.0,0.0,0.793,All providers,30 days,0,0,0,TOO_WIDE_TO_RESOLVE
+/cells[0],All providers,CANNOT_TELL,32,,0.0,0.0,0.107,All providers,1 day,0,0,0,STRADDLES_EDGE
+/cells[1],SpaceX,CANNOT_TELL,11,,0.0,0.0,0.259,SpaceX,1 day,0,0,0,TOO_WIDE_TO_RESOLVE
+/cells[2],All providers,CANNOT_TELL,21,,0.476,0.283,0.676,All providers,7 days,10,0,10,TOO_WIDE_TO_RESOLVE
+/cells[3],SpaceX,CANNOT_TELL,10,,0.5,0.237,0.763,SpaceX,7 days,5,0,5,TOO_WIDE_TO_RESOLVE
+/cells[4],All providers,CANNOT_TELL,1,,0.0,0.0,0.793,All providers,30 days,0,0,0,TOO_WIDE_TO_RESOLVE

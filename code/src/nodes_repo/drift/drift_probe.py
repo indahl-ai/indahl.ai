@@ -59,7 +59,7 @@ if control:
         t = stamp(d, now, T.get('stamps', {}).get(f)) if isinstance(d, dict) else None
         if t is None: feeds[f] = dict(state='UNREACHABLE')
         else:
-            age = round((now - t).total_seconds() / 3600, 2); feeds[f] = dict(age_h=age, limit_h=lim, state='FRESH' if age <= lim else 'STALE')
+            age = round((now - t).total_seconds() / 3600, 2); feeds[f] = dict(age_h=age, limit_h=lim, state=('STATIC' if f in T.get('_static_feeds_20261205', {}).get('feeds', []) else ('FRESH' if age <= lim else 'STALE')))   # 5 Dec 2026: feeds frozen at their last reading (no IBM account) read STATIC, not STALE; they stay in the list so the site build's cadence gate still finds them
     # 22 Nov 2026: the archive chain is no longer published (receipts and chains are internal), so the probe no longer reads it.
     row.update(pages=pages, feeds=feeds)
 os.makedirs(os.path.join(ROOT, 'data', 'drift'), exist_ok=True)

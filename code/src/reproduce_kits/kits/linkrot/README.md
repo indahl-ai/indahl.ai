@@ -10,16 +10,16 @@ This kit recomputes the LETHE headline number and its outcome label with the des
 python3 run.py --check
 ```
 
-Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `301f97cf489129761a35a170d88462950cf5031aa6802d687099656974967a60`.
+Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `5072099d44e3c503146872419abdc0403764b233a48a5e0772d1832f1bb4024b`.
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/linkrot/live.json served it at the feed stamp 27 Nov 20:46, read by us at 2026-11-27T20:49:06Z. The feed bytes had sha256 `6c9cd20d53bc7a22b5c7b31f202b067ef8c2fc347465eb69f8972621616c77ed`.
+The headline as the live feed https://indahl.ai/linkrot/live.json served it at the feed stamp 06 Dec 08:36, read by us at 2026-12-06T08:49:21Z. The feed bytes had sha256 `68054fc7ca469c23e9e0cf783bb300dc310d96eb7b4745253473102085cf51e3`.
 
-- number: 3.4%
-- value: 0.0344
-- interval: 0.0273 to 0.0434
-- outcome: CONSISTENT
+- number: 3.5%
+- value: 0.035
+- interval: 0.0277 to 0.044
+- outcome: CANNOT_TELL
 
 The live page can move inside the interval between releases. Each move outside it, or a change of label, gets a new row in the indahl.ai ledger, and a release is refused until this kit reproduces the number that row covers. The headline fields are the ones the ledger reads (`kit.json`, headline).
 
@@ -38,8 +38,8 @@ As the LETHE data pack lists them. Credit each source when using its values.
 
 | File | Bytes | sha256 |
 |---|---|---|
-| data/links.json | 596,148 | `401c9168821b2aed47fee83f95a026fefdd9813c4d49975924da922dbe849710` |
-| summary_linkrot.json | 13,656 | `6c9cd20d53bc7a22b5c7b31f202b067ef8c2fc347465eb69f8972621616c77ed` |
+| data/links.json | 654,248 | `bea44f5928400afed0c9afe608aac58c5f6afeb0e5d977b76f5444b48f63990d` |
+| summary_linkrot.json | 14,080 | `9d2e86533bc5f9e8b74d17f019f55e77d9dc26ba1834584d7613f0f5e3b8842a` |
 
 ## Code
 

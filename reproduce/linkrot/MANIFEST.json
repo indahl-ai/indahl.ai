@@ -23,16 +23,16 @@
    "stored_sha256": "7cbb883c7e609b99e9b160b900010fbd2c9ea6603b01f824fde20ec6cd7509b6"
   },
   {
-   "bytes": 14080,
+   "bytes": 13707,
    "gzip_added": true,
-   "modified": "2026-12-06T08:48:30Z",
+   "modified": "2026-12-06T15:44:22Z",
    "path": "summary_linkrot.json",
-   "sha256": "9d2e86533bc5f9e8b74d17f019f55e77d9dc26ba1834584d7613f0f5e3b8842a",
+   "sha256": "4f98a2098233012d401666a62ceb9745c368a3f321ac4d482de7ce1605a6310e",
    "stored": "summary_linkrot.json.gz",
-   "stored_sha256": "f8328a72ada0624f5f4b27d9fad13c141b72afa4754162fa7d37e060bd49f2be"
+   "stored_sha256": "117c223b16d5b46242cac2c3ab98345d99721bb4f0e2683f0225d3f5be7e9283"
   }
  ],
- "made": "2026-12-06T08:49:21Z",
+ "made": "2026-12-06T15:49:15Z",
  "mode": "inputs",
  "name": "LETHE",
  "reference": [

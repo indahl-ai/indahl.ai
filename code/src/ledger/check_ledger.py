@@ -47,6 +47,7 @@ def text_of(key):
 
 def main():
     rows = load(); drift = []
+    LIVE_SNIPS = {(sf['surface'], norm(sf['text'])) for rr in rows.values() if rr.get("status") == "live" for sf in rr.get("surfaces", [])}
     for r in rows.values():
         if r['status'] == 'staged':   # 10 Nov: a new desk's row before its first ship; not checked either way until the desk flips it to live in its ship
             continue
@@ -64,7 +65,7 @@ def main():
             present = norm(s['text']) in t or ' '.join(_lo(norm(s['text']))) in ' '.join(_lo(t))
             if r['status'] == 'live' and not present:
                 drift.append(('MISSING', r['id'], s['surface'], s['text'][:90]))
-            if r['status'] in ('withdrawn', 'held') and present:   # 3 Nov: a held row (out for a rescore) must not be printed either
+            if r['status'] in ('withdrawn', 'held') and present and (s['surface'], norm(s['text'])) not in LIVE_SNIPS:   # 7 Dec 2026: a snippet a LIVE row on the same surface also prints is not a zombie (generic phrases); 3 Nov: a held row (out for a rescore) must not be printed either
                 drift.append(('ZOMBIE', r['id'], s['surface'], s['text'][:90]))
     from live_headlines import check_rows   # 10 Nov 2026 (cold read row 12): headline numbers that move on every read
     drift += check_rows(rows)

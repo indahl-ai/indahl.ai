@@ -14,7 +14,7 @@ Needs Python 3.9 or later and nothing else. It prints one line of JSON and check
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/neo/live.json served it at the feed stamp 2026-12-07T17:52:24Z, read by us at 2026-12-07T18:09:47Z. The feed bytes had sha256 `c18062530a4f1db1aea76877dafc3ce41e4247b0b001f8394eb39c84bbb67c55`.
+The headline as the live feed https://indahl.ai/neo/live.json served it at the feed stamp 2026-12-07T17:52:24Z, read by us at 2026-12-07T18:27:07Z. The feed bytes had sha256 `c18062530a4f1db1aea76877dafc3ce41e4247b0b001f8394eb39c84bbb67c55`.
 
 - number: 232 of 233
 - value: 0.9957

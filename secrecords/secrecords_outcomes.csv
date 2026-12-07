@@ -1,3 +1,3 @@
 path,label,outcome,n,of,share,lo,hi,share_lo,share_hi,reason,awaiting
-/comparison/HSTS preload header,HSTS preload header,ABOVE,18,146,0.1233,0.0794,0.1865,0.0794,0.1865,,1
-/comparison/SPF lookup limit,SPF lookup limit,CONSISTENT,20,762,0.0262,0.0171,0.0402,0.0171,0.0402,,0
+/comparison/HSTS preload header,HSTS preload header,ABOVE,19,146,0.1301,0.0849,0.1943,0.0849,0.1943,,1
+/comparison/SPF lookup limit,SPF lookup limit,CONSISTENT,21,762,0.0276,0.0181,0.0418,0.0181,0.0418,,1

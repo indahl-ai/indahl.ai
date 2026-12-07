@@ -10,16 +10,16 @@ This kit recomputes the NEO headline number and its outcome label with the deskâ
 python3 run.py --check
 ```
 
-Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `b62d2bfc2f939c7d3818b1055004b755ae1417b21c4a08edce93d7d9860b7cd9`.
+Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `8961af93d7b1ae5670c0006102662c6bf37e88b8ad0c133c32c329cde27eb05e`.
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/neo/live.json served it at the feed stamp 2026-11-22T12:17:23Z, read by us at 2026-11-22T15:55:40Z. The feed bytes had sha256 `b3244f027630a941bf6bd0c382b314f8d14ec74188e979ebca8eebf0e7f474e5`.
+The headline as the live feed https://indahl.ai/neo/live.json served it at the feed stamp 2026-12-07T17:52:24Z, read by us at 2026-12-07T18:09:47Z. The feed bytes had sha256 `c18062530a4f1db1aea76877dafc3ce41e4247b0b001f8394eb39c84bbb67c55`.
 
-- number: 218 of 218
-- value: 1.0
-- interval: 0.9827 to 1.0
-- outcome: CONSISTENT
+- number: 232 of 233
+- value: 0.9957
+- interval: 0.9761 to 0.9992
+- outcome: CANNOT_TELL
 
 The live page can move inside the interval between releases. Each move outside it, or a change of label, gets a new row in the indahl.ai ledger, and a release is refused until this kit reproduces the number that row covers. The headline fields are the ones the ledger reads (`kit.json`, headline).
 
@@ -131,7 +131,10 @@ As the NEO data pack lists them. Credit each source when using its values.
 | data/raw/wayback/cad_20261029072822_58f24c76.json | 7,842 | `26d186510729b0a2888b9cb64462968dc9dea6b6064cbef4134a90df98bf767a` |
 | data/raw/wayback/cad_20261108021457_2a4b05fd.json | 7,842 | `e0964aafeff60f7c220e21371afe98f8659c3f12e821fc26be19139b07ae3403` |
 | data/raw/wayback/cad_20261111164659_8f2e04f3.json | 90 | `504f999474409eabf31c2dc2d424a8254aeae1825df66005e67a162dea61ff06` |
-| data/raw/wayback/cdx_cad_api.json | 10,295 | `fa8b536394ca116436fbcc43a1d2a520fe2b516a5e6d179c7bdbef90e0f65d31` |
+| data/raw/wayback/cad_20261119153730_0363f642.json | 448 | `9fc92ec89f08c3de66ad84d7aecaa7435a6b4e0d8d9bb4928bf84f547b0af5fe` |
+| data/raw/wayback/cad_20261119233404_0363f642.json | 448 | `884027371b2e11a7f74e31c1b05011b8f8047cdf2eee0c7935edcf98f77985d2` |
+| data/raw/wayback/cad_20261202071321_8c1d1a71.json | 6,174 | `fd93219a0d4ff54811a0a1faf0f9872de815af35144445483442706b2e38a1b2` |
+| data/raw/wayback/cdx_cad_api.json | 10,699 | `6607dbff46a0ee295db094a542ac7d4fb7d47136446e61a8be0595b8793dcf7a` |
 | data/snapshots/cad_20261110T111023Z.json.gz | 73,036 | `4264229743c1d209da0aab124a76b2333bca22988b0e69fe929bab5babdce5fd` |
 | data/snapshots/cad_20261110T204224Z.json.gz | 73,346 | `25ce640b3ac449f961ad01d3e02e1a9f7cc26d54cbb9faa97ce94bc1998ff52b` |
 | data/snapshots/cad_20261111T033236Z.json.gz | 72,753 | `5f42970dd8ee9f788b5db392461695bd5092c2acaba55bce64f26d04c86d2bee` |
@@ -172,32 +175,82 @@ As the NEO data pack lists them. Credit each source when using its values.
 | data/snapshots/cad_20261122T010143Z.json.gz | 74,945 | `56493112a4352cbe2979278f0d73a623ee2c015195387b1896ddb745919e87eb` |
 | data/snapshots/cad_20261122T074849Z.json.gz | 75,012 | `7e6a5bf655d4b8abd279ede9e5a22730e96163db2301c3707d74711d313ba830` |
 | data/snapshots/cad_20261122T143840Z.json.gz | 74,975 | `6045f409c2af112a38728b43e2a3c627646b7772e64b01870b640d5006dc08cf` |
-| data/raw/cad_current.json | 3,600,848 | `b4c0c99a290ed79ad45f618a8d0d0e2bac24d744a97c10b022f069f6d82f08ff` |
+| data/snapshots/cad_20261122T213554Z.json.gz | 75,054 | `6c56afdffbcfa149235b174b1aaaf8f1b36a3e332e91b2cc6c5bf0f227cecd95` |
+| data/snapshots/cad_20261123T042224Z.json.gz | 74,427 | `85b7d7188623a01a4d2a39a5ffff045083da26f87dfaaa3f5982879407426b2f` |
+| data/snapshots/cad_20261123T110629Z.json.gz | 74,427 | `ce43eef302a62edcd155916c819dfbe3e300f25d5143b1033f3fa7a73a68fcba` |
+| data/snapshots/cad_20261123T175212Z.json.gz | 74,425 | `eaffc510327b57f1421ab7f4e5f97d16e79f6675c0145770e62a331a8c8de9d4` |
+| data/snapshots/cad_20261123T235223Z.json.gz | 74,502 | `37b32e504800225fc862cdcc1d4b866f53b28d5cbb10518172e9d1795aed78e1` |
+| data/snapshots/cad_20261124T075219Z.json.gz | 74,297 | `fa00f13ed5e5bed9dd9e329313047a4817b0f42c1987e3e56178634c78675067` |
+| data/snapshots/cad_20261124T155216Z.json.gz | 74,302 | `dad98e28c15aeb633ef7c69e9e071258eba6032968bc7ea60c6566e56df7ec9b` |
+| data/snapshots/cad_20261124T235209Z.json.gz | 74,447 | `e6f52d87dbac77db8d47c2b4db2bfca18b436a7ccd90cb1111d8b6576beeb008` |
+| data/snapshots/cad_20261125T075200Z.json.gz | 73,659 | `335cf1f0df699efc75f137df4a032df02b3f2d99b30f303261bd2853854172b5` |
+| data/snapshots/cad_20261125T135344Z.json.gz | 73,765 | `fb3f1c42ecbed8e11630874bbe0d1faac855399b53bd44a2f751e12814a57720` |
+| data/snapshots/cad_20261125T215243Z.json.gz | 74,060 | `ba24e432daf1803aed2a1f6ee57f3104b37237767c9b5fd4c7578e11947eaf6c` |
+| data/snapshots/cad_20261126T055240Z.json.gz | 73,483 | `bc24a95a42b505afd27552f49d4d177867b34a9300085cf683bc859d6d365b59` |
+| data/snapshots/cad_20261126T135236Z.json.gz | 73,455 | `62c11fcda31a151d4ebd902d0091c365d9de06ee674a8643dcd07710463bd769` |
+| data/snapshots/cad_20261126T215233Z.json.gz | 73,456 | `c827bb88a792741de1faaa7d25c1f7db1e41c1f670bfb4e925cd44319433717d` |
+| data/snapshots/cad_20261127T055231Z.json.gz | 73,302 | `5d984124a86d17c686a76feb81217e717f189d85a838e632346de808c316a380` |
+| data/snapshots/cad_20261127T135229Z.json.gz | 73,322 | `3a8f9ef130377e40a69a874d65de783d8e0a16e82d4b39d3a02da374e265d8bb` |
+| data/snapshots/cad_20261127T215225Z.json.gz | 73,463 | `091c77e23cb22707016b398e2bc8497d62adb51fa4e35f86d4281535f77af7eb` |
+| data/snapshots/cad_20261128T055221Z.json.gz | 73,325 | `d8cfd24ff3d1430ee4a0ce4d421549e721b6db6544b8022f4cf040eed18adcac` |
+| data/snapshots/cad_20261128T135217Z.json.gz | 73,328 | `f3290316d1416110b3e27e8b6a30fbc7aa2e5cf1222cd2743dc86a4a53b0aa4e` |
+| data/snapshots/cad_20261128T215209Z.json.gz | 73,543 | `e2f322e69ff66bf23d78f17505ead106c028f06e70c247a47142adea0e929b37` |
+| data/snapshots/cad_20261129T055204Z.json.gz | 73,285 | `22c146a9ac4ab2f8a804cbb2632fa2983959132da5cc25459485cbc34191d712` |
+| data/snapshots/cad_20261129T135200Z.json.gz | 73,297 | `2480efa84af474378aaba85f2b621336449fba778b319d066a3fb544c3a0daf8` |
+| data/snapshots/cad_20261129T195241Z.json.gz | 73,512 | `c9351c1df806ace201f4c07630d8c921f9c03e7b299a59e346216497d9ed8f86` |
+| data/snapshots/cad_20261130T035238Z.json.gz | 72,802 | `faab568ea8881b58cd296465c40b05114aac7c77006c997cbe86c8726f69b49f` |
+| data/snapshots/cad_20261130T115234Z.json.gz | 73,080 | `7430bc68b1ae63fb3cfa867bd18e7430eaf4eca33c424a308cb5a67f2765c81a` |
+| data/snapshots/cad_20261130T195231Z.json.gz | 73,399 | `86e1f11876ba7ebc626b426d173bc99dae6038b382bc6661f169ab7caab7396b` |
+| data/snapshots/cad_20261201T035227Z.json.gz | 73,121 | `53663322daa309135b2786a8b50d085043ef14039d10752365121b043bcdf037` |
+| data/snapshots/cad_20261201T115222Z.json.gz | 73,701 | `3c431aa4b15d36f1caf358afaed8f0d5720251d7a4e2179a476a8e998c744d01` |
+| data/snapshots/cad_20261201T195219Z.json.gz | 73,800 | `5b936e4f378003a313c6da10dccb430020f6fe000262304bec091d19d0d49f1d` |
+| data/snapshots/cad_20261202T035216Z.json.gz | 73,309 | `b2337dff0f1a357c7b7d28258888e33b6610dfd4928f39303b6247c2f8718fc7` |
+| data/snapshots/cad_20261202T115212Z.json.gz | 73,526 | `a4853fc465f73cfd8ca5a49527fb30c67c129a4eff779811c01b146ef465f4c0` |
+| data/snapshots/cad_20261202T195208Z.json.gz | 73,640 | `26890f30ec623eac54483da78e7c4274f689409b21d175b763e8a316c2d8f84d` |
+| data/snapshots/cad_20261203T035206Z.json.gz | 73,603 | `d6d553cbd303a9a55861669193247e43c30dd48d2578932c1cadbbdc1fb3c6ef` |
+| data/snapshots/cad_20261203T115204Z.json.gz | 73,670 | `223e7904f007f0e7efc31f28d30c596e819e6c4f80d8afd5dd35bd1e7da28199` |
+| data/snapshots/cad_20261203T175245Z.json.gz | 73,762 | `eed76ecfe709259c9a84cccc4ebfb3ed45b3d92b201c0f15e8e0542121e5dfc8` |
+| data/snapshots/cad_20261204T015245Z.json.gz | 73,487 | `caa3a42c2c3dfc23f508b175a3048106b5d69de376401fabd22e8eca486fb540` |
+| data/snapshots/cad_20261204T095243Z.json.gz | 73,618 | `a832d7a8001f7f725a1cecae9ecb07367da6cecb1c6976caff9e04203e81b16f` |
+| data/snapshots/cad_20261204T175241Z.json.gz | 73,747 | `e102af03d87b5af456f7fc5a7c4114c9c81c0321d4c441ac4901d33955d87e81` |
+| data/snapshots/cad_20261205T015240Z.json.gz | 72,667 | `c1adf548ecb1ae60fce595c84684b9954c9a20d561b51267aa6085af728db682` |
+| data/snapshots/cad_20261205T095238Z.json.gz | 72,938 | `d044136f450de15ab987058604d1e27475f3bf78e2881a36ba7b219ca9e7d4d0` |
+| data/snapshots/cad_20261205T175236Z.json.gz | 72,963 | `bffbceb232e3de77f5bf02216e79f34a34beb04f00563f80723063143872df6a` |
+| data/snapshots/cad_20261206T015235Z.json.gz | 72,451 | `7e90a229aa62622865e84f62abcdd4e02fc924b96de74da285a8eae8cf35424d` |
+| data/snapshots/cad_20261206T095232Z.json.gz | 72,583 | `d79c919f857419d388753623a2d950ea84eb7ca1f7c7ef2da87402a29cc6123e` |
+| data/snapshots/cad_20261206T175231Z.json.gz | 72,566 | `b73c75f477aa33cc24a61a69971fc73412bf7a8bf98c647eca16ddec6c17297e` |
+| data/snapshots/cad_20261207T015229Z.json.gz | 72,252 | `4306033e94c0d43476c6d838f61be9cc7e045d4afc6af729cfcd039c4f561af1` |
+| data/snapshots/cad_20261207T095229Z.json.gz | 72,393 | `6a00c3abe3aae0af5f16b7308949204482f029ec68ca3ba33c112dab1c231ba4` |
+| data/snapshots/cad_20261207T175224Z.json.gz | 72,450 | `feb13e8ad5556af8471b2627efe0515f12ba842d3c9bed0dc8d97fe78b8534e8` |
+| data/raw/cad_current.json | 3,647,463 | `eb4adebaf6422b96d6952cc948363d5bd0e608904fead63ba03b141353cd7313` |
 | data/cache/des_1998_SH2_2460918.json | 400 | `acddc569956d5cba772b9bf31ff763b3a4c0fc6468f043c575d567908efcb55a` |
-| data/cache/des_2003_AY2_2460849.json | 402 | `e519e26f6edf6f6fd3451a9d18422fd4a2db5b5946230f9b69f12281f1724735` |
-| data/cache/des_2004_MO3_2461058.json | 403 | `537114bf638641c55b9e0880f033779a7dd53c4be4e8ea87e1f1a243b120db17` |
+| data/cache/des_2003_AY2_2460849.json | 402 | `5db6d168f0ad979a008b2ed8103e168dc3ee2f8e742e62a5a7fc50ecac907ee7` |
+| data/cache/des_2004_MO3_2461058.json | 403 | `f3fddca1a500a3097eb61beb7c4214bcfd36ccb549552069fda958a1e3c9b74c` |
 | data/cache/des_2005_VO5_2460868.json | 403 | `629ad3098a0276c61bdbc0276cc1e63bf848dcecb0189cba349d2130e1b3a6d7` |
-| data/cache/des_2007_DB61_2461093.json | 403 | `6fe204cadaac4e3af7ec60fc5527b727457159cfd046c8e4c85eb0a125bcd358` |
-| data/cache/des_2007_SQ6_2460771.json | 403 | `fa8cfd9394112d407be6ff482e775dfefada297c079a3d841465df3a730af4ee` |
+| data/cache/des_2007_DB61_2461093.json | 403 | `ead9d4947ab3d7d71b77cc645fe04e5e644d5de588b575bfbfeb8b8ad32b6858` |
+| data/cache/des_2007_SQ6_2460771.json | 403 | `559c19a43df6fea495e1475c6f3eb55fec44e0ee40d03bd620de2655946e3622` |
 | data/cache/des_2007_WK3_2461364.json | 403 | `9b76e26541d5c1dc07111665344fc30a8e82511432054f19b680a7826036de21` |
-| data/cache/des_2009_FF_2460930.json | 403 | `41d56c48909855a0056865083db41e7c75d0d358404e4c72a2acdd3265a8a21f` |
-| data/cache/des_2011_AM24_2460518.json | 403 | `5c42342828ea150dbfafa8f36c914ee23e2819f1162c55154d435fe46c3d103d` |
-| data/cache/des_2011_HJ7_2460808.json | 403 | `637bb77bb581266847215dfb9e0ac5b19811977619813c8ccdbe6c77dd195db8` |
+| data/cache/des_2009_FF_2460930.json | 403 | `553f2e1ac6877cb07cc4766eddc84e40dbd9a34b6b20d2c48440aedd9827bc80` |
+| data/cache/des_2011_AM24_2460518.json | 403 | `4030758f85f5b56584d6f2cf926b45023ec2a5a97a794f8a53c438b8d5861c8a` |
+| data/cache/des_2011_HJ7_2460808.json | 403 | `45f17074e3638fc0635783e523b9d554402c2287b3b264faae115a590647db7b` |
 | data/cache/des_2012_VF46_2461363.json | 405 | `9c45b333f618ffaad94daa0df125b87d95df6f83c94c5ce2903d9f0dacc49911` |
 | data/cache/des_2012_YD7_2461355.json | 400 | `615335900d311b7f9d7b70392a99366a248c0a9db32cfbc73d299cea90b49dc7` |
 | data/cache/des_2013_FW13_2460572.json | 403 | `23572d4b7cdc4c625cd97b9f42bd288c40b05701871c5b8f801588fa396da6dd` |
 | data/cache/des_2014_FP47_2460591.json | 402 | `8e646d09324bbacf01b2c9818ca9aedd0339371fd3673ded94f9df28de1c3ea4` |
-| data/cache/des_2015_FM34_2460382.json | 402 | `2f8417f740bab400b4d3f4c31470fe22654bd8d3c6264cc907c0222d8b7b6bd9` |
+| data/cache/des_2015_FM34_2460382.json | 402 | `838992d2189e49b65008c9c5f3f77ff286271319f0f612053fddfe685c8b1381` |
 | data/cache/des_2015_VH65_2461355.json | 404 | `e15948ec00769883b0f6a794ca36e219322f70b1493b879a6f753a85b54ce7e6` |
 | data/cache/des_2018_NE1_2461364.json | 404 | `6763671df8c4c719e6440ecbd2c19917a63549375c582c16e6776145276205dc` |
+| data/cache/des_2019_XF2_2461379.json | 405 | `56a3aa03f36bbf247b0f195ac1a1e49f856282968fabbdf510f90f70f806fe8d` |
 | data/cache/des_2020_BP13_2460410.json | 401 | `08013767bf7c765e598bcf1ce6309b67549e6f759d839f2d7bc6d3f982f95082` |
-| data/cache/des_2020_XR_2460649.json | 402 | `2bae3f96cdf64ff4a7512dba26832654d76acdede9f2fd13c599ad50032647ea` |
-| data/cache/des_2022_FR3_2460767.json | 402 | `d17e5e69fe4708b8a0a8c169cbdfee770a643d0ca54069607b5fab0d3f5125dc` |
+| data/cache/des_2020_XR_2460649.json | 402 | `6eb172119acbe114d80bd7c712b61151c6b3a544c6374601ffeec12a229eb7f3` |
+| data/cache/des_2022_FR3_2460767.json | 402 | `ac8b0ae90791fb52cb2fc816a196b86cf94f464f8645df729af0959812523d09` |
 | data/cache/des_2022_VB2_2461362.json | 404 | `4d7af2a14122db7d21155c040d1568817854408c88f06446265713f2cede9129` |
 | data/cache/des_2023_VE6_2461362.json | 404 | `6c191963fdadf839afc84fb6078b0a251f15d20f247a1300157001d2dd64672a` |
 | data/cache/des_2023_VF3_2461356.json | 401 | `e7176d1d4b445207fc6edb8ffdce417d27f688ff828a9951a47329303dbed1b0` |
 | data/cache/des_2023_VT7_2461363.json | 405 | `8690817863e20690e6505c2c773967a8d4ec0529e085b79705b7a7b4d91fe603` |
-| data/cache/des_2024_CR9_2460473.json | 403 | `07ab680b31cdf6721d75727f2f04f66fcf5810f3fe88626243860341a19d1d11` |
+| data/cache/des_2023_XH3_2461381.json | 402 | `e1d4ee035b1c3d6ebfc8c73d620f505fb829a9b4c2ef56ff1a3852c2da33a482` |
+| data/cache/des_2024_CR9_2460473.json | 403 | `7144cc91e1fb43bead83b8d29cf675769e814c3d0eb1e59ee6bc86fb55aeaf0d` |
+| data/cache/des_2025_CP1_2461375.json | 402 | `1cf9dc9d2dcdad0c8d5db83d50f8c9d54b9d0355e63777843d5af10210029d67` |
 | data/cache/des_2025_VG5_2461358.json | 402 | `753747e0773a9e395637495dde88dc975b9d187dd6b42d25f028cba9cb1ec086` |
 | data/cache/des_2026_TB84_2461364.json | 407 | `60a28d0ff05c52ea4b9c53744f7f40bbd438227ef3c9e5e188093ff124845cb9` |
 | data/cache/des_2026_VA11_2461364.json | 405 | `f53b3ff31c817d2771582866bc775d0f93f1223e940d62fb99c7b4fdddf3f07c` |
@@ -206,6 +259,7 @@ As the NEO data pack lists them. Credit each source when using its values.
 | data/cache/des_2026_VC11_2461357.json | 412 | `ea3e2140fb63c9c32d324b891f8f1029c50856ad6c8f7dd634c09789a20ceaaf` |
 | data/cache/des_2026_VD6_2461365.json | 401 | `3ab0ded1ee50f8cb2cf06d0174c8c1d7198024979652671639f741813ca0cea8` |
 | data/cache/des_2026_VD9_2461366.json | 405 | `0ffbd03d09d2ca36e25ebc20acfe0ad21cd663dcefd2eebb98e2e4683c19619d` |
+| data/cache/des_2026_VF18_2461368.json | 404 | `3aae69378a941165d2b439edb9960dbb3d2095e9816a7bd7a3e4311a5569f1a9` |
 | data/cache/des_2026_VF7_2461359.json | 404 | `1443bed51fcf15ca453e424e2ec560cced590ed50730cb1c054bdf1eb1565c9b` |
 | data/cache/des_2026_VJ13_2461362.json | 407 | `0dcf351e32a51e95bbf7a20df3e8a4086c67173a1f706f14b1a8b2917f99e9a2` |
 | data/cache/des_2026_VK13_2461360.json | 404 | `3b046c78380ae4649eb3aef500011ef0b80b7b4383118d0e3f65926b4a2fe890` |
@@ -219,9 +273,12 @@ As the NEO data pack lists them. Credit each source when using its values.
 | data/cache/des_2026_VO1_2461358.json | 405 | `1af48e40ffe4db85d8e1dafb56bb4d12dc676024cf552c7409670df6f23a0a1a` |
 | data/cache/des_2026_VO8_2461356.json | 403 | `a4ba275ed6732d6b9f517ee61abba5df992874d35782053e0bc8e5183d800bc7` |
 | data/cache/des_2026_VP8_2461358.json | 407 | `1f89d2718cdfae1342f07db168d3163a9738a60f486a74d7d12d25e1086c4b4c` |
+| data/cache/des_2026_VQ19_2461371.json | 404 | `b9e1f5e4c0d2cb987392370bb61c03de66577f6d0bba0e5cbfd042b9ce1c9ba9` |
+| data/cache/des_2026_VQ5_2461370.json | 405 | `776678aaf2bbdf817006007f913eb082d3e727bb22b24ac4c0cce4b50b88dafe` |
 | data/cache/des_2026_VS11_2461359.json | 406 | `ad67b0834e73d8c64d225d8706e6beb534ff82398342e4ec110daba24e65cb45` |
 | data/cache/des_2026_VS8_2461356.json | 408 | `35378d17c4aaedb66a1e9261704a2ecde0f21fc3665b5a6f04ef1a689cf40857` |
 | data/cache/des_2026_VT12_2461358.json | 404 | `c08d134b7de5edc9f21a0b49d5a1f8cd08b92dfebd03efe76b6f22647dc713db` |
+| data/cache/des_2026_VV11_2461370.json | 406 | `97385687c78a884a3999986c47f7da914de4392a306dab724f739891664ac0d4` |
 | data/cache/des_2026_VV15_2461359.json | 404 | `837ea0786df53b09bc475f287aad71e75cf13ab8306a1d31a518a71261cd874e` |
 | data/cache/des_2026_VV5_2461358.json | 405 | `6979eae9bbdd5fe597ad028aa9826ca5c3e04996bf10dfb5d038b60acd39f7ae` |
 | data/cache/des_2026_VW15_2461361.json | 406 | `b5e188019611c07a9e6246123cddf4772aafbd687d39ac07597aedaf06b804b3` |
@@ -231,14 +288,35 @@ As the NEO data pack lists them. Credit each source when using its values.
 | data/cache/des_2026_VY7_2461357.json | 405 | `eb4c597864c9e5fb16304db5f5977e600a15cefc03aea7fb337ee9d4af990e1d` |
 | data/cache/des_2026_VY_2461356.json | 401 | `b382abe8b1516d617644390fffb896d44f32d1e3ee358ca25c9fa1ab1da956d8` |
 | data/cache/des_2026_WA1_2461366.json | 408 | `a2cfbd13a082d856158142bae6da3486f9cc6a33cbfa8b68d3ad259a98cc76af` |
+| data/cache/des_2026_WA5_2461378.json | 404 | `2de4cb8b5db41a2b937b07816e871b06301057b41ccc020066677ead68235e7f` |
 | data/cache/des_2026_WA_2461362.json | 407 | `46d2df7ac8638adf3e7afb5474d23c3c84658164c263d92190a6664e67264bc5` |
 | data/cache/des_2026_WB1_2461366.json | 408 | `11e0bb586a77052e03aed13e8481e2d7c1966dbfd34fe99e5a39001159fc54f4` |
+| data/cache/des_2026_WC1_2461367.json | 402 | `d3e43772fe5c9e6b5d6d681d5cfc93e4964091ca9666f5ca6aad12aeb1b3ba90` |
+| data/cache/des_2026_WD_2461368.json | 401 | `a6e5c373a90485db74eee3fe4c3e0cfedee164659cda6e7212f86b0402fea5c9` |
+| data/cache/des_2026_WF_2461368.json | 401 | `4c57a73f7e50a7bb3e800a1437583f1797ee7cdf5da21539737e90c8a53d1cdd` |
+| data/cache/des_2026_WJ4_2461375.json | 410 | `bf213035de4b3a5dcb208de31dd7cfb27237d1a39337586bc775c5f225a9a6fc` |
+| data/cache/des_2026_WJ5_2461379.json | 403 | `fc788c4692069e122440119dbd87a190f9dd50f60f58888edec9501a82d921f2` |
 | data/cache/des_2026_WJ_2461367.json | 406 | `e1484cacf999c846b6647f6f67d212fab934768e05d51087559adf7bb94105e4` |
+| data/cache/des_2026_WK1_2461378.json | 403 | `55b32a02189fa6269624053edd7bb5d2040612365356607edaf8a078be2577f6` |
+| data/cache/des_2026_WK3_2461373.json | 408 | `162dcaa39a4f8a1325386361a5817d2da4facb36ad18ff4b4d6323b95385b22b` |
+| data/cache/des_2026_WK4_2461376.json | 403 | `8fdbf5e8436012a1683883ce885ea73ce824eeea464639fdfbf7c286e8f3582e` |
+| data/cache/des_2026_WN4_2461380.json | 404 | `f535b4a05ee820a51396afc56e33d87b818595aba43a1b5d680691b0d9a41901` |
+| data/cache/des_2026_WN5_2461379.json | 406 | `f607c74cc82f530e377993571a387f304a27c8a9dfa008dada4a4ced3e8c4b93` |
 | data/cache/des_2026_WN_2461363.json | 402 | `d8fae998c5f4e8052520d7f73dea023f58b6e00b774337800f939170df08e67b` |
+| data/cache/des_2026_WU1_2461372.json | 403 | `dbb2de519e180061a29e072402407675fbe0e7185fc590b8c663f5fff8e5546f` |
+| data/cache/des_2026_WX1_2461371.json | 403 | `0ad26a21f7734b7fe0a323b0b758dbf4383b524a4e770f203de92972a0d04205` |
+| data/cache/des_2026_WY4_2461378.json | 408 | `b3b29d59bb8f50d106ea4bdfaf21d3852eb0628292301f1930adb5971eb93b12` |
+| data/cache/des_2026_WZ4_2461379.json | 408 | `f3fffbf09eecbf8511d08e0cb3027aa67bec418c976e2e90d2dbb6562f4125ad` |
+| data/cache/des_2026_XF1_2461382.json | 408 | `21e5289f2d3c22e3e84dfebad23cd59cbd12c22309c0de19aa4fec308de2e075` |
+| data/cache/des_2026_XH1_2461380.json | 402 | `7a8eb2d1b2442c8370bf7b377626a87786c0f5f79689b93a2dda0a4f6da8e38d` |
+| data/cache/des_2026_XH_2461381.json | 407 | `c7691141068c307907d36d90deabd9dc2f010f74ba1437445f0ae612152c4fc8` |
+| data/cache/des_2026_XK_2461381.json | 402 | `3817ac8a6ab46a0d1614ad08fcaf15fe93ddd4b1029a085db62f25aeec492940` |
+| data/cache/des_2026_XT_2461379.json | 405 | `25fe7e7517d20fb8901ed9a0a8f941c8c0162a0bd4119254d2b1927d8905e39f` |
+| data/cache/des_2026_XV_2461382.json | 404 | `aaf1bc653fa88e152b80653e2ecd221531d1de7e803ab8dca2ad4fbacf975aee` |
 | data/known_good_rows.json | 546 | `4162db426c14edb02ecee30dfb7ab00c5b264958eea5e4465f5b39c493e2fcb1` |
 | data/plan_seal.json | 241 | `96a924bf3215fcc716f5c763f29f35623a2e7eaec117c1069a3f689d39916900` |
 | PLAN.md | 10,979 | `1a5714047dd33f4aaf83580ad0e57063c60b8be90883af3148aed79099917214` |
-| data/neo_live.json | 36,176 | `0d70eeba3e18cab1f6c29ba73bbc0581d49df4d7aeb7c6573740448446dd9953` |
+| data/neo_live.json | 36,950 | `c18062530a4f1db1aea76877dafc3ce41e4247b0b001f8394eb39c84bbb67c55` |
 
 ## Code
 

@@ -35,8 +35,8 @@ assert m.group(1) == BIG and tuple(map(int, m.groups()[1:])) == (dc['from_copy_s
 SPEC.append(('neo.dep.copy20240209', 'NEO: the archived copy of %s gives %d of the %d scored rows and %d of the %d outside the range (display, after the data)' % (BIG, dc['from_copy_scored'], allc['scored'], dc['from_copy_outside'], allc['above'] + allc['below']),
              str(dc['from_copy_scored']), None, None, 'of %d scored, %d of %d outside' % (allc['scored'], dc['from_copy_outside'], allc['above'] + allc['below']), 'COUNT', m.group(0)))
 w = dc['without']; n7 = DC['0 to 7 days']['without']
-m = find(r'Without that copy (\d+) of (\d+) scored rows are inside and the first row reads ([a-z ]+?(?: \([A-Z_]+\))?), and the 0 to 7 day cell holds (\d+) of (\d+) and reads ([a-z ]+?(?: \([A-Z_]+\))?)\.')
-assert m.groups() == (str(w['inside']), str(w['scored']), rw(w), str(n7['inside']), str(n7['scored']), rw(n7)), m.group(0)
+m = find(r'Without that copy (\d+) of (\d+) scored rows are inside and the first row reads ([a-z ]+?(?: \([A-Z_ ]+\))?), and the 0 to 7 day cell holds (\d+) of (\d+) and reads ([a-z ]+?(?: \([A-Z_ ]+\))?)\.')
+assert m.groups() == tuple(CL.norm(x) for x in (str(w['inside']), str(w['scored']), rw(w), str(n7['inside']), str(n7['scored']), rw(n7))), m.group(0)   # 7 Dec 2026: page text is read through CL.norm (underscores to spaces), so the expected words go through it too
 SPEC.append(('neo.dep.without', 'NEO: without the copy of %s, all leads %d of %d inside (%s) and 0 to 7 days %d of %d (%s), after the data, decides nothing' % (BIG, w['inside'], w['scored'], WORD[w['outcome']], n7['inside'], n7['scored'], WORD[n7['outcome']]),
              v4(w['inside'] / w['scored']), v4(w['lo']), v4(w['hi']), '%d of %d' % (w['inside'], w['scored']), w['outcome'], m.group(0)))
 m = find(r'(\d+) of the (\d+) stated ranges were under 1,000 km wide\.')

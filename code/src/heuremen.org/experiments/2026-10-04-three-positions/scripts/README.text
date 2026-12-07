@@ -1,7 +1,0 @@
-Scripts of the three-positions campaign (4 October to early November 2026)
-
-Each folder is named by the first 12 characters of the SHA-256 that runs.json records for the script inside it, frozen before the run fired.
-
-91 of the 93 scripts had a house name or a local path in a comment or a path line. Those were removed before publishing, so their bytes differ from the SHA-256 in runs.json. The code is otherwise unchanged. The originals are kept and can be checked against runs.json on request.
-
-Raw result arrays: see the run page for the download.

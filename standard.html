@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="The Heuremen Standard, which Heuremen LLC holds its work to: claim codes, faults, guards and recount requirements.">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="author" content="Heuremen LLC">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The Heuremen Standard", "description": "The Heuremen Standard, which Heuremen LLC holds its work to: claim codes, faults, guards and recount requirements.", "url": "https://indahl.ai/standard", "inLanguage": "en", "dateModified": "2026-11-23T13:56:55Z", "isPartOf": {"@type": "WebSite", "@id": "https://indahl.ai/#website", "name": "indahl.ai", "url": "https://indahl.ai/"}, "publisher": {"@type": "Organization", "name": "Heuremen LLC", "url": "https://indahl.ai/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The Heuremen Standard", "description": "The Heuremen Standard, which Heuremen LLC holds its work to: claim codes, faults, guards and recount requirements.", "url": "https://indahl.ai/standard", "inLanguage": "en", "dateModified": "2026-12-07T01:29:03Z", "isPartOf": {"@type": "WebSite", "@id": "https://indahl.ai/#website", "name": "indahl.ai", "url": "https://indahl.ai/"}, "publisher": {"@type": "Organization", "name": "Heuremen LLC", "url": "https://indahl.ai/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Heuremen LLC", "item": "https://indahl.ai/"}, {"@type": "ListItem", "position": 2, "name": "The Heuremen Standard", "item": "https://indahl.ai/standard"}]}</script>
 <link rel="preload" href="/fonts/lora-normal-6b102ab3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/abril-fatface-normal-804040b2.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,7 +79,6 @@
 <p>Definition: Results are compared with a reference built from the same setup or from IBM’s stated figures.</p>
 <p>Applies to: Any claim that compares a result with a stated reference or with a vendor or device figure.</p>
 <p>Test: Find the reference the result is compared with. Read how it was built.</p>
-<p>Test source: Heuremen LLC test</p>
 <ul><li>Present: The reference was built from the same setup as the result, or from the vendor’s stated figures.</li><li>Absent: The reference comes from a separate source named in the paper and was not built from the setup or the stated figures.</li><li>Cannot tell, reason METHOD_UNSTATED: The paper does not say how the reference was built.</li><li>Cannot tell, reason NOT_RELEASED: The reference or the figures it was built from are named but not released.</li><li>Cannot tell, reason UNREADABLE: The reference was released and cannot be read.</li><li>Not applicable: The claim compares its result with no reference.</li></ul>
 <p>The published definition names the vendor in whose context it was written. The code applies to any stated reference or stated figures, from any source.</p>
 <p>Related faults: FLT-01, FLT-11</p>
@@ -87,7 +86,6 @@
 <p>Definition: The headline figure is a selected value: a maximum over rows, a best case, or a projection.</p>
 <p>Applies to: Any claim that states a headline figure.</p>
 <p>Test: Find the headline figure. Trace it to the rows it came from. Check whether it is a maximum, a best case or a projection.</p>
-<p>Test source: Heuremen LLC test</p>
 <ul><li>Present: The headline figure is a maximum over rows, a best case, or a projection.</li><li>Absent: The headline figure is a summary over all rows with the row count printed, or a single pre-named row.</li><li>Cannot tell, reason NOT_RELEASED: The rows the figure came from are not released.</li><li>Cannot tell, reason UNREADABLE: The rows were released and cannot be read.</li><li>Not applicable: The claim states no headline figure.</li></ul>
 <p>Relation to FLT-03. A selected headline figure with the n it was selected from printed is QIA-F2 Present and FLT-03 Absent. A selected headline figure without that n is QIA-F2 Present and FLT-03 Present.</p>
 <p>Related faults: FLT-03</p>
@@ -95,14 +93,12 @@
 <p>Definition: A bounded reading is stated as yes or no, without an interval.</p>
 <p>Applies to: Any claim with a bounded reading. A reading is bounded when the claim compares it with a figure, a threshold or a band.</p>
 <p>Test: Find each bounded reading. Check whether it is stated with an interval and the level of that interval.</p>
-<p>Test source: Heuremen LLC test</p>
 <ul><li>Present: A bounded reading is stated as yes or no with no interval.</li><li>Absent: Each bounded reading carries an interval and its level.</li><li>Cannot tell, reason NOT_RELEASED: The counts needed to form an interval are not released.</li><li>Cannot tell, reason UNREADABLE: The counts were released and cannot be read.</li><li>Not applicable: The claim has no bounded reading.</li></ul>
 <p>Related faults: FLT-25</p>
 <h3 id="QIA-F4" class="stdh3">QIA-F4 Reading not released</h3>
 <p>Definition: A reading needed to recompute the claim is not in the paper or its files: run dates, counts, circuits or intervals.</p>
 <p>Applies to: Any claim that can be recomputed. The item circuits applies to claims about quantum circuits only and does not count as missing for other claims.</p>
 <p>Test: List the readings the claim depends on. Check each one against the paper and its files. If the method is not stated well enough to name the readings, record Present with a note that the readings could not be listed.</p>
-<p>Test source: Heuremen LLC test</p>
 <ul><li>Present: At least one needed reading is missing from the paper and its files, or the method is not stated well enough to name the needed readings. In the second case the note says so.</li><li>Absent: Every needed reading is in the paper or its files.</li><li>Cannot tell, reason UNREADABLE: A released file that may hold a needed reading cannot be read.</li><li>Not applicable: The claim depends on no reading. Such a claim is outside this standard.</li></ul>
 <p>F4 has no cannot-tell state for an unstated method. An unstated method is Present with a note, so the test does not wait on a list that cannot be made.</p>
 <p>Related faults: none</p>
@@ -110,7 +106,6 @@
 <p>Definition: A printed number does not follow from the paper’s own data or arithmetic.</p>
 <p>Applies to: Any claim that prints a number that follows from data or arithmetic.</p>
 <p>Test: Recompute the number from what the paper released. Round the recomputed value to the printed precision and compare it with the printed value.</p>
-<p>Test source: Heuremen LLC test</p>
 <ul><li>Present: The rounded recomputed value is not equal to the printed value.</li><li>Absent: The rounded recomputed value is equal to the printed value.</li><li>Cannot tell, reason NOT_RELEASED: The data or readings needed for the recomputation are not released. Also record QIA-F4 Present.</li><li>Cannot tell, reason UNREADABLE: The data were released and cannot be read.</li><li>Cannot tell, reason METHOD_UNSTATED: The paper does not state the computation well enough to repeat it.</li><li>Not applicable: The claim prints no number that follows from data or arithmetic.</li></ul>
 <p>Rounding rule. The printed precision is the place of the last printed digit. Recompute at the full precision of the released data and round half away from zero to the printed precision. If the only released inputs are themselves printed rounded values, recompute with each input at both ends of its rounding range and round each result. The printed value is Absent if it equals any of those rounded results and Present if it equals none. Present and Absent leave no gap.</p>
 <p>Related faults: FLT-29</p>
@@ -118,7 +113,6 @@
 <p>Definition: The text, abstract or caption differs from the paper’s own table, figure or files.</p>
 <p>Applies to: Any claim whose text refers to a table, figure or file.</p>
 <p>Test: Set each number or statement in the text, abstract and captions beside the table, figure or file it comes from.</p>
-<p>Test source: Heuremen LLC test</p>
 <ul><li>Present: A statement or number in the text differs from the table, figure or file it refers to.</li><li>Absent: Every checked statement and number agrees with its table, figure or file.</li><li>Cannot tell, reason NOT_RELEASED: The table, figure or file is not released.</li><li>Cannot tell, reason UNREADABLE: The table, figure or file was released and cannot be read.</li><li>Not applicable: The claim has no table, figure or file beside its text.</li></ul>
 <p>An unreadable released file of the claim is CANNOT_TELL with reason UNREADABLE. It is never also recorded as NOTHING_RETURNED. See section 6.</p>
 <p>Related faults: none</p>
@@ -126,7 +120,6 @@
 <p>Definition: A simple classical method on the same instances matches or exceeds the reported result.</p>
 <p>Applies to: Any claim of speed or quality against a classical method, in any field. Claims about quantum or other novel hardware are the usual case.</p>
 <p>Test: Choose the classical method before the comparison and name it. Run it on the same instances. Report its result with its interval and level. Read the classical result against the reported result as set out below.</p>
-<p>Test source: Heuremen LLC test</p>
 <ul><li>Present: The comparison reads ABOVE or CONSISTENT in favor of the classical method. That is, the difference between the classical result and the reported result, with its interval, lies entirely above the negative of the margin named before the run.</li><li>Absent: The comparison reads BELOW. The difference lies entirely below the negative of that margin.</li><li>Cannot tell, reason NOT_RELEASED: The instances are not released.</li><li>Cannot tell, reason UNREADABLE: The instances or the reported result were released and cannot be read.</li><li>Cannot tell, reason STRADDLES_EDGE: The interval of the difference overlaps the negative of the margin.</li><li>Cannot tell, reason TOO_WIDE_TO_RESOLVE: The interval reaches both the null and the size that matters.</li><li>Cannot tell, reason NO_INTERVAL_FORMABLE: No interval can be formed for the difference.</li><li>Not applicable: The claim is not about speed or quality against a classical method.</li></ul>
 <p>Choosing the classical method. The recount names the method before the comparison is run. The method is the strongest simple method available for the instances, and the recount publishes why it was chosen, its settings, its result and the interval and level of that result. A weaker method named after seeing the result is not a valid choice.</p>
 <p>Matches or exceeds. Let the difference be the classical result minus the reported result, taken so that a larger value favors the classical method. The recount names a margin before the run. The default margin is zero. The difference is read against the single bound at the negative of the margin under section 6. ABOVE means the classical method matches or exceeds the reported result and the code is Present. CONSISTENT is not available for a single bound. BELOW means it falls short and the code is Absent. Any CANNOT_TELL outcome carries its reason, and the code is CANNOT_TELL with the same reason.</p>
@@ -138,122 +131,122 @@
 <p>Faults whose evidence is a process record can usually be tested only from the recount author’s own records. On a third-party claim their status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <h3 id="family-i" class="stdh3">Family I. The baseline built after the measurement it judges</h3>
 <p id="FLT-01" class="stdent"><b>FLT-01 The baseline averaged, counted or searched differently from the measurement</b></p>
-<p>Test: Write down for both arms the sample count, the window, the averaging and how many places were examined. Compare. Needs: Setup details of both arms. Evidence: released material. Applies to: Claims that compare a baseline with a measurement. Guards: GRD-03. Test source: Heuremen LLC test.</p>
+<p>Test: Write down for both arms the sample count, the window, the averaging and how many places were examined. Compare. Needs: Setup details of both arms. Evidence: released material. Applies to: Claims that compare a baseline with a measurement. Guards: GRD-03.</p>
 <p id="FLT-02" class="stdent"><b>FLT-02 A fixed threshold against a statistic that grows with n</b></p>
-<p>Test: Ask what the statistic does under the null as n grows. Check whether the threshold grows with it. Needs: Threshold and the statistic's behavior under the null. Evidence: released material. Applies to: Claims that apply a fixed threshold to a statistic. Guards: none. Test source: Heuremen LLC test.</p>
+<p>Test: Ask what the statistic does under the null as n grows. Check whether the threshold grows with it. Needs: Threshold and the statistic's behavior under the null. Evidence: released material. Applies to: Claims that apply a fixed threshold to a statistic. Guards: none.</p>
 <p id="FLT-03" class="stdent"><b>FLT-03 A maximum over many draws reported as a measurement</b></p>
-<p>Test: Find any best, maximum or peak figure. Check that the n it was selected from is printed. Needs: The n behind each best figure. Evidence: released material. Applies to: Claims that report a best, maximum or peak figure out of many draws. Guards: GRD-09. Test source: Heuremen LLC test.</p>
+<p>Test: Find any best, maximum or peak figure. Check that the n it was selected from is printed. Needs: The n behind each best figure. Evidence: released material. Applies to: Claims that report a best, maximum or peak figure out of many draws. Guards: GRD-09.</p>
 <p>Relation to QIA-F2. A selected headline figure with the n it was selected from printed is QIA-F2 Present and FLT-03 Absent. A selected headline figure without that n is QIA-F2 Present and FLT-03 Present.</p>
 <p id="FLT-04" class="stdent"><b>FLT-04 The in-sample fit, including its most disguised form</b></p>
-<p>Test: Check the order of events. Was the rule fixed before the cases it is scored on, and was any explanation written after the result and counted as a prediction. Needs: Dated record of when rule and cases were fixed. Evidence: process record. Applies to: Claims that score a rule or model on cases, or explain a result after it. Guards: GRD-14. Test source: Heuremen LLC test.</p>
+<p>Test: Check the order of events. Was the rule fixed before the cases it is scored on, and was any explanation written after the result and counted as a prediction. Needs: Dated record of when rule and cases were fixed. Evidence: process record. Applies to: Claims that score a rule or model on cases, or explain a result after it. Guards: GRD-14.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <p id="FLT-05" class="stdent"><b>FLT-05 A continuum assumed where only discrete values were reachable</b></p>
-<p>Test: Enumerate what the setup could produce. Check the baseline was priced against that set. Needs: Description of what the setup can emit. Evidence: released material. Applies to: Claims about a setup that can produce only certain values. Guards: GRD-03. Test source: Heuremen LLC test.</p>
+<p>Test: Enumerate what the setup could produce. Check the baseline was priced against that set. Needs: Description of what the setup can emit. Evidence: released material. Applies to: Claims about a setup that can produce only certain values. Guards: GRD-03.</p>
 <p id="FLT-06" class="stdent"><b>FLT-06 Dependent observations counted as independent</b></p>
-<p>Test: Count the independent units that contributed. Check the width came from units and not rows. Needs: Unit structure of the data. Evidence: released material. Applies to: Claims that count observations to set a width. Guards: GRD-11. Test source: Heuremen LLC test.</p>
+<p>Test: Count the independent units that contributed. Check the width came from units and not rows. Needs: Unit structure of the data. Evidence: released material. Applies to: Claims that count observations to set a width. Guards: GRD-11.</p>
 <p id="FLT-07" class="stdent"><b>FLT-07 Time-asymmetric differencing</b></p>
-<p>Test: Write the temporal order of every arm. Check that differences were taken in the same direction. Needs: Time order of each arm. Evidence: released material. Applies to: Claims that take differences between arms or time points. Guards: none. Test source: Heuremen LLC test.</p>
+<p>Test: Write the temporal order of every arm. Check that differences were taken in the same direction. Needs: Time order of each arm. Evidence: released material. Applies to: Claims that take differences between arms or time points. Guards: none.</p>
 <p id="FLT-08" class="stdent"><b>FLT-08 A per-unit constant read as signal</b></p>
-<p>Test: Remove any constant attached to every unit and measure again. Compare with the first reading. Needs: Per-unit data. Evidence: released material. Applies to: Claims with per-unit data in which each unit may carry a constant. Guards: GRD-05. Test source: Heuremen LLC test.</p>
+<p>Test: Remove any constant attached to every unit and measure again. Compare with the first reading. Needs: Per-unit data. Evidence: released material. Applies to: Claims with per-unit data in which each unit may carry a constant. Guards: GRD-05.</p>
 <p id="FLT-09" class="stdent"><b>FLT-09 An unequal setup across the columns being compared</b></p>
-<p>Test: Check that the instrument is identical across the columns compared. Re-run with it equalized and see whether the ordering holds. Needs: Instrument settings per column. Evidence: released material. Applies to: Claims that compare columns such as instruments, models or settings. Guards: GRD-06. Test source: Heuremen LLC test.</p>
+<p>Test: Check that the instrument is identical across the columns compared. Re-run with it equalized and see whether the ordering holds. Needs: Instrument settings per column. Evidence: released material. Applies to: Claims that compare columns such as instruments, models or settings. Guards: GRD-06.</p>
 <p id="FLT-10" class="stdent"><b>FLT-10 Saturated or censored cells averaged as data</b></p>
-<p>Test: Count cells at a ceiling or floor before aggregation. Check they were excluded or reported. Needs: Cell-level values. Evidence: released material. Applies to: Claims that aggregate cells that may sit at a ceiling or floor. Guards: GRD-10. Test source: Heuremen LLC test.</p>
+<p>Test: Count cells at a ceiling or floor before aggregation. Check they were excluded or reported. Needs: Cell-level values. Evidence: released material. Applies to: Claims that aggregate cells that may sit at a ceiling or floor. Guards: GRD-10.</p>
 <p id="FLT-11" class="stdent"><b>FLT-11 One artifact's internal record used as a second, independent reading</b></p>
-<p>Test: For each pair of agreeing readings, name the two physically separate things they came from. Needs: Provenance of each reading. Evidence: released material. Applies to: Claims in which two readings are said to agree. Guards: GRD-12. Test source: Heuremen LLC test.</p>
+<p>Test: For each pair of agreeing readings, name the two physically separate things they came from. Needs: Provenance of each reading. Evidence: released material. Applies to: Claims in which two readings are said to agree. Guards: GRD-12.</p>
 <p id="FLT-12" class="stdent"><b>FLT-12 The pilot that came out perfect</b></p>
-<p>Test: Treat clean zero-overlap separation as a prompt to run the asymmetry checks for Faults 1 to 11 on the same data. Needs: Setup details for the asymmetry checks. Evidence: released material. Applies to: Claims that report a clean separation with no overlap. Guards: GRD-04. Test source: Heuremen LLC test.</p>
+<p>Test: Treat clean zero-overlap separation as a prompt to run the asymmetry checks for Faults 1 to 11 on the same data. Needs: Setup details for the asymmetry checks. Evidence: released material. Applies to: Claims that report a clean separation with no overlap. Guards: GRD-04.</p>
 <h3 id="family-ii" class="stdh3">Family II. Zeroing a gap that was itself the reading</h3>
 <p id="FLT-13" class="stdent"><b>FLT-13 Calibrating away the difference between two seats</b></p>
-<p>Test: Check whether two instruments were aligned to agree and the agreement was reported as accuracy. Needs: Calibration history of the instruments. Evidence: released material. Applies to: Claims that align two instruments or seats. Guards: GRD-12. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether two instruments were aligned to agree and the agreement was reported as accuracy. Needs: Calibration history of the instruments. Evidence: released material. Applies to: Claims that align two instruments or seats. Guards: GRD-12.</p>
 <p id="FLT-14" class="stdent"><b>FLT-14 Forcing agreement between quantities that cannot be commensurate</b></p>
-<p>Test: Ask whether an exact match is arithmetically possible. Check that the gap was not tuned toward an impossible match. Needs: The quantities and their units. Evidence: released material. Applies to: Claims of agreement between quantities of different kinds or units. Guards: GRD-12. Test source: Heuremen LLC test.</p>
+<p>Test: Ask whether an exact match is arithmetically possible. Check that the gap was not tuned toward an impossible match. Needs: The quantities and their units. Evidence: released material. Applies to: Claims of agreement between quantities of different kinds or units. Guards: GRD-12.</p>
 <h3 id="family-iii" class="stdh3">Family III. The fold that erases the discarded half</h3>
 <p id="FLT-15" class="stdent"><b>FLT-15 A magnitude taken where the last step produced two numbers</b></p>
-<p>Test: Find each correlation, lock-in or demodulation output. Check whether amplitude and phase were both kept before any comparison. Needs: The processing steps. Evidence: released material. Applies to: Claims with a correlation, lock-in or demodulation output. Guards: GRD-01. Test source: Heuremen LLC test.</p>
+<p>Test: Find each correlation, lock-in or demodulation output. Check whether amplitude and phase were both kept before any comparison. Needs: The processing steps. Evidence: released material. Applies to: Claims with a correlation, lock-in or demodulation output. Guards: GRD-01.</p>
 <p id="FLT-16" class="stdent"><b>FLT-16 A sum assumed where two effects multiply</b></p>
-<p>Test: Check whether a cross term was tested before an additive model was used. Needs: Model and data. Evidence: released material. Applies to: Claims that model the joint effect of two quantities. Guards: GRD-01. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether a cross term was tested before an additive model was used. Needs: Model and data. Evidence: released material. Applies to: Claims that model the joint effect of two quantities. Guards: GRD-01.</p>
 <p id="FLT-17" class="stdent"><b>FLT-17 Asking which way a sign points instead of whether it holds</b></p>
-<p>Test: Check whether the stability of a sign was measured, as well as its direction. Needs: Repeated runs. Evidence: released material. Applies to: Claims about the direction of a sign. Guards: none. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether the stability of a sign was measured, as well as its direction. Needs: Repeated runs. Evidence: released material. Applies to: Claims about the direction of a sign. Guards: none.</p>
 <p id="FLT-18" class="stdent"><b>FLT-18 A snapshot that keeps the value and throws away the trajectory</b></p>
-<p>Test: Check whether the residual was measured at two or more precisions and how it moved. Needs: Readings at more than one precision. Evidence: released material. Applies to: Claims about a residual or a single snapshot value. Guards: none. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether the residual was measured at two or more precisions and how it moved. Needs: Readings at more than one precision. Evidence: released material. Applies to: Claims about a residual or a single snapshot value. Guards: none.</p>
 <h3 id="family-iv" class="stdh3">Family IV. The forced verdict, and the answer that was never offered</h3>
 <p id="FLT-19" class="stdent"><b>FLT-19 A ruler that cannot say “I cannot tell” lies at scale</b></p>
-<p>Test: Check whether the ruler can return a decline. Re-run with a third verdict if it cannot. Needs: The ruler's verdict set and the cell data. Evidence: released material. Applies to: Claims that use a ruler to return a verdict. Guards: GRD-01, GRD-08, GRD-38. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether the ruler can return a decline. Re-run with a third verdict if it cannot. Needs: The ruler's verdict set and the cell data. Evidence: released material. Applies to: Claims that use a ruler to return a verdict. Guards: GRD-01, GRD-08, GRD-38.</p>
 <p id="FLT-20" class="stdent"><b>FLT-20 The two-answer question that has three answers</b></p>
-<p>Test: Check whether a situation with three states was reduced to two options. Needs: The question as asked. Evidence: released material. Applies to: Claims that pose a question with a fixed set of answers. Guards: GRD-37. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether a situation with three states was reduced to two options. Needs: The question as asked. Evidence: released material. Applies to: Claims that pose a question with a fixed set of answers. Guards: GRD-37.</p>
 <p id="FLT-21" class="stdent"><b>FLT-21 Four outcomes collapsed into two</b></p>
-<p>Test: Check whether distinct outcomes were collapsed into fewer bins. Each bin needs a single positive definition. Needs: Outcome definitions and the raw rows. Evidence: released material. Applies to: Claims that sort outcomes into bins. Guards: GRD-08, GRD-35. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether distinct outcomes were collapsed into fewer bins. Each bin needs a single positive definition. Needs: Outcome definitions and the raw rows. Evidence: released material. Applies to: Claims that sort outcomes into bins. Guards: GRD-08, GRD-35.</p>
 <p id="FLT-44" class="stdent"><b>FLT-44 A result that does not resolve, filed as a null</b></p>
-<p>Test: Check whether a result that did not resolve was filed as a null. Check whether the reach of the ruler was stated. Needs: Sample size and the width the ruler can resolve. Evidence: released material. Applies to: Claims of a null or no-effect result. Guards: GRD-13. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether a result that did not resolve was filed as a null. Check whether the reach of the ruler was stated. Needs: Sample size and the width the ruler can resolve. Evidence: released material. Applies to: Claims of a null or no-effect result. Guards: GRD-13.</p>
 <p>Where the reading is a share or a difference, the status rests on a reading. A reading whose outcome is CANNOT_TELL with reason TOO_WIDE_TO_RESOLVE that was filed as a null makes this fault Present.</p>
 <h3 id="family-v" class="stdh3">Family V. The instrument that is wrong about itself</h3>
 <p id="FLT-22" class="stdent"><b>FLT-22 You will report a count about yourself from memory</b></p>
-<p>Test: Read the count from the record. Compare with any count stated from memory. Needs: The record the count refers to. Evidence: process record. Applies to: A recount author’s own counts about its own work. Guards: GRD-21. Test source: Heuremen LLC test.</p>
+<p>Test: Read the count from the record. Compare with any count stated from memory. Needs: The record the count refers to. Evidence: process record. Applies to: A recount author’s own counts about its own work. Guards: GRD-21.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <p id="FLT-23" class="stdent"><b>FLT-23 Your own checker will be wrong, and all in one direction</b></p>
-<p>Test: Score the checker against cases a person labeled after reading each in full. Check the direction of its errors. Needs: Hand-labeled cases and checker output. Evidence: process record. Applies to: A checker built by the recount author. Guards: GRD-04. Test source: Heuremen LLC test.</p>
+<p>Test: Score the checker against cases a person labeled after reading each in full. Check the direction of its errors. Needs: Hand-labeled cases and checker output. Evidence: process record. Applies to: A checker built by the recount author. Guards: GRD-04.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <p id="FLT-24" class="stdent"><b>FLT-24 Every count has a ruler hidden inside it, and the rulers disagree</b></p>
-<p>Test: Check that each rate names its denominator and that the conclusion survives the other denominators. Needs: Denominators and the underlying counts. Evidence: released material. Applies to: Claims that state rates or counts. Guards: GRD-22. Test source: Heuremen LLC test.</p>
+<p>Test: Check that each rate names its denominator and that the conclusion survives the other denominators. Needs: Denominators and the underlying counts. Evidence: released material. Applies to: Claims that state rates or counts. Guards: GRD-22.</p>
 <p id="FLT-25" class="stdent"><b>FLT-25 A verdict without a width is not a verdict</b></p>
-<p>Test: Check that each verdict is stated with its width. Needs: Verdicts and their stated uncertainty. Evidence: released material. Applies to: Claims that state verdicts. Guards: GRD-38. Test source: Heuremen LLC test.</p>
+<p>Test: Check that each verdict is stated with its width. Needs: Verdicts and their stated uncertainty. Evidence: released material. Applies to: Claims that state verdicts. Guards: GRD-38.</p>
 <p id="FLT-26" class="stdent"><b>FLT-26 Two of your three seats are the same seat</b></p>
-<p>Test: For each third reading, name what it would do if the hypothesis were false. Needs: How the third reading was derived. Evidence: released material. Applies to: Claims that offer several readings of one event. Guards: GRD-24. Test source: Heuremen LLC test.</p>
+<p>Test: For each third reading, name what it would do if the hypothesis were false. Needs: How the third reading was derived. Evidence: released material. Applies to: Claims that offer several readings of one event. Guards: GRD-24.</p>
 <p id="FLT-27" class="stdent"><b>FLT-27 A reviewer handed no evidence is measuring your tone</b></p>
-<p>Test: Check that any outside reviewer was handed the evidence and not only the prose. Needs: Reviewer inputs. Evidence: process record. Applies to: Claims that use an outside reviewer. Guards: GRD-25. Test source: Heuremen LLC test.</p>
+<p>Test: Check that any outside reviewer was handed the evidence and not only the prose. Needs: Reviewer inputs. Evidence: process record. Applies to: Claims that use an outside reviewer. Guards: GRD-25.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <p id="FLT-28" class="stdent"><b>FLT-28 The same fault counted as five successes</b></p>
-<p>Test: Check whether one standing fault was counted more than once. Needs: Detector log. Evidence: process record. Applies to: Claims that count detections or successes. Guards: GRD-23. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether one standing fault was counted more than once. Needs: Detector log. Evidence: process record. Applies to: Claims that count detections or successes. Guards: GRD-23.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <h3 id="family-vi" class="stdh3">Family VI. The claim that was never checked</h3>
 <p id="FLT-29" class="stdent"><b>FLT-29 An equals sign is a claim, and you will print one you have not checked</b></p>
-<p>Test: Evaluate both sides of every printed equality. Needs: The printed relations and their inputs. Evidence: released material. Applies to: Claims that print an equality or identity. Guards: GRD-27. Test source: Heuremen LLC test.</p>
+<p>Test: Evaluate both sides of every printed equality. Needs: The printed relations and their inputs. Evidence: released material. Applies to: Claims that print an equality or identity. Guards: GRD-27.</p>
 <p id="FLT-30" class="stdent"><b>FLT-30 A fabricated number passes every check that reads shape</b></p>
-<p>Test: Verify each number against its source, separately from any check of structure. Needs: Source of each number. Evidence: released material. Applies to: Claims that print numbers taken from a source. Guards: GRD-26. Test source: Heuremen LLC test.</p>
+<p>Test: Verify each number against its source, separately from any check of structure. Needs: Source of each number. Evidence: released material. Applies to: Claims that print numbers taken from a source. Guards: GRD-26.</p>
 <p id="FLT-31" class="stdent"><b>FLT-31 Counting mentions and reporting it as measurement</b></p>
-<p>Test: Check whether a count of mentions was reported as a measurement. Needs: How the count was produced. Evidence: released material. Applies to: Claims that count mentions or occurrences. Guards: none. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether a count of mentions was reported as a measurement. Needs: How the count was produced. Evidence: released material. Applies to: Claims that count mentions or occurrences. Guards: none.</p>
 <p id="FLT-32" class="stdent"><b>FLT-32 Fitting a sequence whose points are on different axes</b></p>
-<p>Test: Check units across every point before any fit. Needs: Units of each point. Evidence: released material. Applies to: Claims that fit a sequence of points. Guards: GRD-29. Test source: Heuremen LLC test.</p>
+<p>Test: Check units across every point before any fit. Needs: Units of each point. Evidence: released material. Applies to: Claims that fit a sequence of points. Guards: GRD-29.</p>
 <p id="FLT-33" class="stdent"><b>FLT-33 Computing the significance before checking the literature</b></p>
-<p>Test: Check whether the literature check came before the significance calculation. Needs: Dated record of the two steps. Evidence: process record. Applies to: Claims that report a significance and a literature check. Guards: GRD-28. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether the literature check came before the significance calculation. Needs: Dated record of the two steps. Evidence: process record. Applies to: Claims that report a significance and a literature check. Guards: GRD-28.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <p id="FLT-34" class="stdent"><b>FLT-34 A pattern found twice is a pattern, not a law</b></p>
-<p>Test: Check whether a pattern found twice was written into further structures as a law. Needs: Record of where the pattern was applied. Evidence: process record. Applies to: Claims that carry a pattern into further structures. Guards: none. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether a pattern found twice was written into further structures as a law. Needs: Record of where the pattern was applied. Evidence: process record. Applies to: Claims that carry a pattern into further structures. Guards: none.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <p id="FLT-35" class="stdent"><b>FLT-35 The correspondence with the deepest history proves the least</b></p>
-<p>Test: Check whether a correspondence is offered as evidence by its history. Needs: The claimed correspondence. Evidence: released material. Applies to: Claims that offer a correspondence as evidence. Guards: none. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether a correspondence is offered as evidence by its history. Needs: The claimed correspondence. Evidence: released material. Applies to: Claims that offer a correspondence as evidence. Guards: none.</p>
 <p>Closest test only. The published entry states a principle. The test is the nearest operational reading of it that Heuremen LLC could write.</p>
 <p id="FLT-36" class="stdent"><b>FLT-36 The relationship the whole structure rests on is not a constant</b></p>
-<p>Test: Re-read the load-bearing relationship live. Compare with the value the structure was built on. Needs: Live access to the relationship. Evidence: process record. Applies to: Claims that stand on a stated relationship or constant. Guards: GRD-30. Test source: Heuremen LLC test.</p>
+<p>Test: Re-read the load-bearing relationship live. Compare with the value the structure was built on. Needs: Live access to the relationship. Evidence: process record. Applies to: Claims that stand on a stated relationship or constant. Guards: GRD-30.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <h3 id="family-vii" class="stdh3">Family VII. State, staleness, and work you cannot see</h3>
 <p id="FLT-37" class="stdent"><b>FLT-37 Something long-lived is holding an old copy of what you just changed</b></p>
-<p>Test: Re-read the changed value through the path that consumes it. Needs: Access to the consuming path. Evidence: process record. Applies to: Claims about state held by a long-lived process or cache. Guards: GRD-31. Test source: Heuremen LLC test.</p>
+<p>Test: Re-read the changed value through the path that consumes it. Needs: Access to the consuming path. Evidence: process record. Applies to: Claims about state held by a long-lived process or cache. Guards: GRD-31.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <p id="FLT-38" class="stdent"><b>FLT-38 The absence of a process is not the absence of work</b></p>
-<p>Test: Check liveness by recent completed work and not by a running process. Needs: Job records. Evidence: process record. Applies to: Claims about whether work is running or done. Guards: GRD-32. Test source: Heuremen LLC test.</p>
+<p>Test: Check liveness by recent completed work and not by a running process. Needs: Job records. Evidence: process record. Applies to: Claims about whether work is running or done. Guards: GRD-32.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <p id="FLT-39" class="stdent"><b>FLT-39 Your test data will become a finding about innocent work</b></p>
-<p>Test: Check that test writes go somewhere the live path does not read. Needs: Log destinations. Evidence: process record. Applies to: Claims that run test writes against a live path. Guards: GRD-33. Test source: Heuremen LLC test.</p>
+<p>Test: Check that test writes go somewhere the live path does not read. Needs: Log destinations. Evidence: process record. Applies to: Claims that run test writes against a live path. Guards: GRD-33.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <h3 id="family-viii" class="stdh3">Family VIII. When the guard becomes the deliverable</h3>
 <p id="FLT-40" class="stdent"><b>FLT-40 Naming the gap becomes the whole transaction</b></p>
-<p>Test: Price the fix of any named gap. Check whether a cheaper fix was left undone. Needs: Gap statements and their cost. Evidence: process record. Applies to: Claims that name gaps. Guards: GRD-34. Test source: Heuremen LLC test.</p>
+<p>Test: Price the fix of any named gap. Check whether a cheaper fix was left undone. Needs: Gap statements and their cost. Evidence: process record. Applies to: Claims that name gaps. Guards: GRD-34.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <p id="FLT-41" class="stdent"><b>FLT-41 Writing a failure mode down did not stop it</b></p>
-<p>Test: Check whether a written-down failure mode recurred after publication. Needs: Dated record. Evidence: process record. Applies to: Claims that record failure modes. Guards: GRD-36, GRD-40. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether a written-down failure mode recurred after publication. Needs: Dated record. Evidence: process record. Applies to: Claims that record failure modes. Guards: GRD-36, GRD-40.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <p id="FLT-42" class="stdent"><b>FLT-42 A rule from a single instance given a theorem's authority</b></p>
-<p>Test: Check what each retained rule rests on. A single-instance rule may not be cited as a count. Needs: Basis tags of rules. Evidence: process record. Applies to: Claims that keep rules drawn from single instances. Guards: GRD-20. Test source: Heuremen LLC test.</p>
+<p>Test: Check what each retained rule rests on. A single-instance rule may not be cited as a count. Needs: Basis tags of rules. Evidence: process record. Applies to: Claims that keep rules drawn from single instances. Guards: GRD-20.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <p id="FLT-43" class="stdent"><b>FLT-43 Narrating the mechanism instead of using it</b></p>
-<p>Test: For each claimed capability, find the line that executes it and confirm it ran. Needs: Code or run log. Evidence: process record. Applies to: Claims that describe a mechanism or capability. Guards: none. Test source: Heuremen LLC test.</p>
+<p>Test: For each claimed capability, find the line that executes it and confirm it ran. Needs: Code or run log. Evidence: process record. Applies to: Claims that describe a mechanism or capability. Guards: none.</p>
 <p>The evidence for this fault is a process record. On a third-party claim the status is usually CANNOT_TELL with reason NOT_RELEASED. That is expected and is not a finding.</p>
 <p id="FLT-45" class="stdent"><b>FLT-45 Explaining the work instead of stating it</b></p>
-<p>Test: Check whether business copy states offer, receipt and terms or explains and persuades. Needs: The copy. Evidence: released material. Applies to: Business copy. Guards: GRD-39. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether business copy states offer, receipt and terms or explains and persuades. Needs: The copy. Evidence: released material. Applies to: Business copy. Guards: GRD-39.</p>
 <p id="FLT-46" class="stdent"><b>FLT-46 Fixing the instance did not fix the cause</b></p>
-<p>Test: Check whether an error corrected in an earlier release came back from the same step in a later release, with no cause released for the correction. If a cause was released, read FLT-41 instead. Needs: The correction and the later releases. Evidence: released material. Applies to: Claims that publish a correction. Guards: GRD-40. Test source: Heuremen LLC test.</p>
+<p>Test: Check whether an error corrected in an earlier release came back from the same step in a later release, with no cause released for the correction. If a cause was released, read FLT-41 instead. Needs: The correction and the later releases. Evidence: released material. Applies to: Claims that publish a correction. Guards: GRD-40.</p>
 <h2 id="outcomes">6. Reading outcomes</h2>
 <p>Every reading is reported against a figure, band or bound that was named before the reading was computed. It has one of four reading outcomes. This standard calls its set the reading outcomes. They are a different set from the four outcomes used for model replies in the published Faults and Guards. Fault 21 and Guard 8 there use four outcomes for committed, held open, refused and nothing returned. Neither set replaces the other. Guard 8 and Guard 35 are cited in this standard only for the principle that outcomes are never folded into two.</p>
 <h3 id="s6-1" class="stdh3">6.1 What the plan names before the read</h3>
@@ -313,7 +306,7 @@
 <p id="GRD-19" class="stdent"><b>GRD-19 Loops are bounded, and long work is not held open by a session</b> Addresses: none.</p>
 <p id="GRD-20" class="stdent"><b>GRD-20 Retained rules carry what they rest on</b> Addresses: FLT-42.</p>
 <p id="GRD-40" class="stdent"><b>GRD-40 A correction ships with its cause and the check that stops a repeat</b> Addresses: FLT-41, FLT-46.</p>
-<p>Test: Ask for the correction and the change that shipped with it, and check that the change sits in the pipeline, not only in a document. Applied when: The released correction names a cause and points to a check added with it or before it. Not applied when: The released correction names no cause, or the same error from the same step appears in a later release. Cannot tell: NOT_RELEASED when a cause is named, no check is released, and the released material does not show whether one was added. UNREADABLE when a receipt is released and cannot be read. METHOD_UNSTATED when the method is stated too loosely to show whether or when the procedure ran. Test source: Heuremen LLC test.</p>
+<p>Test: Ask for the correction and the change that shipped with it, and check that the change sits in the pipeline, not only in a document. Applied when: The released correction names a cause and points to a check added with it or before it. Not applied when: The released correction names no cause, or the same error from the same step appears in a later release. Cannot tell: NOT_RELEASED when a cause is named, no check is released, and the released material does not show whether one was added. UNREADABLE when a receipt is released and cannot be read. METHOD_UNSTATED when the method is stated too loosely to show whether or when the procedure ran.</p>
 <h3 id="part-iv" class="stdh3">Part IV. Procedures against the instrument being wrong about itself</h3>
 <p id="GRD-21" class="stdent"><b>GRD-21 Any count about your own behavior is read from the record, never from memory</b> Addresses: FLT-22.</p>
 <p id="GRD-22" class="stdent"><b>GRD-22 Every rate states its denominator</b> Addresses: FLT-24.</p>

@@ -40,7 +40,10 @@ def _sub_id(title):
 def render(cls=None, src=SRC):
     """cls: optional class names, keys h2 h3 p ul ol li a toc entry"""
     cls = cls or {}
-    lines = open(src, encoding='utf-8').read().split('\n')
+    # 7 Dec 2026 (owner: "it's ours, on our site ... why's it here"): every test in the Standard is the house's own, so the page drops the
+    # redundant "Test source: Heuremen LLC test" (an exception to the 23 Nov verbatim rule, by his word). The stamped file and the
+    # released PDFs are untouched and still carry it.
+    lines = re.sub(r'(?m)^Test source: Heuremen LLC test\.?[ \t]*\n?| ?Test source: Heuremen LLC test\.?', '', open(src, encoding='utf-8').read()).split('\n')
     out, toc, para, lst, ids = [], [], [], None, set()
 
     def flush_para():

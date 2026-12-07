@@ -38,7 +38,6 @@ Each plan file is committed before the run it describes. Run any script with `py
 - [secrecords/](secrecords/): SECRECORDS: Security headers and mail records against their own rules, live. - https://indahl.ai/secrecords
 - [seat/](seat/): SEAT: An outside seat reads our own pages, live. - https://indahl.ai/seat
 - [pkginstall/](pkginstall/): PKGINSTALL: PyPI install commands against resolution, live. - https://indahl.ai/pkginstall
-- [stack/](stack/): STACK: Every test side by side, live. - https://indahl.ai/stack
 - [revise/](revise/): REVISE: Payroll first estimates against the stated margin, live. - https://indahl.ai/revise
 - [fedsep/](fedsep/): FEDSEP: The Fed's stated projection ranges against outcomes, live. - https://indahl.ai/fedsep
 - [airline/](airline/): AIRLINE: Scheduled flight time against flown flight time per airline, live. - https://indahl.ai/airline

@@ -1,13 +1,13 @@
 path,label,outcome,n,of,share,lo,hi,rows,inside,above,below,cannot_tell,not_yet,reason,share_beyond_1_sigma,shift_rows,time_rows,time_inside_3_sigma,from_copy_outside,outcome_if_one_outside
-/cells[0],cells[0],BELOW,,,0.9735,0.9561,0.9842,6693,515,8,6,241,5923,,0.132,529,357,352,,
-/cells[1],cells[1],CONSISTENT,,,1.0,0.9836,1.0,296,230,0,0,60,6,,0.039,230,140,139,,
+/cells[0],cells[0],BELOW,,,0.9736,0.9562,0.9842,6693,516,8,6,241,5922,,0.132,530,358,353,,
+/cells[1],cells[1],CONSISTENT,,,1.0,0.9836,1.0,296,231,0,0,60,5,,0.039,231,141,140,,
 /cells[2],cells[2],CANNOT_TELL,,,1.0,0.9665,1.0,133,111,0,0,11,11,STRADDLES_EDGE,0.063,111,98,97,,
 /cells[3],cells[3],BELOW,,,0.9259,0.8795,0.9554,6272,175,8,6,170,5913,,0.286,189,119,116,,
 /august_2026,august_2026,CANNOT_TELL,,,1.0,0.7847,1.0,21,14,0,0,7,0,STRADDLES_EDGE,0.286,14,4,4,,
-/dependence/cells[0]/without,without,CONSISTENT,,,,0.9843,0.9995,,357,,,,,,,,,,,
+/dependence/cells[0]/without,without,CONSISTENT,,,,0.9844,0.9995,,358,,,,,,,,,,,
 /dependence/cells[0]/against_2d,against_2d,BELOW,,,,,,,,,,,,,,,,,,
 /dependence/cells[1],cells[1],,,,,,,,,,,,,,,,,,0,CANNOT_TELL
-/dependence/cells[1]/without,without,CONSISTENT,,,,0.983,1.0,,222,,,,,,,,,,,
+/dependence/cells[1]/without,without,CONSISTENT,,,,0.9831,1.0,,223,,,,,,,,,,,
 /dependence/cells[1]/against_2d,against_2d,CONSISTENT,,,,,,,,,,,,,,,,,,
 /dependence/cells[2],cells[2],,,,,,,,,,,,,,,,,,0,CANNOT_TELL
 /dependence/cells[2]/without,without,CANNOT_TELL,,,,0.9663,1.0,,110,,,,,STRADDLES_EDGE,,,,,,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """build_page.py (12 Nov 2026, copied to standard_2_1 on 21 Nov 2026, to standard_2_1_1 on 23 Nov 2026): renders STANDARD.md, CHECKLIST.md and CROSSWALK.md of this folder into the /standard page body (standard_page.json) and copies the files to public/standard/. CURRENT.json files_dir names the folder whose copy runs."""
-import os, re, json, html, shutil
+import re, os, re, json, html, shutil
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PUB = os.path.expanduser('~/forge/cloudflare-workers/heuremen-door/public/standard')
 def inline(t):
     t = html.escape(t, quote=False)
@@ -32,6 +32,6 @@ os.makedirs(PUB, exist_ok=True)
 files = ['STANDARD.md', 'standard_v1.json', 'standard_v1.schema.json', 'CHECKLIST.md', 'CROSSWALK.md', 'SHA256SUMS.txt'] + (['SHA256SUMS.txt.ots'] if os.path.exists(os.path.join(H, 'SHA256SUMS.txt.ots')) else [])
 for f in files: shutil.copy(os.path.join(H, f), os.path.join(PUB, f))
 dl = '<p class="crumb">Download: ' + ' &middot; '.join('<a href="/standard/%s">%s</a>' % (f, f) for f in files) + ' &middot; <a href="https://doi.org/%s">DOI %s</a> (<a href="https://doi.org/%s">all versions</a>) &middot; ' % (C['doi'], C['doi'], C['concept_doi']) + '<a href="https://github.com/Heuremen-LLC/faultsguards">Python package</a></p>'
-body = dl + md(open(os.path.join(H, 'STANDARD.md')).read()) + '<h2>Conformance checklist</h2>' + md(open(os.path.join(H, 'CHECKLIST.md')).read()) + '<h2>Crosswalk to the NIST AI Risk Management Framework</h2>' + md(open(os.path.join(H, 'CROSSWALK.md')).read())
+body = dl + md(re.sub(r'(?m)^Test source: Heuremen LLC test\.?[ \t]*\n?| ?Test source: Heuremen LLC test\.?', '', open(os.path.join(H, 'STANDARD.md')).read()))   # 7 Dec 2026 (the owner): every test is ours; the web page drops the redundant line (the frozen release files keep it) + '<h2>Conformance checklist</h2>' + md(open(os.path.join(H, 'CHECKLIST.md')).read()) + '<h2>Crosswalk to the NIST AI Risk Management Framework</h2>' + md(open(os.path.join(H, 'CROSSWALK.md')).read())
 json.dump({'body': body}, open(os.path.join(H, 'web', 'standard_page.json'), 'w'), ensure_ascii=False)
 print('standard page', len(body), 'chars')

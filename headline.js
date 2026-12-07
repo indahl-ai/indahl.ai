@@ -13,7 +13,11 @@
   var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function when(s) { var m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(s || ''); return m ? ' Last read ' + (+m[3]) + ' ' + MON[+m[2] - 1] + ' ' + m[1] + (m[4] ? ', ' + m[4] + ':' + m[5] + ' UTC' : '') + '.' : ''; }
   function lines(h) { return h.reading ? '<p class="hl-line hl-reading">' + esc(h.reading) + '</p><p class="hl-method">' + esc((h.method || '') + when(h.as_of)) + '</p><details class="hl-full"><summary>Full reading</summary><p>' + esc(/^[a-z]/.test(h.line || '') ? h.big + ' ' + h.line : h.line) + '</p></details>' : '<p class="hl-line">' + esc(h.line) + '</p>'; }
-  function block(h) { var dest = document.getElementById('hl-table-here'); if (dest && h.table) { dest.innerHTML = table(h.table); return '<div class="hl-big">' + esc(h.big) + '</div>' + lines(h); } return '<div class="hl-big">' + esc(h.big) + '</div>' + lines(h) + table(h.table); }
+  // 7 Dec 2026 (the owner: IRIS carries the Qubit Forecast weather app): an entry whose href leaves the site makes the figure and reading one link,
+  // with a button under them, so a reader who wants the app can tap straight into it.
+  function ext(h, html) { if (!h.href || !/^https?:\/\//.test(h.href)) return html; var big = '<div class="hl-big">' + esc(h.big) + '</div>'; var btn = '<p class="hl-cta"><a href="' + esc(h.href) + '" style="display:inline-block;padding:8px 14px;border:1px solid currentColor;border-radius:4px;font-weight:600;text-decoration:none">Open the live weather app &rarr;</a></p>'; html = html.replace(big, '<a class="hl-ext" href="' + esc(h.href) + '" style="color:inherit;text-decoration:none">' + big + '</a>'); var k = html.indexOf('<p class="hl-method">'); return k < 0 ? html + btn : html.slice(0, k) + btn + html.slice(k); }
+  function block(h) { var r = block0(h); return ext(h, r); }
+  function block0(h) { var dest = document.getElementById('hl-table-here'); if (dest && h.table) { dest.innerHTML = table(h.table); return '<div class="hl-big">' + esc(h.big) + '</div>' + lines(h); } return '<div class="hl-big">' + esc(h.big) + '</div>' + lines(h) + table(h.table); }
   // 29 Oct 2026: the receipt line. Says only that the feed behind the number was hashed onto the tape at an entry (TAPE PLAN Addendum 3).
   function receipt(box, slug) {
     fetch('/tape/live.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (t) {

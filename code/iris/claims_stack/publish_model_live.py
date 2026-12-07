@@ -19,6 +19,6 @@ for rid, model in ROUNDS:
 d = dict(updated=now, rounds=rounds)
 f = os.path.join(HERE, 'status_model_live.json'); json.dump(d, open(f, 'w'), ensure_ascii=False)
 if '--no-push' in sys.argv: print('written, not published: ' + f, file=sys.stderr); sys.exit(0)   # 30 Oct (site pass): build the local file only, no KV write
-env = dict(os.environ, CLOUDFLARE_ACCOUNT_ID='<cloudflare-account-id>')
-r = subprocess.run(['/opt/homebrew/bin/npx', 'wrangler', 'kv', 'key', 'put', 'model_live', '--path', f, '--namespace-id', '<kv-namespace-id>', '--remote'], cwd=os.path.join(B, '..', 'cloudflare-workers', 'heuremen-door'), env=env, capture_output=True, text=True)
-print('published' if r.returncode == 0 else 'publish failed ' + r.stderr[-200:], file=sys.stderr)
+sys.path.insert(0, os.path.expanduser('~/forge/lib')); import cf as cflib   # 22 Nov 2026 (P3): cf.py is the only KV writer (kv token, timeout, rings on failure)
+ok = cflib.kv_put('model_live', f, who='iris_index/claims_stack/publish_model_live.py')
+print('published' if ok else 'publish failed (cf.py rang it in pipe.log)', file=sys.stderr)

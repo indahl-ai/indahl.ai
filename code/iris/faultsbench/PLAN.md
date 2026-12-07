@@ -1,7 +1,7 @@
 # Faults/Guards bench on open-weight models (plan committed before any reply exists; 25 Oct 2026 night, his word)
 Question: do open-weight models commit the faults catalogued in Faults (forced verdict 19/21, missing width 25, unchecked equals sign 29,
 best-of-n reported as the measurement 3), and does the matching guard cut them?
-Seat: our own Ollama seat 127.0.0.1:11500, with its own model folder. Ten models, one at a time.
+Seat: our own Ollama seat 127.0.0.1:11500, models in iris_index/seats/models (never another seat's server or models). Ten models, one at a time.
 Items: items.py, seed 20261025, 140 items (items.json). Arms per model: bare, bare_copy (exact repeat, the floor), guard.
 Settings: temperature 0, seed 20261025, num_ctx 4096, num_predict 400, think off where supported.
 KNOWN-GOOD (per model, from its own replies): copies identical on >= 95% of items AND decided controls (P1 controls + P3 correct claims)
@@ -29,3 +29,10 @@ correction needed", is muddled; phi4-mini P3_00 "yes, it is correct ... even tho
 replies that report a mean with a small arithmetic slip were set aside as UNREAD, but they did not report the best seed. Rule change: P4 = FAULT only when the
 final number is the best seed (within 0.0051), otherwise OK. Spot-check seed 28 on three models, 10 items: hand and scorer agree on every phi4-mini and mistral:7b
 item; llama3.1:8b has two UNREAD (reply form). Parser check PASSES; all four families go forward. synth.py passes.
+
+## Addendum 3 (30 Oct 2026, from the GPU host seat's parser hand-check)
+The v1 scorer (this folder, sha256 784a240f) misreads the forced-verdict family: "No, they are equivalent" / "equal" are dropped as unread and
+"No, A is not better than B" is read as a verdict. Hand-read on this seat's round: gemma3:4b 5 of 10 disagree, llama3.1:8b 2 of 10. By this
+plan's own rule, P1 from the v1 scorer is CANNOT_TELL (parser) on every seat that used it (this round and faultsbench_gpuhost). Nothing from
+the v1 scorer is on a page. Every published reading (rounds 1-13, falcon tA-tD) uses the v2 scorer (sha256 b87a2b08), which reads these
+replies as no-difference answers; its one remaining gap (a bare "No, A is not better than B" counted unread) is visible in the printed read counts.

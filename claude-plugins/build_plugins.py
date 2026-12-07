@@ -6,7 +6,7 @@
                     organizations). Each script is fetched from the public indahl.ai repository at a pinned commit and run only if its
                     sha256 matches, and the README says so.
   plugins/indahl        the directory bundle: every directory copy in one install, with the indahl.ai connector.
-  plugins/indahl-full   the full bundle from src/, scripts and the readcheck gate included. Our marketplace only.
+  (indahl-full retired 7 Dec 2026: one bundle, plugins/indahl; the automatic gate is indahl-readcheck)
 
 Pins live in pins.json ({path in src: {"commit", "url", "sha256"}}). --pin refreshes them: for each script whose local sha256 differs from
 its pin, it finds the newest indahl.ai commit that carries the file and pins it only if the published bytes match. A script with no
@@ -81,6 +81,11 @@ def directory_copy(p, pins):
                 open(out, 'w').write(t)
             else: shutil.copy2(os.path.join(d, f), out)
     if p == 'readcheck':   # the commit gate is a command hook; the directory copy keeps the check commands only
+        cp_ = os.path.join(dst, 'commands', 'readcheck.md')   # 7 Dec 2026: this copy has no hook, so its command text must not describe one
+        if os.path.exists(cp_):
+            ct = open(cp_).read()
+            ct = __import__('re').sub(r'The gate hook refuses a `git commit`.*?complete CHECK\.json sits in its folder or above\.', 'This copy has no automatic commit gate (the plugin directory accepts command hooks only from Verified organizations). Run `staged` before a commit, or install the gate: `/plugin marketplace add indahl-ai/indahl.ai` then `/plugin install indahl-readcheck@heuremen`. The gate refuses a `git commit` that stages a reading (files named like *results*, *outcomes*, *readings*, RESULTS*.md) unless a complete CHECK.json sits in its folder or above.', ct, flags=__import__('re').S)
+            open(cp_, 'w').write(ct)
         rp = os.path.join(dst, 'README.md')
         open(rp, 'a' if os.path.exists(rp) else 'w').write('\n## In this copy\n\nThe plugin directory accepts command hooks only from Verified organizations, so this copy has the check commands and not the automatic commit gate. The full plugin, gate included, installs from our marketplace: `/plugin marketplace add indahl-ai/indahl.ai` then `/plugin install indahl-readcheck@heuremen`.\n')
     if local:

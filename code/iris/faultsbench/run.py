@@ -1,4 +1,4 @@
-"""run.py MODEL: resumable; out/<model>/<arm>.jsonl. Our own model seat only (127.0.0.1:11500). Arms: bare, bare_copy (exact repeat = floor), guard."""
+"""run.py MODEL: resumable; out/<model>/<arm>.jsonl. Our seat only (127.0.0.1:11500), never another seat's. Arms: bare, bare_copy (exact repeat = floor), guard."""
 import json, sys, os, urllib.request
 from items import prompt
 H = 'http://127.0.0.1:11500/api/chat'; HERE = os.path.dirname(os.path.abspath(__file__)); MODEL = sys.argv[1]

@@ -1,7 +1,7 @@
 """yo_audit.py -- audit an IBM Quantum calibration record with YO, beside the exact answer computed by code.
 
-  python yo_audit.py record.json --model indahl/YO          (Apple silicon, mlx-lm)
-  python yo_audit.py record.json --fused indahl/YO          (anywhere, transformers)
+  python yo_audit.py record.json --model yo-v7             (Apple silicon, mlx-lm)
+  python yo_audit.py record.json --fused yo-v7             (anywhere, transformers)
   python yo_audit.py record.json --adapter PATH            (the adapter on top of Qwen/Qwen3-1.7B)
 
 record.json is a backend's calibration record in Qiskit's BackendProperties format (backend.properties().to_dict(), saved with
@@ -9,7 +9,8 @@ json.dump(..., default=str)); .json.gz also works. Every qubit with a T1 and a T
 trained. YO flags (1) stale: qubits whose T1 or T2 was measured more than 24 hours before the record's last_update_date, and (2) zero: error
 values of exactly 0. The code computes the same two lists exactly; both are printed, with every difference.
 
-Apple silicon: pip install mlx-lm. Elsewhere: pip install transformers torch. Both read the merged model from https://indahl.ai/downloads"""
+Apple silicon: pip install mlx-lm. Elsewhere: pip install transformers torch. Both read the merged model from a local folder: download the yo-v7 release
+(gh release download yo-v7 --repo indahl-ai/indahl.ai --dir yo-v7)."""
 import json, gzip, sys, argparse, datetime as dt
 UTC = dt.timezone.utc
 FIELDS = ['T1', 'T2', 'readout_error', 'prob_meas1_prep0', 'prob_meas0_prep1']; ERRS = ['readout_error', 'prob_meas1_prep0', 'prob_meas0_prep1']
@@ -57,7 +58,7 @@ if __name__ == '__main__':
             ids = tok(t, return_tensors='pt'); o = model.generate(**ids, max_new_tokens=200, do_sample=False)
             return tok.decode(o[0][ids['input_ids'].shape[1]:], skip_special_tokens=True)
     else:
-        if not a.adapter and a.model == 'Qwen/Qwen3-1.7B': sys.exit('pass --model indahl/YO (the merged YO), or --adapter with the base model, or --fused for transformers')
+        if not a.adapter and a.model == 'Qwen/Qwen3-1.7B': sys.exit('pass --model yo-v7 (the folder of the downloaded yo-v7 release), or --adapter with the base model, or --fused for transformers')
         from mlx_lm import load, generate
         model, tok = load(a.model, adapter_path=a.adapter)
         def ask(p): return generate(model, tok, prompt=tok.apply_chat_template([{'role': 'user', 'content': p}], tokenize=False, add_generation_prompt=True, enable_thinking=False), max_tokens=200, verbose=False)

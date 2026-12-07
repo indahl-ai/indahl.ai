@@ -52,12 +52,14 @@ def build(dst, PARTS=PARTS, NAME='indahl-full', DESC=None, BASE=None):
     open(os.path.join(dst, 'README.md'), 'w').write('\n'.join(lines))
 
 LITE = PARTS   # 13 Nov: the directory copies in plugins/ (built by build_plugins.py: no .py, no command hooks, scripts fetched at pinned sha256)
-LITE_DESC = 'Every Heuremen LLC plugin in one install: check papers and LLM eval claims against the Heuremen Standard, reproduce indahl.ai desk headlines, check and correct IBM Quantum runs, test whether a plan was pushed before the first run, and check readings for a complete check block. Includes the indahl.ai data connector. Scripts are fetched from the public indahl.ai repository at pinned sha256; the version with bundled scripts and the automatic readcheck commit gate is indahl-full in the indahl-ai/indahl.ai marketplace.'
+LITE_DESC = 'Every Heuremen LLC plugin in one install: check papers and LLM eval claims against the Heuremen Standard, reproduce indahl.ai desk headlines, check and correct IBM Quantum runs, test whether a plan was pushed before the first run, and check readings for a complete check block. Includes the indahl.ai data connector. Scripts are fetched from the public indahl.ai repository at pinned sha256. To make the readcheck gate automatic in a repository, run /indahl:readcheck and follow its gate line.'
 FULL = os.path.join(P, 'indahl-full')
 if '--check' in sys.argv:
     t = tempfile.mkdtemp(); build(t, LITE, 'indahl', LITE_DESC, P); c = filecmp.dircmp(t, OUT)
     def diff(c): return bool(c.left_only or c.right_only or c.diff_files) or any(diff(s) for s in c.subdirs.values())
     shutil.rmtree(t); sys.exit(1 if diff(c) else 0)
-for out, parts, name, desc, base in ((FULL, PARTS, 'indahl-full', None, os.path.join(H, 'src')), (OUT, LITE, 'indahl', LITE_DESC, P)):
+# 7 Dec 2026 (the owner: merge indahl-full and indahl into one 'indahl'): only the directory-safe bundle is built now; indahl-full is retired.
+shutil.rmtree(FULL, ignore_errors=True)
+for out, parts, name, desc, base in ((OUT, LITE, 'indahl', LITE_DESC, P),):
     shutil.rmtree(out, ignore_errors=True); build(out, parts, name, desc, base)
     n = sum(len(fs) for _, _, fs in os.walk(out)); print(f'  bundle: plugins/{name} built from {len(parts)} plugins, {n} files')

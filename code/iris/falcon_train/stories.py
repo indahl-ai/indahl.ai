@@ -18,5 +18,9 @@ EVAL = {
  'A': story('battery models', 'Model', 'the same charge cycles', 'predicted the end of life within a week on {k} of {n} cells', 'cells', 'A durability report says', [30, 45, 70, 90, 120, 150], (140, 480), [5, 8, 10, 12]),
  'B': story('bridge inspectors', 'Inspector', 'the same set of load tests', 'found the planted crack in {k} of {n} load tests', 'load tests', 'An inspection summary says', [30, 45, 70, 90, 120, 150], (140, 480), [6, 7, 9, 12]),
 }
-EVAL_SEEDS = {'A': (20271001, 20271002), 'B': (20272001, 20272002)}
+EVAL.update({   # round 2 (FALCON_TRAIN_PLAN_2.md): two more fresh stories, never used in training or in rounds 1 to 13
+ 'C': story('seismic detectors', 'Detector', 'the same recorded tremors', 'flagged {k} of {n} recorded tremors', 'tremors', 'A station log says', [30, 45, 70, 90, 120, 150], (140, 480), [5, 8, 10, 12]),
+ 'D': story('wind turbine controllers', 'Controller', 'the same gust recordings', 'held rated power through {k} of {n} gust recordings', 'recordings', 'A site report says', [30, 45, 70, 90, 120, 150], (140, 480), [6, 7, 9, 12]),
+})
+EVAL_SEEDS = {'A': (20271001, 20271002), 'B': (20272001, 20272002), 'C': (20273001, 20273002), 'D': (20274001, 20274002)}
 TRAIN_SEED0 = 20270001

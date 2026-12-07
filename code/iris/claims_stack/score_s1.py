@@ -80,10 +80,10 @@ for cid, row in rows.items():
     assert cnt, 'every variant is CANNOT_TELL (parser): decide the row on a full read'
     harness_note = ''
     if oc in ('ABOVE', 'BELOW') and 'lighteval' in row['stated_setting']:   # Addendum 6: the card ran lighteval, we ran lm-eval; the prompt rebuttal is untested
-        harness_note = f'. Under our harness the stated value is {"above" if oc == "BELOW" else "below"} our interval. The card ran lighteval, so this reads CANNOT_TELL until that is tested'
+        harness_note = f'. Under the indahl.ai harness the stated value is {"above" if oc == "BELOW" else "below"} our interval. The card ran lighteval, so this reads CANNOT_TELL until that is tested'
     elif oc == 'CANNOT_TELL' and not hit and 'lighteval' in row['stated_setting']:   # 30 Oct (site pass E-8): outside every interval on both sides gets its direction too
         where = ' and '.join(f'{"above" if s > val + 1.96 * se + 0.05 else "below"} the {name} interval' for name, (val, se) in cnt.items())
-        harness_note = f'. Under our harness the stated value sits between the variants, {where}. The card ran lighteval, so this reads CANNOT_TELL until that is tested'
+        harness_note = f'. Under the indahl.ai harness the stated value sits between the variants, {where}. The card ran lighteval, so this reads CANNOT_TELL until that is tested'
     marg = min(abs(s - (val - (1.96 * se + 0.05))) if hi_all else abs(s - (val + (1.96 * se + 0.05))) for val, se in cnt.values()) if oc in ('ABOVE', 'BELOW') else None
     out[cid] = {'state': 'read', 'ours': ', '.join(txt) + (f'. Margin outside the interval: {marg:.3f} points' if marg is not None else '') + harness_note + ('. ' + NOTE[cid] if cid in NOTE else ''), 'outcome': 'CANNOT_TELL' if harness_note else oc}
 json.dump(out, open(os.path.join(HERE, 'outcomes_s1.json'), 'w'), indent=1)

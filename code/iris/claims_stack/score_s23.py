@@ -60,7 +60,7 @@ for row in rows:
     if hit: oc, note = 'CONSISTENT', ''
     else:
         d = 'above every variant\'s interval' if lo_all else ('below every variant\'s interval' if hi_all else 'outside every interval, on both sides')
-        oc, note = 'CANNOT_TELL', f'. Under our harness the stated value is {d}. {HARNESS}, so this reads CANNOT_TELL until that difference is tested'
+        oc, note = 'CANNOT_TELL', f'. Under the indahl.ai harness the stated value is {d}. {HARNESS}, so this reads CANNOT_TELL until that difference is tested'
     pn = NOTE.get(row['lm_eval_task'], '')
     out[cid] = {'state': 'read', 'ours': ', '.join(txt) + note + (('. ' + pn) if pn else ''), 'outcome': oc}
 json.dump(out, open(os.path.join(HERE, f'outcomes_{r_}.json'), 'w'), indent=1)

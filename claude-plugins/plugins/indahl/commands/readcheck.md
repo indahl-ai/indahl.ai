@@ -26,5 +26,4 @@ Run the readcheck tool for: $ARGUMENTS
 - `staged`: run `python3 "$HOME/.cache/indahl-plugins/readcheck/readcheck-5f4dd3b6d4e8.py" staged` in the repository and report every staged reading without a
   complete block.
 
-The gate hook refuses a `git commit` that stages a reading (files named like *results*, *outcomes*, *readings*, RESULTS*.md) unless a
-complete CHECK.json sits in its folder or above. A repository can set its own file patterns in `.readcheck.json` as {"globs": [...]}.
+This copy has no automatic commit gate (the plugin directory accepts command hooks only from Verified organizations). Run `staged` before a commit, or install the gate: `/plugin marketplace add indahl-ai/indahl.ai` then `/plugin install indahl-readcheck@heuremen`. The gate refuses a `git commit` that stages a reading (files named like *results*, *outcomes*, *readings*, RESULTS*.md) unless a complete CHECK.json sits in its folder or above. A repository can set its own file patterns in `.readcheck.json` as {"globs": [...]}.

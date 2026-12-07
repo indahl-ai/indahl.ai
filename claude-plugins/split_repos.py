@@ -5,7 +5,6 @@ own files change; nothing else in the house touches these repos.
 
   directory copies  plugins/<part>   (no .py, no command hooks; what the Claude directory takes from an unverified org)
   indahl            plugins/indahl   (the directory bundle)
-  indahl-full       plugins/indahl-full (our marketplace bundle with scripts and the readcheck hook)
 
   python3 split_repos.py            dry run: what would change, per repo
   python3 split_repos.py --push     create missing repos (public), commit changed ones, push

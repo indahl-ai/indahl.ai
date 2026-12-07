@@ -1,6 +1,6 @@
 # indahl
 
-Every Heuremen LLC plugin in one install: check papers and LLM eval claims against the Heuremen Standard, reproduce indahl.ai desk headlines, check and correct IBM Quantum runs, test whether a plan was pushed before the first run, and check readings for a complete check block. Includes the indahl.ai data connector. Scripts are fetched from the public indahl.ai repository at pinned sha256; the version with bundled scripts and the automatic readcheck commit gate is indahl-full in the indahl-ai/indahl.ai marketplace.
+Every Heuremen LLC plugin in one install: check papers and LLM eval claims against the Heuremen Standard, reproduce indahl.ai desk headlines, check and correct IBM Quantum runs, test whether a plan was pushed before the first run, and check readings for a complete check block. Includes the indahl.ai data connector. Scripts are fetched from the public indahl.ai repository at pinned sha256. To make the readcheck gate automatic in a repository, run /indahl:readcheck and follow its gate line.
 
 ```
 /plugin install indahl --marketplace indahl-ai/indahl.ai

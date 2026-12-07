@@ -10,17 +10,9 @@
   },
   "plugins": [
     {
-      "name": "indahl-full",
-      "source": "./plugins/indahl-full",
-      "description": "Every Heuremen LLC plugin in one install: check papers and LLM eval claims against the Heuremen Standard, gate readings with a check block, reproduce indahl.ai desk headlines, check and correct IBM Quantum runs, and test whether a plan was pushed before the first run. Includes the indahl.ai data connector.",
-      "version": "1.0.0",
-      "category": "research",
-      "homepage": "https://indahl.ai/plugins"
-    },
-    {
       "name": "indahl",
       "source": "./plugins/indahl",
-      "description": "Every Heuremen LLC plugin in one install: check papers and LLM eval claims against the Heuremen Standard, reproduce indahl.ai desk headlines, check and correct IBM Quantum runs, test whether a plan was pushed before the first run, and check readings for a complete check block. Includes the indahl.ai data connector. Scripts are fetched from the public indahl.ai repository at pinned sha256; the version with bundled scripts and the automatic readcheck commit gate is indahl-full in the indahl-ai/indahl.ai marketplace.",
+      "description": "Every Heuremen LLC plugin in one install: check papers and LLM eval claims against the Heuremen Standard, reproduce indahl.ai desk headlines, check and correct IBM Quantum runs, test whether a plan was pushed before the first run, and check readings for a complete check block. Includes the indahl.ai data connector. Scripts are fetched from the public indahl.ai repository at pinned sha256. To make the readcheck gate automatic in a repository, run /indahl:readcheck and follow its gate line.",
       "version": "1.0.0",
       "category": "research",
       "homepage": "https://indahl.ai/plugins"
@@ -28,7 +20,7 @@
     {
       "name": "indahl-triangulate",
       "source": "./src/triangulate",
-      "description": "Put a question to three seats, then read where they agree and split. Returns ABOVE, BELOW, CONSISTENT or CANNOT_TELL with what would decide it, and a receipt of every seat’s answer. Runs inside your session.",
+      "description": "Put a question to three seats, then read where they agree and split. Returns ABOVE, BELOW, CONSISTENT or CANNOT_TELL with what would decide it, and a receipt of every seat\u2019s answer. Runs inside your session.",
       "version": "1.0.0",
       "category": "research",
       "homepage": "https://indahl.ai/standard"
@@ -92,7 +84,7 @@
     {
       "name": "indahl-prereg",
       "source": "./src/prereg",
-      "description": "Show that a plan was pushed before the first run, using the git host’s own push record, and list what ran that the plan did not cover. Sends the repository name you check to the GitHub REST API (api.github.com). Nothing else leaves your machine.",
+      "description": "Show that a plan was pushed before the first run, using the git host\u2019s own push record, and list what ran that the plan did not cover. Sends the repository name you check to the GitHub REST API (api.github.com). Nothing else leaves your machine.",
       "version": "1.0.0",
       "category": "research",
       "homepage": "https://indahl.ai/plugins"
@@ -108,7 +100,7 @@
     {
       "name": "indahl-cannot-tell",
       "source": "./src/cannot-tell",
-      "description": "Answer “cannot tell yet” usefully instead of forcing a guess. Returns the range of what is possible, the one or two facts that would decide it, and the cheapest next step. Runs inside your session.",
+      "description": "Answer \u201ccannot tell yet\u201d usefully instead of forcing a guess. Returns the range of what is possible, the one or two facts that would decide it, and the cheapest next step. Runs inside your session.",
       "version": "1.0.0",
       "category": "research",
       "homepage": "https://indahl.ai/standard"
@@ -156,7 +148,7 @@
     {
       "name": "indahl-controls",
       "source": "./src/controls",
-      "description": "Audit a study’s or test’s positive and negative controls before it runs. Returns a control table and READY, FIX_CONTROLS or CANNOT_TELL. Use when designing an experiment, an eval or a detector. Runs inside your session.",
+      "description": "Audit a study\u2019s or test\u2019s positive and negative controls before it runs. Returns a control table and READY, FIX_CONTROLS or CANNOT_TELL. Use when designing an experiment, an eval or a detector. Runs inside your session.",
       "version": "1.0.0",
       "category": "research",
       "homepage": "https://indahl.ai/standard"
@@ -164,7 +156,7 @@
     {
       "name": "indahl-margin",
       "source": "./src/margin",
-      "description": "For a sharp prediction, design or result, find how far its key parameter can move before the conclusion fails and compare that margin with the parameter’s stated uncertainty. Returns ROBUST, FRAGILE or CANNOT_TELL with the break point. Runs inside your session.",
+      "description": "For a sharp prediction, design or result, find how far its key parameter can move before the conclusion fails and compare that margin with the parameter\u2019s stated uncertainty. Returns ROBUST, FRAGILE or CANNOT_TELL with the break point. Runs inside your session.",
       "version": "1.0.0",
       "category": "research",
       "homepage": "https://indahl.ai/standard"

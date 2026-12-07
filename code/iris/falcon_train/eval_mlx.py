@@ -12,7 +12,7 @@ def call(user):
 def publish():
     subprocess.Popen([sys.executable, os.path.join(HERE, 'publish_train_status.py')], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 n = 0
-for S in ('tA', 'tB'):
+for S in os.environ.get('SETS', 'tA,tB').split(','):
     d = os.path.join(B, f'faultsbench_{S}'); sys.path.insert(0, d)
     import importlib; spec = importlib.util.spec_from_file_location('items_' + S, os.path.join(d, 'items.py')); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     IT = json.load(open(os.path.join(d, 'items.json'))); out = os.path.join(d, 'out', KEY); os.makedirs(out, exist_ok=True)

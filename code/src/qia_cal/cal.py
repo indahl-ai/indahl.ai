@@ -162,6 +162,7 @@ def publish_latest(latest, waiting=None):   # Note 2: also lists jobs still wait
     done = [r for f in ('/data/runs.jsonl', '/data/runs_eu.jsonl') for r in rows(H + f) if r.get('state') == 'DONE' and os.path.exists(H + '/data/res_%s.json' % r['id'])]
     for be in old:
         if isinstance(old[be], dict): old[be]['recent'] = [r['id'] for r in sorted((r for r in done if r.get('backend') == be), key=lambda r: r['sent'])][-48:]
+    # (8 Dec 2026: a normal publish writes no 'measurement' key, so a working account clears the NOT MEASURED state by itself)
     pub = H + '/data/qia_cal.json'; json.dump(dict(updated=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), processors=old, waiting=waiting or {}), open(pub, 'w'), indent=1); kv('qia_cal', pub)
 def collect(s):
     rs = rows(RUNS); changed = False; latest = {}
@@ -208,8 +209,26 @@ if __name__ == '__main__' and '--reread-local' in sys.argv:   # Note 3: python3 
 if __name__ == '__main__' and '--reread' in sys.argv:   # Note 1 correction: re-read a finished job, chain entry names the entry it corrects
     s = service(); jid = sys.argv[sys.argv.index('--reread') + 1]; n = int(sys.argv[sys.argv.index('--corrects') + 1])
     r = [x for x in rows(RUNS) if x['id'] == jid][0]; summ, m = process(s, r, corrects=n); publish_latest({r['backend']: summ}); sys.exit(0)
+def publish_not_measured(why):
+    """8 Dec 2026 (Shipper, the owner "fix it" via the Executive Seat): when the account cannot be reached our own runs cannot be sent or read.
+    The feed then says so in plain words (measurement.state NOT MEASURED, since = our last finished run, why), keeps the last runs under their own
+    dates, and this run exits 0: a known stop is stated on the page, not a failure every two minutes. IBM's own published calibration keeps coming
+    from IBM's public endpoint (/qia/ibm.json, qia_mirror/ibm_mirror.py)."""
+    done = [r.get('sent') for f in ('/data/runs.jsonl', '/data/runs_eu.jsonl') for r in rows(H + f) if r.get('state') == 'DONE' and r.get('sent')]
+    since = max(done) if done else None
+    if isinstance(since, (int, float)): since = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(since))
+    pub = H + '/data/qia_cal.json'; d = json.load(open(pub)) if os.path.exists(pub) else dict(processors={}, waiting={})
+    d['updated'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())   # the feed itself is current: it states today that our runs are paused; the runs keep their own dates
+    d['measurement'] = dict(state='NOT MEASURED', since=since, checked=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                            why='Our own calibration runs are paused. IBM\'s own published calibration is still read every 12 minutes from IBM\'s public record (/qia/ibm.json).')
+    json.dump(d, open(pub, 'w'), indent=1); kv('qia_cal', pub)
+    print('cal: NOT MEASURED since %s (%s); feed says so' % (since, why))
 if __name__ == '__main__':
-    os.makedirs(H + '/data', exist_ok=True); s = service(); rs = collect(s)
+    os.makedirs(H + '/data', exist_ok=True)
+    try: s = service()
+    except Exception as e:   # the account cannot be reached: state it, do not fail
+        publish_not_measured('%s: %s' % (type(e).__name__, str(e)[:120])); sys.exit(0)
+    rs = collect(s)
     if '--collect' in sys.argv: sys.exit(0)
     rem = s.usage().get('usage_remaining_seconds')
     if rem is not None and rem < KEEP_S: print('cal: held, account at %s s (keep %s)' % (rem, KEEP_S)); sys.exit(0)

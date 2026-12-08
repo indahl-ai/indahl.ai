@@ -49,6 +49,9 @@ def check(cfg, log, receipts, now):
             sent = ts((r.get('sent_at') or {}).get('webhook') or r['first_sent_at'])
             if sent < ts(wh['since']): continue
             d = got.get(r['id'])
+            # 8 Dec 2026: 13 misses from 11-12 Nov (retired desks) re-alerted every tick for 249 runs and hid any new miss. A miss reviewed
+            # in a session is listed in canary.json webhook.reviewed_missing {id: reason} and no longer fails the pass; new misses still do.
+            if d is None and r['id'] in (wh.get('reviewed_missing') or {}): continue
             if d is None:
                 if now - sent > DEADLINE: out['webhook'].append(('MISSING', r['id'], 'no delivery %d min after it went out' % ((now - sent) // 60)))
             elif ts(d['at']) - sent > DEADLINE: out['webhook'].append(('LATE', r['id'], 'arrived %d min after it went out' % ((ts(d['at']) - sent) // 60)))

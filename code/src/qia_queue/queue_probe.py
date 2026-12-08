@@ -85,7 +85,11 @@ def send(s, be):
     with open(LOG, 'a') as f: f.write(json.dumps(r) + '\n')
     print('probe sent', be.name, j.job_id(), flush=True)
 if __name__ == '__main__':
-    os.makedirs(H + '/data', exist_ok=True); s = service(); out = collect(s)
+    os.makedirs(H + '/data', exist_ok=True)
+    try: s = service()
+    except Exception as e:   # 8 Dec 2026 (Shipper): queue probes need an account; when it cannot be reached say so and exit 0 (a known stop, not a failure every run)
+        print('probe: NOT MEASURED (%s plan): the account cannot be reached (%s); queue waits not probed' % (PLAN, type(e).__name__)); sys.exit(0)
+    out = collect(s)
     if '--collect' in sys.argv: print('probe: collected', PLAN, sum(1 for r in out if r.get('wait_s') is not None), 'with waits'); sys.exit(0)   # status reads only, no job sent
     day = time.time() - 86400; spent = sum(r.get('charged_s') or 0 for r in out if dt.datetime.fromisoformat(r['sent'].replace('Z', '+00:00')).timestamp() > day)
     rem = s.usage().get('usage_remaining_seconds')

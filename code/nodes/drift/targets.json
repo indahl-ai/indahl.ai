@@ -298,5 +298,16 @@
   "airq/live.json": "live.updated",
   "airline/live.json": "faa.updated",
   "social/live.json": "checked"
+ },
+ "_static_feeds_20261205": {
+  "note": "5 Dec 2026: site static at its last reading of 2 Dec, so staleness was not an alert. 8 Dec 2026: the QIA feeds refresh again, so none is static; offchain follows the paused rule.",
+  "feeds": []
+ },
+ "_paused_with_our_runs_20261208": {
+  "feeds": [
+   "qia/offchain.json"
+  ],
+  "when": "qia/cal.json measurement.state == \"NOT MEASURED\"",
+  "note": "8 Dec 2026: the off-record chain only grows when our own runs finish; while /qia/cal.json says NOT MEASURED it is shown as \"paused with our runs since <date>\", not stale."
  }
 }

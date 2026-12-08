@@ -32,20 +32,60 @@ def kept_rows(ch, n):
         if 'file' not in c and any('file' not in d and d['stamp'] == c['stamp'] for d in rows[i + 1:]): lost += 1
         else: kept.append(c)
     return kept, lost
+# 8 Dec 2026 (Shipper, the owner "fix it" via the Executive Seat): our IBM account has been suspended since about 2 Dec, so svc() fails and this
+# mirror stopped, and with it publish_qia_ibm.py, audit.py and stability.py (/qia/ibm.json, audit.json, stability.json frozen from 2 Dec).
+# IBM's PUBLIC no-account properties endpoint is read every 12 min by the open-data poller (qubit_map/open_data/tools/ibm_public_poll.py, a desk
+# rider, polite: one call per chip). This mirror now takes each NAMED chip's newest public record from that poller's folder (no extra calls to
+# IBM) and falls back to the account only when no fresh public record exists and the token works. ibm_aachen is not served by the public
+# endpoint (404), so it is read only through the account and stays NOTHING_RETURNED while the account is down: shown as not read, never as live.
+PUBLIC_DIR = os.path.join(ROOT, 'qubit_map', 'open_data', 'ibm_public_props')
+PUBLIC_CHIPS = ['ibm_boston', 'ibm_chicago', 'ibm_fez', 'ibm_kingston', 'ibm_marrakesh', 'ibm_phoenix', 'ibm_pittsburgh']   # named; never a wildcard
+ACCOUNT_ONLY = ['ibm_aachen']
+PUBLIC_MAX_AGE_S = 40 * 60
+def public_props(n):
+    """(properties dict, fetch epoch) for chip n from the open-data poller: its newest LIVE row in MANIFEST.csv (fetched_utc = when IBM was
+    asked; file = the record that answer was, named by IBM's own stamp). Only if that fetch is within PUBLIC_MAX_AGE_S; else (None, None)."""
+    import csv as _csv, collections as _co
+    if n not in PUBLIC_CHIPS: return None, None
+    mf = os.path.join(PUBLIC_DIR, 'MANIFEST.csv')
+    if not os.path.exists(mf): return None, None
+    with open(mf) as fh:
+        head = fh.readline(); tail = _co.deque(fh, maxlen=4000)
+    row = None
+    for r in _csv.DictReader([head] + list(tail)):
+        if r.get('chip') == n and r.get('mode') == 'live' and r.get('state') in ('new', 'duplicate') and r.get('file'): row = r
+    if not row: return None, None
+    ts = D.datetime.strptime(row['fetched_utc'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=D.timezone.utc).timestamp()
+    if time.time() - ts > PUBLIC_MAX_AGE_S: return None, None
+    f = os.path.join(PUBLIC_DIR, row['file'])
+    if not os.path.exists(f): return None, None
+    p = json.load(open(f))
+    return (p if isinstance(p, dict) and p.get('qubits') and p.get('last_update_date') else None), ts
+
+
 def main():
     state_f = os.path.join(HERE, 'state.json'); state = json.load(open(state_f)) if os.path.exists(state_f) else {}
     now = time.time(); polls = open(os.path.join(HERE, 'polls.jsonl'), 'a'); changes = open(os.path.join(HERE, 'changes.jsonl'), 'a')
-    try: service = svc(); names = sorted(b.name for b in service.backends(simulator=False, operational=True))
-    except Exception as e:
-        polls.write(json.dumps(dict(at=now, status='NOTHING_RETURNED', why=type(e).__name__)) + '\n'); print('mirror: no service', type(e).__name__); return
+    names = sorted(set(PUBLIC_CHIPS + ACCOUNT_ONLY)); _svc = [None, None]   # [service, error]: the account is tried at most once per run, only when needed
+    def account():
+        if _svc[0] is None and _svc[1] is None:
+            try: _svc[0] = svc()
+            except Exception as e: _svc[1] = type(e).__name__
+        return _svc[0]
     for n in names:
-        try:
-            p = service.backend(n).properties(refresh=True).to_dict()
-        except Exception as e:
-            polls.write(json.dumps(dict(at=now, backend=n, status='NOTHING_RETURNED', why=type(e).__name__)) + '\n'); continue
+        p, src = None, None
+        pp, pts = public_props(n)
+        if pp is not None: p, src = pp, 'ibm_public (fetched %s)' % D.datetime.utcfromtimestamp(pts).strftime('%Y-%m-%dT%H:%M:%SZ')
+        else:
+            sv = account()
+            if sv is not None:
+                try: p, src = sv.backend(n).properties(refresh=True).to_dict(), 'account'
+                except Exception as e: polls.write(json.dumps(dict(at=now, backend=n, status='NOTHING_RETURNED', why=type(e).__name__, source='account')) + '\n'); continue
+        if p is None:
+            polls.write(json.dumps(dict(at=now, backend=n, status='NOTHING_RETURNED', why=('not served by the public endpoint; account: %s' % _svc[1]) if n not in PUBLIC_CHIPS else ('no public record within %d min; account: %s' % (PUBLIC_MAX_AGE_S // 60, _svc[1])), source='none')) + '\n'); continue
         stamp = str(p.get('last_update_date')); body = json.dumps({k: p[k] for k in ('qubits', 'gates') if k in p}, sort_keys=True, default=str)
         h = hashlib.sha256((stamp + body).encode()).hexdigest()[:16]; vh = hashlib.sha256(body.encode()).hexdigest()[:16]; st = state.get(n, {}); changed = st.get('hash') != h; vchanged = st.get('vh') != vh
-        polls.write(json.dumps(dict(at=now, backend=n, status='COMMITTED', stamp=stamp, hash=h, changed=changed)) + '\n')
+        polls.write(json.dumps(dict(at=now, backend=n, status='COMMITTED', stamp=stamp, hash=h, changed=changed, source=src)) + '\n')
         if changed:
             sd = os.path.join(HERE, 'records', n); os.makedirs(sd, exist_ok=True)
             base = stamp.replace(':', '-').replace('+', 'p').replace(' ', 'T'); fn = os.path.join(sd, base + '.json.gz')
@@ -55,7 +95,7 @@ def main():
             if os.path.exists(fn): fn = os.path.join(sd, f'{base}~{int(now)}_{h[:8]}.json.gz')
             with gzip.open(fn, 'wt') as f: f.write(json.dumps(p, default=str))
             s = stats(p); changes.write(json.dumps(dict(at=now, backend=n, stamp=stamp, hash=h, values_changed=vchanged, file=os.path.basename(fn), **s)) + '\n'); st = dict(hash=h, vh=vh, stamp=stamp, **s)
-        st['last_read'] = now; state[n] = st
+        st['last_read'] = now; st['source'] = src; state[n] = st
     json.dump(state, open(state_f, 'w'), indent=1); polls.close(); changes.close()
     wk = now - 7 * 86400; ch = [json.loads(l) for l in open(os.path.join(HERE, 'changes.jsonl'))]; pl = [json.loads(l) for l in open(os.path.join(HERE, 'polls.jsonl'))]
     out = []

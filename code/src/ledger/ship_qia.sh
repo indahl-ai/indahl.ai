@@ -13,6 +13,22 @@
 # A failure writes ONE line to sagar/pipeline/pipe.log: `<time> RING: QIA SHIP FAILED at <step>: <reason> (<what changed>)`.
 # Rollback of the cutover itself (send quantumidleaudit.com back to heuremen-door): python3 ~/forge/ledger/qia_route.py door
 B="$HOME/forge"; L="$B/ledger"
+# 8 Dec 2026 (Shipper read-through): ship_qia.sh ignored ledger/QIA_HOLD; only cf.py KV puts honoured it, and a test ship went live past the hold. A held ship now refuses before lock, build or deploy.
+# 8 Dec 2026 (Shipper trace): qia-site was deployed six times during the hold (7 Dec 07:52Z to 8 Dec 05:56Z) and no record says who ran them:
+# this script kept only its last log and wrote nothing on success. Every run (held, refused or shipped) now appends one line, before anything else.
+[ -z "${QIA_LOCK_HELD:-}" ] && python3 -c 'import json,os,sys,time,subprocess
+def cmd(p):
+    try: return subprocess.run(["ps","-o","ppid=,command=","-p",str(p)],capture_output=True,text=True).stdout.strip()
+    except Exception: return ""
+chain=[]; p=os.getppid()
+for _ in range(5):
+    out=cmd(p)
+    if not out: break
+    pp,_,c=out.partition(" "); chain.append({"pid":p,"command":c.strip()[:200]}); p=int(pp.strip() or 0)
+    if p<=1: break
+open(sys.argv[1],"a").write(json.dumps({"utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"label":sys.argv[2],"held":os.path.exists(sys.argv[3]),"callers":chain})+"\n")' "$L/ship_qia_runs.jsonl" "${1:-}" "$L/QIA_HOLD" 2>/dev/null || true
+[ -z "${QIA_LOCK_HELD:-}" ] && python3 "$L/holds.py" 2>/dev/null   # 8 Dec 2026 (Shipper): every hold printed with its text and age on every ship, so a forgotten one is loud
+if [ -f "$L/QIA_HOLD" ]; then echo "QIA SHIP REFUSED (hold): $(head -1 "$L/QIA_HOLD") -- remove ledger/QIA_HOLD only on the owner's word"; printf '%s RING: QIA SHIP FAILED at hold: %s (%s)\n' "$(date '+%Y-%m-%dT%H:%M:%S')" "$(head -1 "$L/QIA_HOLD" | cut -c1-160)" "${1:-}" >> "$B/sagar/pipeline/pipe.log"; exit 4; fi
 if [ -z "${QIA_LOCK_HELD:-}" ]; then
   exec python3 -c 'import fcntl, os, sys
 f = open(sys.argv[1], "a+"); os.set_inheritable(f.fileno(), True)

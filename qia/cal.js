@@ -7,6 +7,9 @@
   function tally(c) { return n(c, 'ABOVE') + ' above, ' + n(c, 'BELOW') + ' below, ' + n(c, 'CONSISTENT') + ' consistent, ' + n(c, 'CANNOT_TELL') + ' cannot tell'; }
   fetch('/qia/cal.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
     var P = d.processors || {}, names = Object.keys(P).sort(); box.textContent = '';
+    // 8 Dec 2026: when our own runs have stopped, the feed says so first, in plain words, and the table below is marked as the last runs, not live.
+    var M = d.measurement || {};
+    if (M.state === 'NOT MEASURED') { var w = el('p', 'note'); w.textContent = 'Not measured since ' + String(M.since || '').replace('T', ' ').slice(0, 16) + ' UTC. ' + (M.why || '') + ' The table below is our last runs, not current readings.'; box.appendChild(w); }
     if (!names.length) { box.textContent = 'The first runs are in IBM’s queues.'; return; }
     var t = el('table', 'mtx'); t.innerHTML = '<thead><tr><th>Processor</th><th>Our job ran (UTC)</th><th>Qubits read</th><th>Seat check</th><th>Readout P(1|0), IBM against ours</th><th>Readout P(0|1), IBM against ours</th><th>T1, IBM against ours</th><th>Every qubit</th></tr></thead>';
     var b = el('tbody');

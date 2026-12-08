@@ -1,7 +1,7 @@
 path,label,outcome,n,of,share,lo,hi,tested,unreleased,share_lo,share_hi,reason,wilson_lo,wilson_hi,products_tested
-/all,all,ABOVE,,,0.2414,0.1639,0.3224,406,98,0.1639,0.3224,,0.2023,0.2853,219
+/all,all,ABOVE,,,0.2408,0.1636,0.3216,407,98,0.1636,0.3216,,0.2018,0.2846,219
 /product_level/Products with at least one unreleased supported cycle,Products with at least one unreleased supported cycle,ABOVE,,,0.2009,0.1532,0.2589,219,44,0.1532,0.2589,,,,
-/product_level/Products where every tested supported cycle is unreleased,Products where every tested supported cycle is unreleased,ABOVE,,,0.105,0.071,0.1527,219,23,0.071,0.1527,,,,
+/product_level/Products where every tested supported cycle is unreleased,Products where every tested supported cycle is unreleased,ABOVE,,,0.1005,0.0673,0.1474,219,22,0.0673,0.1474,,,,
 /by_product/amazon-neptune,amazon-neptune,CANNOT_TELL,,,1.0,0.7961,1.0,15,15,0.7961,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/jira-service-management,jira-service-management,CANNOT_TELL,,,1.0,0.6097,1.0,6,6,0.6097,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/jira-software,jira-software,CANNOT_TELL,,,1.0,0.6097,1.0,6,6,0.6097,1.0,TOO_WIDE_TO_RESOLVE,,,
@@ -31,7 +31,7 @@ path,label,outcome,n,of,share,lo,hi,tested,unreleased,share_lo,share_hi,reason,w
 /by_product/cachet,cachet,CANNOT_TELL,,,1.0,0.2065,1.0,1,1,0.2065,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/consul,consul,CANNOT_TELL,,,1.0,0.2065,1.0,1,1,0.2065,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/cortex-xdr,cortex-xdr,CANNOT_TELL,,,1.0,0.2065,1.0,1,1,0.2065,1.0,TOO_WIDE_TO_RESOLVE,,,
-/by_product/devuan,devuan,CANNOT_TELL,,,1.0,0.2065,1.0,1,1,0.2065,1.0,TOO_WIDE_TO_RESOLVE,,,
+/by_product/devuan,devuan,CANNOT_TELL,,,0.5,0.0945,0.9055,2,1,0.0945,0.9055,TOO_WIDE_TO_RESOLVE,,,
 /by_product/drush,drush,CANNOT_TELL,,,0.5,0.0945,0.9055,2,1,0.0945,0.9055,TOO_WIDE_TO_RESOLVE,,,
 /by_product/hashicorp-packer,hashicorp-packer,CANNOT_TELL,,,1.0,0.2065,1.0,1,1,0.2065,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/kong-gateway,kong-gateway,CANNOT_TELL,,,0.5,0.0945,0.9055,2,1,0.0945,0.9055,TOO_WIDE_TO_RESOLVE,,,

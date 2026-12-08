@@ -48,6 +48,9 @@ def check(cfg, log, receipts, now):
             if r.get('kind') != 'outcome_change' or 'webhook' not in r.get('channels', []) or not r.get('first_sent_at'): continue
             sent = ts((r.get('sent_at') or {}).get('webhook') or r['first_sent_at'])
             if sent < ts(wh['since']): continue
+            # 8 Dec 2026: the KV log keeps only the newest 100 deliveries, so a receipt older than the oldest kept delivery can no longer
+            # be judged (its delivery may have rolled out). Judge only receipts inside the kept window; older ones are out of view, not missing.
+            if got and sent < min(ts(x['at']) for x in got.values()): continue
             d = got.get(r['id'])
             # 8 Dec 2026: 13 misses from 11-12 Nov (retired desks) re-alerted every tick for 249 runs and hid any new miss. A miss reviewed
             # in a session is listed in canary.json webhook.reviewed_missing {id: reason} and no longer fails the pass; new misses still do.

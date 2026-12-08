@@ -115,7 +115,8 @@ def main():
     _sm = os.path.join(HERE, '.stability_last')   # 22 Nov efficiency: hourly, not every mirror pass (100% CPU, 2.5 GB each run, every 11 min)
     _due = not os.path.exists(_sm) or time.time() - os.path.getmtime(_sm) >= 3600
     try:
-        if _due: subprocess.run([sys.executable, '-I', os.path.join(HERE, 'stability.py')], timeout=900); open(_sm, 'w').write(str(time.time()))   # 29 Oct: stability index (STABILITY_PLAN.md)
+        if _due: subprocess.run([sys.executable, '-I', os.path.join(HERE, 'stability.py')], timeout=900); (open(_sm, 'w').write(str(time.time())) if os.environ.get('HEUREMEN_PUBLISH') == '1' else None)   # 8 Dec 2026: only a publishing run spends the hourly slot (a hand run at 11:09 UTC used it without publishing and held /qia/stability.json for an hour)   # 29 Oct: stability index (STABILITY_PLAN.md)
     except Exception as e: print('stability step failed', type(e).__name__)   # 22 Nov 2026: 240 s killed it 6 times today (stale /qia/stability.json); 900 s
     print('mirror:', len(names), 'processors,', sum(1 for n in names if state.get(n, {}).get('last_read') == now), 'read')
+    if not any(state.get(n, {}).get('last_read') == now for n in names): sys.exit(2)   # 8 Dec 2026: nothing read = a failed run (rings after two in a row), never a quiet success
 if __name__ == '__main__': main()

@@ -305,9 +305,10 @@
  },
  "_paused_with_our_runs_20261208": {
   "feeds": [
-   "qia/offchain.json"
+   "qia/offchain.json",
+   "qia/cal.json"
   ],
   "when": "qia/cal.json measurement.state == \"NOT MEASURED\"",
-  "note": "8 Dec 2026: the off-record chain only grows when our own runs finish; while /qia/cal.json says NOT MEASURED it is shown as \"paused with our runs since <date>\", not stale."
+  "note": "8 Dec 2026: the off-record chain and the calibration feed only move when our own runs finish; while /qia/cal.json says NOT MEASURED both are shown as \"paused with our runs since <date>\", not stale."
  }
 }

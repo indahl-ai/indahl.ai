@@ -1,41 +1,41 @@
 path,label,outcome,n,of,share,lo,hi,desk,publisher,generated,plan,plan_unchanged_since_commit,outcome_rule,updated,cell,scored,inside,above,below,claim,reason,sequences,blocks,versions,range_zero_zero,occurred,stated_mean,tol,seq,issued,window,t0,t1,mag,p,nmin,nmax,count,beyond,kind,item,counts,stated,delivered,interval
-/,,,,,,,,QUAKE,Heuremen LLC,2026-12-07T21:51:55Z,PLAN.md,True,"PLAN.md with PLAN_ADDENDUM_std2.md (Standards 2.0, 12 Nov 2026)",2026-12-07T21:51:55Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
-/headline_cell,headline_cell,ABOVE,,,0.9676,0.9501,0.9799,,,,,,,,"M3 and above, every window",29632,28672,614,346,0.95,,196,79,9127,11553,,,,,,,,,,,,,,,,,,,,
-/cover_by_magnitude[0],cover_by_magnitude[0],ABOVE,,,0.9676,0.9501,0.9799,,,,,,,,M3 and above,29632,28672,614,346,0.95,,196,79,9127,11553,,,,,,,,,,,,,,,,,,,,
-/cover_by_magnitude[1],cover_by_magnitude[1],ABOVE,,,0.9874,0.9817,0.9936,,,,,,,,M4 and above,29512,29139,366,7,0.95,,195,78,9097,21246,,,,,,,,,,,,,,,,,,,,
-/cover_by_magnitude[2],cover_by_magnitude[2],ABOVE,,,0.9982,0.9966,0.9994,,,,,,,,M5 and above,29632,29579,52,1,0.95,,196,79,9127,27361,,,,,,,,,,,,,,,,,,,,
-/cover_by_magnitude[3],cover_by_magnitude[3],ABOVE,,,0.9999,0.9997,1.0,,,,,,,,M6 and above,29632,29628,4,0,0.95,,196,79,9127,29266,,,,,,,,,,,,,,,,,,,,
-/cover_by_magnitude[4],cover_by_magnitude[4],ABOVE,,,1.0,0.9998,1.0,,,,,,,,M7 and above,29632,29631,1,0,0.95,,196,79,9127,29537,,,,,,,,,,,,,,,,,,,,
-/cover_by_window[0],cover_by_window[0],ABOVE,,,0.9898,0.9816,0.9944,,,,,,,,"M3 and above, 1 day",9127,9034,43,50,0.95,,196,79,9127,6645,,,,,,,,,,,,,,,,,,,,
-/cover_by_window[1],cover_by_window[1],ABOVE,,,0.9753,0.9604,0.9844,,,,,,,,"M3 and above, 1 week",9006,8784,128,94,0.95,,195,79,9006,3387,,,,,,,,,,,,,,,,,,,,
-/cover_by_window[2],cover_by_window[2],CANNOT_TELL,,,0.9597,0.9386,0.9757,,,,,,,,"M3 and above, 1 month",8564,8219,213,132,0.95,STRADDLES_EDGE,186,77,8564,1496,,,,,,,,,,,,,,,,,,,,
-/cover_by_window[3],cover_by_window[3],CANNOT_TELL,,,0.8978,0.8247,0.9572,,,,,,,,"M3 and above, 1 year",2935,2635,230,70,0.95,STRADDLES_EDGE,86,39,2935,25,,,,,,,,,,,,,,,,,,,,
-/cover_all,cover_all,ABOVE,,,0.9906,0.9868,0.9939,,,,,,,,"every magnitude, every window",148127,146736,1037,354,0.95,,196,79,9127,119033,,,,,,,,,,,,,,,,,,,,
-/reliability[0],reliability[0],CONSISTENT,,,0.0021,0.0006,0.0036,,,,,,,,"0 to 1 percent, not including 1",109285,,,,,,196,79,,,228,0.0011,0.01,,,,,,,,,,,,,,,,,
-/reliability[1],reliability[1],CANNOT_TELL,,,0.0312,0.0182,0.044,,,,,,,,"1 to 5 percent, not including 5",16350,,,,,STRADDLES_EDGE,192,79,,,510,0.0242,0.0121,,,,,,,,,,,,,,,,,
-/reliability[2],reliability[2],CONSISTENT,,,0.0663,0.0412,0.0923,,,,,,,,"5 to 10 percent, not including 10",6091,,,,,,180,77,,,404,0.0714,0.0357,,,,,,,,,,,,,,,,,
-/reliability[3],reliability[3],BELOW,,,0.101,0.0695,0.1342,,,,,,,,"10 to 20 percent, not including 20",5297,,,,,,166,76,,,535,0.1435,0.05,,,,,,,,,,,,,,,,,
-/reliability[4],reliability[4],BELOW,,,0.1898,0.1484,0.2345,,,,,,,,"20 to 40 percent, not including 40",4604,,,,,,156,71,,,874,0.2843,0.05,,,,,,,,,,,,,,,,,
-/reliability[5],reliability[5],BELOW,,,0.3294,0.2385,0.4235,,,,,,,,"40 to 60 percent, not including 60",2526,,,,,,126,55,,,832,0.4926,0.05,,,,,,,,,,,,,,,,,
-/reliability[6],reliability[6],BELOW,,,0.4266,0.3021,0.5738,,,,,,,,"60 to 80 percent, not including 80",1662,,,,,,98,42,,,709,0.6958,0.05,,,,,,,,,,,,,,,,,
+/,,,,,,,,QUAKE,Heuremen LLC,2026-12-08T01:53:01Z,PLAN.md,True,"PLAN.md with PLAN_ADDENDUM_std2.md (Standards 2.0, 12 Nov 2026)",2026-12-08T01:53:01Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+/headline_cell,headline_cell,ABOVE,,,0.9676,0.9501,0.9799,,,,,,,,"M3 and above, every window",29644,28684,614,346,0.95,,196,79,9131,11557,,,,,,,,,,,,,,,,,,,,
+/cover_by_magnitude[0],cover_by_magnitude[0],ABOVE,,,0.9676,0.9501,0.9799,,,,,,,,M3 and above,29644,28684,614,346,0.95,,196,79,9131,11557,,,,,,,,,,,,,,,,,,,,
+/cover_by_magnitude[1],cover_by_magnitude[1],ABOVE,,,0.9874,0.9817,0.9936,,,,,,,,M4 and above,29524,29151,366,7,0.95,,195,78,9101,21255,,,,,,,,,,,,,,,,,,,,
+/cover_by_magnitude[2],cover_by_magnitude[2],ABOVE,,,0.9982,0.9966,0.9994,,,,,,,,M5 and above,29644,29591,52,1,0.95,,196,79,9131,27372,,,,,,,,,,,,,,,,,,,,
+/cover_by_magnitude[3],cover_by_magnitude[3],ABOVE,,,0.9999,0.9997,1.0,,,,,,,,M6 and above,29644,29640,4,0,0.95,,196,79,9131,29278,,,,,,,,,,,,,,,,,,,,
+/cover_by_magnitude[4],cover_by_magnitude[4],ABOVE,,,1.0,0.9998,1.0,,,,,,,,M7 and above,29644,29643,1,0,0.95,,196,79,9131,29549,,,,,,,,,,,,,,,,,,,,
+/cover_by_window[0],cover_by_window[0],ABOVE,,,0.9898,0.9816,0.9944,,,,,,,,"M3 and above, 1 day",9131,9038,43,50,0.95,,196,79,9131,6648,,,,,,,,,,,,,,,,,,,,
+/cover_by_window[1],cover_by_window[1],ABOVE,,,0.9754,0.9604,0.9844,,,,,,,,"M3 and above, 1 week",9009,8787,128,94,0.95,,195,79,9009,3388,,,,,,,,,,,,,,,,,,,,
+/cover_by_window[2],cover_by_window[2],CANNOT_TELL,,,0.9597,0.9386,0.9757,,,,,,,,"M3 and above, 1 month",8567,8222,213,132,0.95,STRADDLES_EDGE,186,77,8567,1496,,,,,,,,,,,,,,,,,,,,
+/cover_by_window[3],cover_by_window[3],CANNOT_TELL,,,0.8979,0.8247,0.9573,,,,,,,,"M3 and above, 1 year",2937,2637,230,70,0.95,STRADDLES_EDGE,86,39,2937,25,,,,,,,,,,,,,,,,,,,,
+/cover_all,cover_all,ABOVE,,,0.9906,0.9868,0.9939,,,,,,,,"every magnitude, every window",148187,146796,1037,354,0.95,,196,79,9131,119081,,,,,,,,,,,,,,,,,,,,
+/reliability[0],reliability[0],CONSISTENT,,,0.0021,0.0006,0.0036,,,,,,,,"0 to 1 percent, not including 1",109331,,,,,,196,79,,,228,0.0011,0.01,,,,,,,,,,,,,,,,,
+/reliability[1],reliability[1],CANNOT_TELL,,,0.0312,0.0182,0.044,,,,,,,,"1 to 5 percent, not including 5",16355,,,,,STRADDLES_EDGE,192,79,,,510,0.0242,0.0121,,,,,,,,,,,,,,,,,
+/reliability[2],reliability[2],CONSISTENT,,,0.0663,0.0412,0.0923,,,,,,,,"5 to 10 percent, not including 10",6094,,,,,,180,77,,,404,0.0714,0.0357,,,,,,,,,,,,,,,,,
+/reliability[3],reliability[3],BELOW,,,0.101,0.0695,0.1341,,,,,,,,"10 to 20 percent, not including 20",5299,,,,,,166,76,,,535,0.1435,0.05,,,,,,,,,,,,,,,,,
+/reliability[4],reliability[4],BELOW,,,0.1898,0.1484,0.2344,,,,,,,,"20 to 40 percent, not including 40",4606,,,,,,156,71,,,874,0.2843,0.05,,,,,,,,,,,,,,,,,
+/reliability[5],reliability[5],BELOW,,,0.3296,0.2388,0.4237,,,,,,,,"40 to 60 percent, not including 60",2527,,,,,,126,55,,,833,0.4926,0.05,,,,,,,,,,,,,,,,,
+/reliability[6],reliability[6],BELOW,,,0.4263,0.3019,0.5738,,,,,,,,"60 to 80 percent, not including 80",1663,,,,,,98,42,,,709,0.6958,0.05,,,,,,,,,,,,,,,,,
 /reliability[7],reliability[7],BELOW,,,0.6055,0.4779,0.7575,,,,,,,,"80 to 90 percent, not including 90",654,,,,,,59,35,,,396,0.8498,0.05,,,,,,,,,,,,,,,,,
 /reliability[8],reliability[8],BELOW,,,0.7382,0.6037,0.8545,,,,,,,,"90 to 99 percent, not including 99",676,,,,,,43,31,,,499,0.95,0.025,,,,,,,,,,,,,,,,,
 /reliability[9],reliability[9],BELOW,,,0.9786,0.9538,0.9909,,,,,,,,99 to 100 percent,982,,,,,,24,20,,,961,0.999,0.01,,,,,,,,,,,,,,,,,
-/reliability_above_mainshock,reliability_above_mainshock,BELOW,,,0.0005,0.0,0.0011,,,,,,,,at least one as large as the mainshock,29632,,,,,,196,79,,,14,0.0038,0.01,,,,,,,,,,,,,,,,,
-/described/stated_10_percent_or_more[0],stated_10_percent_or_more[0],BELOW,,,0.2859,0.2174,0.3634,,,,,,,,M3 and above,11723,,,,,,167,76,,,3352,0.429,0.05,,,,,,,,,,,,,,,,,
-/described/stated_10_percent_or_more[1],stated_10_percent_or_more[1],CANNOT_TELL,,,0.3108,0.2263,0.4,,,,,,,,"M4 and above, M5 and above, M6 and above and M7 and above",4678,,,,,STRADDLES_EDGE,109,50,,,1454,0.3464,0.05,,,,,,,,,,,,,,,,,
+/reliability_above_mainshock,reliability_above_mainshock,BELOW,,,0.0005,0.0,0.0011,,,,,,,,at least one as large as the mainshock,29644,,,,,,196,79,,,14,0.0038,0.01,,,,,,,,,,,,,,,,,
+/described/stated_10_percent_or_more[0],stated_10_percent_or_more[0],BELOW,,,0.2859,0.2173,0.3633,,,,,,,,M3 and above,11728,,,,,,167,76,,,3353,0.4289,0.05,,,,,,,,,,,,,,,,,
+/described/stated_10_percent_or_more[1],stated_10_percent_or_more[1],CANNOT_TELL,,,0.3108,0.2263,0.4,,,,,,,,"M4 and above, M5 and above, M6 and above and M7 and above",4679,,,,,STRADDLES_EDGE,109,50,,,1454,0.3464,0.05,,,,,,,,,,,,,,,,,
 /described/stated_10_percent_or_more[2],stated_10_percent_or_more[2],BELOW,,,0.2195,0.1076,0.3261,,,,,,,,"every magnitude, 1 day",1271,,,,,,112,51,,,279,0.3541,0.05,,,,,,,,,,,,,,,,,
 /described/stated_10_percent_or_more[3],stated_10_percent_or_more[3],BELOW,,,0.1919,0.116,0.2913,,,,,,,,"every magnitude, 1 week",3793,,,,,,150,71,,,728,0.3581,0.05,,,,,,,,,,,,,,,,,
-/described/stated_10_percent_or_more[4],stated_10_percent_or_more[4],BELOW,,,0.2273,0.1593,0.3109,,,,,,,,"every magnitude, 1 month",6792,,,,,,159,74,,,1544,0.3868,0.05,,,,,,,,,,,,,,,,,
-/described/stated_10_percent_or_more[5],stated_10_percent_or_more[5],CANNOT_TELL,,,0.4961,0.4049,0.5858,,,,,,,,"every magnitude, 1 year",4545,,,,,STRADDLES_EDGE,81,39,,,2255,0.4871,0.05,,,,,,,,,,,,,,,,,
-/described/stated_10_percent_or_more_all,stated_10_percent_or_more_all,BELOW,,,0.293,0.2271,0.367,,,,,,,,"every magnitude, every window",16401,,,,,,167,76,,,4806,0.4054,0.05,,,,,,,,,,,,,,,,,
-/described/by_region[0]/cover,cover,ABOVE,,,0.9744,0.9603,0.9866,,,,,,,,"M3 and above, United States and territories",27049,26357,598,94,0.95,,175,66,8353,10754,,,,,,,,,,,,,,,,,,,,
-/described/by_region[0]/rel10,rel10,BELOW,,,0.2778,0.2092,0.3527,,,,,,,,"stated 10 percent or more, United States and territories",13969,,,,,,149,65,,,3881,0.3809,0.05,,,,,,,,,,,,,,,,,
+/described/stated_10_percent_or_more[4],stated_10_percent_or_more[4],BELOW,,,0.2272,0.1592,0.3109,,,,,,,,"every magnitude, 1 month",6796,,,,,,159,74,,,1544,0.3867,0.05,,,,,,,,,,,,,,,,,
+/described/stated_10_percent_or_more[5],stated_10_percent_or_more[5],CANNOT_TELL,,,0.4962,0.4049,0.5857,,,,,,,,"every magnitude, 1 year",4547,,,,,STRADDLES_EDGE,81,39,,,2256,0.4871,0.05,,,,,,,,,,,,,,,,,
+/described/stated_10_percent_or_more_all,stated_10_percent_or_more_all,BELOW,,,0.293,0.2271,0.367,,,,,,,,"every magnitude, every window",16407,,,,,,167,76,,,4807,0.4054,0.05,,,,,,,,,,,,,,,,,
+/described/by_region[0]/cover,cover,ABOVE,,,0.9744,0.9603,0.9866,,,,,,,,"M3 and above, United States and territories",27061,26369,598,94,0.95,,175,66,8357,10758,,,,,,,,,,,,,,,,,,,,
+/described/by_region[0]/rel10,rel10,BELOW,,,0.2778,0.2091,0.3527,,,,,,,,"stated 10 percent or more, United States and territories",13975,,,,,,149,65,,,3882,0.3809,0.05,,,,,,,,,,,,,,,,,
 /described/by_region[1]/cover,cover,CANNOT_TELL,,,0.8962,0.5931,0.9706,,,,,,,,"M3 and above, elsewhere",2583,2315,16,252,0.95,STRADDLES_EDGE,21,14,774,799,,,,,,,,,,,,,,,,,,,,
 /described/by_region[1]/rel10,rel10,CANNOT_TELL,,,0.3803,0.1805,0.7277,,,,,,,,"stated 10 percent or more, elsewhere",2432,,,,,STRADDLES_EDGE,18,12,,,925,0.5463,0.05,,,,,,,,,,,,,,,,,
-/described/cover_without_zero_ranges[0],cover_without_zero_ranges[0],CANNOT_TELL,,,0.9564,0.9265,0.9763,,,,,,,,"M3 and above, range not 0 to 0",18079,17290,443,346,0.95,STRADDLES_EDGE,190,78,7660,0,,,,,,,,,,,,,,,,,,,,
-/described/cover_without_zero_ranges[1],cover_without_zero_ranges[1],ABOVE,,,0.9819,0.9674,0.9917,,,,,,,,"M4 and above, range not 0 to 0",8266,8116,143,7,0.95,,157,72,4465,0,,,,,,,,,,,,,,,,,,,,
-/described/cover_without_zero_ranges[2],cover_without_zero_ranges[2],ABOVE,,,0.9894,0.9778,0.998,,,,,,,,"M5 and above, range not 0 to 0",2271,2247,23,1,0.95,,85,40,1531,0,,,,,,,,,,,,,,,,,,,,
+/described/cover_without_zero_ranges[0],cover_without_zero_ranges[0],CANNOT_TELL,,,0.9564,0.9265,0.9763,,,,,,,,"M3 and above, range not 0 to 0",18087,17298,443,346,0.95,STRADDLES_EDGE,190,78,7663,0,,,,,,,,,,,,,,,,,,,,
+/described/cover_without_zero_ranges[1],cover_without_zero_ranges[1],ABOVE,,,0.9819,0.9674,0.9918,,,,,,,,"M4 and above, range not 0 to 0",8269,8119,143,7,0.95,,157,72,4467,0,,,,,,,,,,,,,,,,,,,,
+/described/cover_without_zero_ranges[2],cover_without_zero_ranges[2],ABOVE,,,0.9894,0.9778,0.998,,,,,,,,"M5 and above, range not 0 to 0",2272,2248,23,1,0.95,,85,40,1532,0,,,,,,,,,,,,,,,,,,,,
 /described/cover_without_zero_ranges[3],cover_without_zero_ranges[3],ABOVE,,,1.0,0.9896,1.0,,,,,,,,"M6 and above, range not 0 to 0",366,366,0,0,0.95,,15,14,185,0,,,,,,,,,,,,,,,,,,,,
 /described/cover_without_zero_ranges[4],cover_without_zero_ranges[4],CANNOT_TELL,,,0.9895,0.9428,1.0,,,,,,,,"M7 and above, range not 0 to 0",95,94,1,0,0.95,TOO_WIDE_TO_RESOLVE,7,7,51,0,,,,,,,,,,,,,,,,,,,,
 /described/first_forecast_cover,first_forecast_cover,CANNOT_TELL,,,0.9382,0.8954,0.9652,,,,,,,,"first forecast of each sequence, M3 and above",663,622,11,30,0.95,STRADDLES_EDGE,196,79,196,59,,,,,,,,,,,,,,,,,,,,
@@ -49,8 +49,8 @@ path,label,outcome,n,of,share,lo,hi,desk,publisher,generated,plan,plan_unchanged
 /described/first_forecast_reliability[7],first_forecast_reliability[7],BELOW,,,0.55,0.3659,0.7568,,,,,,,,"80 to 90 percent, not including 90",40,,,,,,38,21,,,22,0.8432,0.05,,,,,,,,,,,,,,,,,
 /described/first_forecast_reliability[8],first_forecast_reliability[8],BELOW,,,0.75,0.5676,0.9091,,,,,,,,"90 to 99 percent, not including 99",52,,,,,,36,26,,,39,0.9535,0.0232,,,,,,,,,,,,,,,,,
 /described/first_forecast_reliability[9],first_forecast_reliability[9],CANNOT_TELL,,,0.9875,0.9325,1.0,,,,,,,,99 to 100 percent,80,,,,,STRADDLES_EDGE,18,17,,,79,0.9993,0.01,,,,,,,,,,,,,,,,,
-/described/cover_by_network[0],cover_by_network[0],CANNOT_TELL,,,0.9703,0.9492,0.9854,,,,,,,,"M3 and above, mainshock located by the USGS national network",19735,19149,259,327,0.95,STRADDLES_EDGE,133,42,6103,7066,,,,,,,,,,,,,,,,,,,,
-/described/cover_by_network[1],cover_by_network[1],CANNOT_TELL,,,0.9622,0.935,0.9866,,,,,,,,"M3 and above, mainshock located by the regional network",9897,9523,355,19,0.95,STRADDLES_EDGE,63,39,3024,4487,,,,,,,,,,,,,,,,,,,,
+/described/cover_by_network[0],cover_by_network[0],CANNOT_TELL,,,0.9703,0.9492,0.9854,,,,,,,,"M3 and above, mainshock located by the USGS national network",19746,19160,259,327,0.95,STRADDLES_EDGE,133,42,6106,7069,,,,,,,,,,,,,,,,,,,,
+/described/cover_by_network[1],cover_by_network[1],CANNOT_TELL,,,0.9622,0.935,0.9866,,,,,,,,"M3 and above, mainshock located by the regional network",9898,9524,355,19,0.95,STRADDLES_EDGE,63,39,3025,4488,,,,,,,,,,,,,,,,,,,,
 /biggest_misses[0],biggest_misses[0],BELOW,,,,,,,,,,,,,,,,,,,,,,,,,,,us6000qw60,1754065116620,1 Year,1754067632465,1785690032465,3.0,1.0,31000,340000,3036,27964,,,,,,
 /biggest_misses[1],biggest_misses[1],BELOW,,,,,,,,,,,,,,,,,,,,,,,,,,,us6000tkt2,1787251414752,1 Month,1787252431164,1789930831164,3.0,0.9999,840,3891,126,714,,,,,,
 /biggest_misses[2],biggest_misses[2],BELOW,,,,,,,,,,,,,,,,,,,,,,,,,,,us6000u18k,1791593712688,1 Month,1791594028116,1794272428116,3.0,0.9999,779,6686,91,688,,,,,,
@@ -76,13 +76,13 @@ path,label,outcome,n,of,share,lo,hi,desk,publisher,generated,plan,plan_unchanged
 /biggest_misses[22],biggest_misses[22],ABOVE,,,,,,,,,,,,,,,,,,,,,,,,,,,us6000qv9g,1759554837292,1 Year,1759557600000,1791093600000,3.0,0.4125,0,4,6,2,,,,,,
 /biggest_misses[23],biggest_misses[23],ABOVE,,,,,,,,,,,,,,,,,,,,,,,,,,,us7000qwg4,1789549964206,1 Month,1789552800000,1792144800000,3.0,0.02315,0,0,2,2,,,,,,
 /biggest_misses[24],biggest_misses[24],ABOVE,,,,,,,,,,,,,,,,,,,,,,,,,,,us7000qxp1,1760866840114,1 Year,1760868000000,1792404000000,3.0,0.5659,0,6,8,2,,,,,,
-/forecasters/rows[0],"every magnitude, every window",ABOVE,146736,148127,,0.9868,0.9939,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,"every magnitude, every window",share of stated ranges that held the aftershock count,0.95,0.9906,"union of the Wilson and block bootstrap intervals, as the desk gives it"
-/forecasters/rows[1],"M3 and above, 1 day",ABOVE,9034,9127,,0.9816,0.9944,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,"M3 and above, 1 day",share of stated ranges that held the aftershock count,0.95,0.9898,"union of the Wilson and block bootstrap intervals, as the desk gives it"
-/forecasters/rows[2],"M3 and above, 1 week",ABOVE,8784,9006,,0.9604,0.9844,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,"M3 and above, 1 week",share of stated ranges that held the aftershock count,0.95,0.9753,"union of the Wilson and block bootstrap intervals, as the desk gives it"
-/forecasters/rows[3],"M3 and above, 1 month",CANNOT_TELL,8219,8564,,0.9386,0.9757,,,,,,,,,,,,,,STRADDLES_EDGE,,,,,,,,,,,,,,,,,,,coverage,"M3 and above, 1 month",share of stated ranges that held the aftershock count,0.95,0.9597,"union of the Wilson and block bootstrap intervals, as the desk gives it"
-/forecasters/rows[4],"M3 and above, 1 year",CANNOT_TELL,2635,2935,,0.8247,0.9572,,,,,,,,,,,,,,STRADDLES_EDGE,,,,,,,,,,,,,,,,,,,coverage,"M3 and above, 1 year",share of stated ranges that held the aftershock count,0.95,0.8978,"union of the Wilson and block bootstrap intervals, as the desk gives it"
-/forecasters/rows[5],M3 and above,ABOVE,28672,29632,,0.9501,0.9799,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,M3 and above,share of stated ranges that held the aftershock count,0.95,0.9676,"union of the Wilson and block bootstrap intervals, as the desk gives it"
-/forecasters/rows[6],M4 and above,ABOVE,29139,29512,,0.9817,0.9936,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,M4 and above,share of stated ranges that held the aftershock count,0.95,0.9874,"union of the Wilson and block bootstrap intervals, as the desk gives it"
-/forecasters/rows[7],M5 and above,ABOVE,29579,29632,,0.9966,0.9994,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,M5 and above,share of stated ranges that held the aftershock count,0.95,0.9982,"union of the Wilson and block bootstrap intervals, as the desk gives it"
-/forecasters/rows[8],M6 and above,ABOVE,29628,29632,,0.9997,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,M6 and above,share of stated ranges that held the aftershock count,0.95,0.9999,"union of the Wilson and block bootstrap intervals, as the desk gives it"
-/forecasters/rows[9],M7 and above,ABOVE,29631,29632,,0.9998,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,M7 and above,share of stated ranges that held the aftershock count,0.95,1.0,"union of the Wilson and block bootstrap intervals, as the desk gives it"
+/forecasters/rows[0],"every magnitude, every window",ABOVE,146796,148187,,0.9868,0.9939,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,"every magnitude, every window",share of stated ranges that held the aftershock count,0.95,0.9906,"union of the Wilson and block bootstrap intervals, as the desk gives it"
+/forecasters/rows[1],"M3 and above, 1 day",ABOVE,9038,9131,,0.9816,0.9944,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,"M3 and above, 1 day",share of stated ranges that held the aftershock count,0.95,0.9898,"union of the Wilson and block bootstrap intervals, as the desk gives it"
+/forecasters/rows[2],"M3 and above, 1 week",ABOVE,8787,9009,,0.9604,0.9844,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,"M3 and above, 1 week",share of stated ranges that held the aftershock count,0.95,0.9754,"union of the Wilson and block bootstrap intervals, as the desk gives it"
+/forecasters/rows[3],"M3 and above, 1 month",CANNOT_TELL,8222,8567,,0.9386,0.9757,,,,,,,,,,,,,,STRADDLES_EDGE,,,,,,,,,,,,,,,,,,,coverage,"M3 and above, 1 month",share of stated ranges that held the aftershock count,0.95,0.9597,"union of the Wilson and block bootstrap intervals, as the desk gives it"
+/forecasters/rows[4],"M3 and above, 1 year",CANNOT_TELL,2637,2937,,0.8247,0.9573,,,,,,,,,,,,,,STRADDLES_EDGE,,,,,,,,,,,,,,,,,,,coverage,"M3 and above, 1 year",share of stated ranges that held the aftershock count,0.95,0.8979,"union of the Wilson and block bootstrap intervals, as the desk gives it"
+/forecasters/rows[5],M3 and above,ABOVE,28684,29644,,0.9501,0.9799,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,M3 and above,share of stated ranges that held the aftershock count,0.95,0.9676,"union of the Wilson and block bootstrap intervals, as the desk gives it"
+/forecasters/rows[6],M4 and above,ABOVE,29151,29524,,0.9817,0.9936,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,M4 and above,share of stated ranges that held the aftershock count,0.95,0.9874,"union of the Wilson and block bootstrap intervals, as the desk gives it"
+/forecasters/rows[7],M5 and above,ABOVE,29591,29644,,0.9966,0.9994,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,M5 and above,share of stated ranges that held the aftershock count,0.95,0.9982,"union of the Wilson and block bootstrap intervals, as the desk gives it"
+/forecasters/rows[8],M6 and above,ABOVE,29640,29644,,0.9997,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,M6 and above,share of stated ranges that held the aftershock count,0.95,0.9999,"union of the Wilson and block bootstrap intervals, as the desk gives it"
+/forecasters/rows[9],M7 and above,ABOVE,29643,29644,,0.9998,1.0,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,coverage,M7 and above,share of stated ranges that held the aftershock count,0.95,1.0,"union of the Wilson and block bootstrap intervals, as the desk gives it"

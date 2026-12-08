@@ -489,7 +489,7 @@ path,label,outcome,n,of,share,lo,hi,inside,above,below,n_wy,k_wy,reason,median_w
 /usgs_revisions/gauges[0],gauges[0],CANNOT_TELL,,,,0.0,0.027,,,,,,NO_INTERVAL_FORMABLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09379900,62614,174,139,0,0.1 ft
 /usgs_revisions/gauges[1],gauges[1],CANNOT_TELL,,,,0.0,0.01,,,,,,NO_INTERVAL_FORMABLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09380000,00060,529,380,0,1 percent
 /usgs_revisions/gauges[2],gauges[2],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09402500,00060,292,0,0,1 percent
-/usgs_revisions/gauges[3],gauges[3],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09404200,00060,268,0,0,1 percent
+/usgs_revisions/gauges[3],gauges[3],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09404200,00060,269,0,0,1 percent
 /usgs_revisions/gauges[4],gauges[4],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09415000,00060,126,0,0,1 percent
 /usgs_revisions/gauges[5],gauges[5],CANNOT_TELL,,,,0.0,0.033,,,,,,NO_INTERVAL_FORMABLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09180500,00060,189,112,0,1 percent
 /usgs_revisions/gauges[6],gauges[6],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09315000,00060,333,0,0,1 percent

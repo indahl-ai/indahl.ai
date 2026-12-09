@@ -13,6 +13,10 @@ late = lambda x: x.startswith('receipts/stamps/') and os.path.getmtime(os.path.j
 miss = [x for x in served if x not in tracked and not late(x)] + [x for x in ('code/worker/worker.js', 'code/worker/wrangler.example.toml') if x not in tracked]
 # infra must stay out of the public repo
 leak = [x for x in tracked if x.endswith('wrangler.toml')]
+# 9 Dec 2026: the public quantum-forest repo (Qubit Weather app, heuremen.org) carries wrangler.example.toml only, never wrangler.toml
+_QF = B + '/public_mirror/quantum-forest'
+if os.path.isdir(_QF + '/.git'):
+    leak += ['quantum-forest/' + x for x in subprocess.run(['git', '-C', _QF, 'ls-files'], capture_output=True, text=True).stdout.split('\n') if x.endswith('wrangler.toml')]
 # 20 Nov 2026: since 19 Nov (the owner: studies live on the site, never in the public git) push_public.sh strips every file that names a study id
 # or sits on a study path (ledger/toast.py purge_tree). Those files are served and are off git ON PURPOSE, so this gate asks the same rule
 # and counts them apart. Anything else that is served and not tracked still fails.

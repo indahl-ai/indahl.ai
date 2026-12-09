@@ -66,6 +66,8 @@ G=$(python3 "$L/internal_gate.py" --tree "$Q/public" 2>&1) || fail "internal_gat
 ST=$(python3 "$L/standard_twin_gate.py" 2>&1) || fail "standard twin gate: $(echo "$ST" | sed -n 2p | cut -c1-200)"; echo "  standard twin gate: clean"
 G=$(python3 "$L/demo_replay_gate.py" 2>&1) || fail "demo_replay_gate: $(echo "$G" | tail -2 | head -1)"; echo "  $(echo "$G" | tail -1)"   # 24 Nov 2026: page figures must match the public replay code
 G=$(python3 "$B/heuremen-specbook/legal_name_gate.py" 2>&1) || fail "legal_name_gate: $(echo "$G" | sed -n 2p)"; echo "  $G"   # 30 Nov 2026: no accent in legal text
+# 9 Dec 2026 (Downloader): the Standard's public name (no plural, no version number) on QIA pages too; it ran only in ship.sh before
+G=$(python3 "$L/name_gate.py" 2>&1) || fail "name_gate: $(echo "$G" | tail -3 | head -1)"; echo "  $(echo "$G" | tail -1)"
 G=$(python3 "$L/client_receipt_gate.py" "$Q/public" 2>&1) || fail "client_receipt_gate: $(echo "$G" | sed -n 2p)"; echo "  $G"   # 30 Nov 2026 (the referee FW-061 #10): client receipts stay private
 G=$(python3 "$L/frozen_downloads_gate.py" 2>&1) || fail "frozen_downloads: $(echo "$G" | sed -n 2p)"; echo "  $G"   # 30 Nov 2026 (the owner): a published PDF never changes
 G=$(python3 - "$Q/public" "$L" <<'PY'

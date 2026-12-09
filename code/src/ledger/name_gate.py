@@ -28,7 +28,8 @@ def pages():
         if os.path.exists(f): yield 'indahl.ai' + paths.get(var, '/' + rel), open(f, encoding='utf-8', errors='replace').read()
     m = re.search(r'export const LLMS = ("(?:[^"\\]|\\.)*");', s)
     if m: yield 'indahl.ai/llms.txt', html.escape(json.loads(m.group(1)), quote=False)
-    for f in glob.glob(os.path.join(B, 'cloudflare-workers', 'heuremen-door', 'public', '_qiasite', '*.html')):
+    # 9 Dec 2026 (Downloader): the QIA build moved to cloudflare-workers/qia-site/public/_qiasite; the old heuremen-door path left QIA unscanned
+    for f in glob.glob(os.path.join(B, 'cloudflare-workers', 'heuremen-door', 'public', '_qiasite', '*.html')) + glob.glob(os.path.join(B, 'cloudflare-workers', 'qia-site', 'public', '_qiasite', '*.html')):
         yield 'quantumidleaudit.com/' + os.path.basename(f)[:-5], open(f, encoding='utf-8', errors='replace').read()
 hits = []
 for url, h in pages():

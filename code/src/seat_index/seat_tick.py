@@ -94,7 +94,8 @@ out = dict(updated=time.strftime('%d %b %H:%M', time.gmtime()), probes=len(good)
            now={'Pages matching the public repository': dict(n=sum(1 for v in pg.values() if v == 'MATCH'), of=len(pg)), 'Feeds younger than their limit': dict(n=sum(1 for v in fd.values() if v['state'] == 'FRESH'), of=len(fd))},
            incidents=incidents, flagged_probes=sum(flags), req13=K.req13([(oc, why)], nothing_returned=len(rows) - len(good)), plan_addendum='PLAN_ADDENDUM_std2.md',
            feeds=[dict(feed='/' + f, age_h=v.get('age_h'), limit_h=v.get('limit_h'), state=v['state'], **({'note': v['note']} if v.get('note') else {})) for f, v in fd.items()],   # 8 Dec 2026: the runner's note (offchain paused with our runs) is relayed as written
-           not_matching=[dict(page='/' + p, state=v) for p, v in pg.items() if v != 'MATCH'])
+           not_matching=[dict(page='/' + p, state=v) for p, v in pg.items() if v != 'MATCH'],
+           drift_two_probes=['/' + p for p in drift_pages(len(good) - 1)])
 json.dump(out, open('summary_seat.json', 'w'), indent=1)
 env = dict(os.environ, CLOUDFLARE_ACCOUNT_ID='<cloudflare-account-id>', PATH='/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin')
 pr = _kv_put(['/opt/homebrew/bin/npx', 'wrangler', 'kv', 'key', 'put', 'seat_live', '--path', os.path.join(H, 'summary_seat.json'), '--namespace-id', '<kv-namespace-id>', '--remote'], cwd=W, env=env, capture_output=True, text=True)

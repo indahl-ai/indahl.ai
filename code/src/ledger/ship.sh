@@ -129,6 +129,9 @@ gone = sorted(f for f in need if not os.path.exists(B + '/heuremen.org/' + f))
 if gone: print('  missing:', gone); sys.exit(1)
 PY
 python3 "$B/ledger/internal_gate.py" --site || refuse "internal material in the site (internal_gate.py --site)"   # 22 Nov 2026 (PARTS.md audit): quickship ran this gate, ship.sh did not
+# 9 Dec 2026: push_public.sh drops the worker from the public repo when its house scan fails, and that only showed up afterwards as a public:served alert.
+# The same scan now refuses the ship before deploy.
+python3 "$B/field-runs/worker-clean/scan_house.py" "$W/worker.js" "$W/wrangler.toml" >/dev/null || refuse "house words in worker.js or wrangler.toml (scan_house.py; the public repo would drop the worker)"
 python3 "$B/ledger/client_receipt_gate.py" "$B/cloudflare-workers/heuremen-door/public" || refuse "a client receipt in the site or the Wayback queue (client_receipt_gate.py)"   # 30 Nov 2026 (the referee FW-061 #10): client receipts stay private
 fi   # end of the build and gates a fresh preflight lets a ship reuse
 if [ $CHECK = 1 ] && [ $F = 0 ]; then FP1=$(fullfp); if [ -n "$FP0" ] && [ "$FP1" = "$FP0" ]; then echo "$FP1 $(date +%s)" > "$PF"; else echo "  preflight: files moved while the gates ran; the ship will build and gate again"; fi; fi

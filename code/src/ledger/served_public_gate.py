@@ -8,7 +8,11 @@ served = [os.path.relpath(os.path.join(d, f), W + '/public') for d, _, fs in os.
 served = [x for x in served if not x.startswith('_studies/')]   # 17 Nov 2026, the owner: one public list per desk; public/_studies/ is read by the worker only (worker.js answers 404 to it), so it is not served and not mirrored
 last = int(subprocess.run(['git', '-C', M, 'log', '-1', '--format=%ct'], capture_output=True, text=True).stdout.strip() or 0)
 late = lambda x: x.startswith('receipts/stamps/') and os.path.getmtime(os.path.join(W, 'public', x)) > last   # 14 Nov: ship.sh stamps the release after its own public push, so the newest receipt goes public on the next ship
-miss = [x for x in served if x not in tracked and not late(x)] + [x for x in ('code/worker/worker.js', 'code/worker/wrangler.toml') if x not in tracked]
+# 9 Dec 2026 (Executive Seat): code/worker/* (worker.js, wrangler.toml) is deploy infrastructure with account identifiers; it must NOT be in the
+# public repo, so the gate no longer asks for it and instead fails if it IS tracked there.
+miss = [x for x in served if x not in tracked and not late(x)]
+# infra must stay out of the public repo
+leak = [x for x in tracked if x.startswith('code/worker/')]
 # 20 Nov 2026: since 19 Nov (the owner: studies live on the site, never in the public git) push_public.sh strips every file that names a study id
 # or sits on a study path (ledger/toast.py purge_tree). Those files are served and are off git ON PURPOSE, so this gate asks the same rule
 # and counts them apart. Anything else that is served and not tracked still fails.
@@ -29,4 +33,5 @@ held = [x for x in served if x not in tracked and late(x)]
 if held: print('  %d release receipt(s) written after the last public push, carried by the next ship: %s' % (len(held), ', '.join(held)))
 print('served-public gate: %d served files, %d missing from the public repo' % (len(served), len(miss)))
 for x in miss[:20]: print('  MISSING', x)
-sys.exit(1 if miss else 0)
+for x in leak: print('  INFRA IN PUBLIC REPO (must not be):', x)
+sys.exit(1 if miss or leak else 0)

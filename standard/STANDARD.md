@@ -2,7 +2,7 @@
 
 An open standard for checking measurement claims.
 
-Heuremen LLC. 23 November 2026, https://doi.org/10.5281/zenodo.24467162. All versions: https://doi.org/10.5281/zenodo.24164029. Earlier editions: https://doi.org/10.5281/zenodo.24430790, https://doi.org/10.5281/zenodo.24164794, https://doi.org/10.5281/zenodo.24164207, https://doi.org/10.5281/zenodo.24164030. Web: https://indahl.ai/standard
+Heuremen LLC. 9 December 2026, https://doi.org/10.5281/zenodo.24992855. All versions: https://doi.org/10.5281/zenodo.24164029. Earlier editions: https://doi.org/10.5281/zenodo.24467162, https://doi.org/10.5281/zenodo.24430790, https://doi.org/10.5281/zenodo.24164794, https://doi.org/10.5281/zenodo.24164207, https://doi.org/10.5281/zenodo.24164030. Web: https://indahl.ai/standard
 
 This standard sets out how to check a claim about an AI or quantum measurement result, and how to publish the check so that anyone can rerun it. It gives each failure a stable ID, a test, and a rule for saying present, absent, cannot tell or not applicable. It is written to be cited and applied by an auditor, an insurer, a regulator, a journalist or a reader.
 
@@ -506,10 +506,12 @@ The interval method and its level are named in the plan before the read. A chang
 When a reading is a share of items, the method is stated, for example a Wilson interval at 95 percent. A reading that is not a proportion, such as a ratio, a mean or a rank, needs its interval method named too. The rule is as follows.
 
 - Name the method, the level and the unit that is resampled or modeled. A value with a standard error is not an interval until the multiplier and the level are named.
+- Name the statistic and the interval type, for example a median with a percentile bootstrap, a mean with a t interval, or a slope with a studentized bootstrap.
 - A ratio is given an interval on a scale the plan names, such as the log scale, or by resampling.
 - A mean is given a t interval or a resampling interval.
 - A rank, or a statistic computed from ranks, is given a resampling or permutation interval over the unit the claim ranks across.
-- For any resampling method, name the number of draws and the seed.
+- For any resampling or randomized method, name the number of draws and the seed, and report the outcome under a second seed at the same number of draws beside the first.
+- A reading combined from several readings, such as readings across devices, runs, sites, models, seeds or papers, names how it was combined, the weights, and how each width became a weight. The units combined are independent units (FLT-06). It is given as one value only when the readings agree by a test named before the read. Otherwise each reading is given with its own interval, and the gap between them is reported, not netted away (compare FLT-13).
 - If no method was named, or the named method cannot be applied to what was released, the reading has no interval under this standard and is CANNOT_TELL with reason NO_INTERVAL_FORMABLE.
 
 ### 6.6 Failed reads
@@ -647,7 +649,7 @@ Conformance is a self-declaration of method, not an assessment or a certificate.
 
 **REQ-05 Use reading outcomes.** Every reading is reported as ABOVE, BELOW, CONSISTENT or CANNOT_TELL against a figure, band or bound named in advance, with its edge convention, its tolerance for a point figure, and the size that matters where the reading is a departure from a null. Every CANNOT_TELL carries one reason from the closed list in section 6. A failed read of a source is reported as NOTHING_RETURNED. Guards: none.
 
-**REQ-06 Give each reading its interval and level.** Every reading carries its interval, the method and the level of that interval, its n, and the n it was selected from where it is a selection. The method and level are named in the plan before the read. A changed level is a new reading and is reported beside the first. Every rate names its denominator. Guards: GRD-09, GRD-22.
+**REQ-06 Give each reading its interval and level.** Every reading carries its interval, the method, the statistic, the interval type and the level of that interval, and what else 6.5 asks for its kind of reading, its n, and the n it was selected from where it is a selection. The method and level are named in the plan before the read. A changed level is a new reading and is reported beside the first. Every rate names its denominator. Guards: GRD-09, GRD-22.
 
 **REQ-07 Test the instrument first.** The instrument is run on a case it must pass and a case it must fail before it is pointed at the claim. Both results are recorded. Guards: GRD-04.
 
@@ -663,7 +665,7 @@ Conformance is a self-declaration of method, not an assessment or a certificate.
 
 **REQ-13 Print the counts beside every headline share.** Beside every headline share the recount prints the count of NOTHING_RETURNED and the share of CANNOT_TELL, split by reason. The reasons are the outcome reasons for readings and the status reasons for statuses. Guards: none.
 
-A recount declared conforming states at its head: Recounted under The Heuremen Standard, https://doi.org/10.5281/zenodo.24467162, declared by its author as following the method, not assessed.
+A recount declared conforming states at its head: Recounted under The Heuremen Standard, https://doi.org/10.5281/zenodo.24992855, declared by its author as following the method, not assessed.
 
 ## 9. Versioning and change policy
 
@@ -679,7 +681,7 @@ A recount declared conforming states at its head: Recounted under The Heuremen S
 
 ## 10. Citation
 
-Heuremen LLC. The Heuremen Standard. 2026. https://doi.org/10.5281/zenodo.24467162. All versions: https://doi.org/10.5281/zenodo.24164029. https://indahl.ai/standard
+Heuremen LLC. The Heuremen Standard. 2026. https://doi.org/10.5281/zenodo.24992855. All versions: https://doi.org/10.5281/zenodo.24164029. https://indahl.ai/standard
 
 ## 11. Provenance of tests and links
 
@@ -709,6 +711,13 @@ Each test in section 4, section 5 and section 7 and in standard_v1.json carries 
 **Crosswalk.** The crosswalk to NIST AI RMF 1.0 is Heuremen LLC’s reading and gives a closest category and not an equivalence. NIST subcategory names are shortened from the text of NIST AI 100-1, January 2023, and the full text should be used when citing. The mappings were checked against the text of that document, and in this version a mapping was removed where the text of the subcategory did not fit the subject of the entry. Many faults map to MEASURE 2.13 because it is the subcategory on the effectiveness of testing, evaluation, verification and validation methods. That reflects the subject of the faults. An ISO/IEC 42001 column is not included because it has not been checked against the licensed standard.
 
 ## Changes
+
+**9 December 2026, https://doi.org/10.5281/zenodo.24992855.** A minor change under section 9: it adds requirements to section 6.5 and changes no ID, fault or guard test, status rule or the way an outcome is decided. Recounts made under the edition before it stay valid under that edition and say so.
+
+- 6.5. Added the requirement to name the statistic and the interval type beside the method, level and unit.
+- REQ-06 and checklist line B6 now point to these 6.5 additions.
+- 6.5. The seed requirement now covers randomized methods as well as resampling, and asks for the outcome under a second seed at the same number of draws, reported beside the first. The earlier wording was: For any resampling method, name the number of draws and the seed.
+- 6.5. Added the requirement for a reading combined from several readings: name how it was combined, the weights and how each width became a weight; combine independent units (FLT-06); give one value only when the readings agree by a test named before the read, and otherwise give each reading with its own interval and report the gap (compare FLT-13). This applies to readings of any kind, not one field.
 
 **23 November 2026, https://doi.org/10.5281/zenodo.24467162.** A patch change under section 9. No code, fault, guard, test or rule changed meaning. Recounts made under the edition before it stay valid.
 

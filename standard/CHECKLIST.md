@@ -1,6 +1,6 @@
 # Conformance checklist
 
-For use against any benchmark or paper claim. The Heuremen Standard (https://doi.org/10.5281/zenodo.24467162). Conformance is a self-declaration of method, not an assessment or a certificate.
+For use against any benchmark or paper claim. The Heuremen Standard (https://doi.org/10.5281/zenodo.24992855). Conformance is a self-declaration of method, not an assessment or a certificate.
 
 Claim: ____________________  Version or date read: ____________  Reader: ____________
 
@@ -39,7 +39,7 @@ Part B covers the recount itself. Mark each line yes, no or N/A. The N/A rule fo
 | B3 | REQ-03 | Does each input name its source, with raw copies kept and SHA-256 hashes? | | | |
 | B4 | REQ-04 | Are the version or date of every source, the version of this standard, and the date and time of the read stated? | | | |
 | B5 | REQ-05 | Is every reading one of the four reading outcomes against a figure, band or bound named in advance, with its edge convention, tolerance or size that matters where needed, and does every CANNOT_TELL carry one reason? | | | |
-| B6 | REQ-06 | Does every reading carry its interval, the method and the level, named before the read, with its n, its selection n and its denominator? | | | |
+| B6 | REQ-06 | Does every reading carry its interval, the method, the statistic, the interval type and the level, named before the read, with its n, its selection n and its denominator, and, where 6.5 asks, the outcome under a second seed and the rule for a combined reading? | | | |
 | B7 | REQ-07 | Were the instrument’s pass case and fail case run and recorded before it was pointed at the claim? | | | |
 | B8 | REQ-08 | Does each number link to a receipt a reader can rerun? | | | |
 | B9 | REQ-09 | Are dropped runs, rows or arms named with the reason and what replaced them? | | | |

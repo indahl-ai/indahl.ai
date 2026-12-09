@@ -790,6 +790,13 @@
 "name": "Qwen",
 "url": "/e/model/qwen-family"
 },
+"model/qwen2-5-0-5b": {
+"feed": false,
+"kind": "model",
+"kword": "model",
+"name": "Qwen2.5-0.5B",
+"url": "/e/model/qwen2-5-0-5b"
+},
 "model/qwen3-1-7b": {
 "feed": false,
 "kind": "model",
@@ -4341,5 +4348,5 @@
 ]
 }
 },
-"tick_min": 5.9
+"tick_min": 5.89
 }

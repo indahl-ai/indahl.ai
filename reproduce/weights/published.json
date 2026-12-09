@@ -1,17 +1,17 @@
 {
  "feed": "https://indahl.ai/weights/live.json",
- "feed_sha256": "02df05fab56bee970460d90b161c693bd188fe1b35b1718db70fbab0b681ea63",
+ "feed_sha256": "fbd5885a754c0a8110d80fe50dc43e9e7718cdad50a848e2fae0177c5c54a34d",
  "headline": {
   "desk": "WEIGHTS",
-  "display": "28 of 1,115",
-  "hi": 0.0361,
+  "display": "44 of 1,234",
+  "hi": 0.0475,
   "keys": [],
-  "lo": 0.0174,
-  "n": 28,
-  "of": 1115,
+  "lo": 0.0267,
+  "n": 44,
+  "of": 1234,
   "outcome": "CONSISTENT",
-  "value": 0.0251
+  "value": 0.0357
  },
- "read_at": "2026-11-22T18:39:48Z",
- "stamp": "22 Nov 17:10"
+ "read_at": "2026-12-09T22:49:49Z",
+ "stamp": "09 Dec 21:52"
 }

@@ -8,18 +8,18 @@ served = [os.path.relpath(os.path.join(d, f), W + '/public') for d, _, fs in os.
 served = [x for x in served if not x.startswith('_studies/')]   # 17 Nov 2026, the owner: one public list per desk; public/_studies/ is read by the worker only (worker.js answers 404 to it), so it is not served and not mirrored
 last = int(subprocess.run(['git', '-C', M, 'log', '-1', '--format=%ct'], capture_output=True, text=True).stdout.strip() or 0)
 late = lambda x: x.startswith('receipts/stamps/') and os.path.getmtime(os.path.join(W, 'public', x)) > last   # 14 Nov: ship.sh stamps the release after its own public push, so the newest receipt goes public on the next ship
-# 9 Dec 2026 (Executive Seat): code/worker/* (worker.js, wrangler.toml) is deploy infrastructure with account identifiers; it must NOT be in the
-# public repo, so the gate no longer asks for it and instead fails if it IS tracked there.
-miss = [x for x in served if x not in tracked and not late(x)]
+# 9 Dec 2026 (the owner: public and secure): the public repo carries code/worker/worker.js and a placeholder wrangler.example.toml; the real
+# wrangler.toml (mail addresses, KV/D1 ids) must NEVER be tracked there, and any tracked copy fails this gate.
+miss = [x for x in served if x not in tracked and not late(x)] + [x for x in ('code/worker/worker.js', 'code/worker/wrangler.example.toml') if x not in tracked]
 # infra must stay out of the public repo
-leak = [x for x in tracked if x.startswith('code/worker/')]
+leak = [x for x in tracked if x.endswith('wrangler.toml')]
 # 20 Nov 2026: since 19 Nov (the owner: studies live on the site, never in the public git) push_public.sh strips every file that names a study id
 # or sits on a study path (ledger/toast.py purge_tree). Those files are served and are off git ON PURPOSE, so this gate asks the same rule
 # and counts them apart. Anything else that is served and not tracked still fails.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import toast as _T, zipfile as _Z
 _S = _T.study_ids()
 def _offgit(x):
-    if x in ('code/worker/worker.js', 'code/worker/wrangler.toml'): return False
+    if x in ('code/worker/worker.js', 'code/worker/wrangler.example.toml'): return False
     if os.path.basename(x) in _T.NEVER_PUBLIC or _T.MIRROR_STUDY_PATHS.match(x): return True
     f = os.path.join(W, 'public', x)
     try:

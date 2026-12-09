@@ -94,3 +94,17 @@ def render(cls=None, src=SRC):
 if __name__ == '__main__':
     t, b, n = render()
     print('%d sections, %d characters of HTML from %s' % (n, len(b), os.path.relpath(SRC, FORGE)))
+
+
+def process(base='/standard/', details_cls='stdproc', a_cls=None):
+    """9 Dec 2026 (the owner: the Standards match EXACTLY on both sites, only the colours differ): the Process fold, one source for both builds.
+    The statuses and reading outcomes come from the machine-readable record CURRENT.json names; the file links point at the files indahl.ai
+    serves (base). Only the classes (skin) differ between the sites."""
+    e = html.escape
+    sd = json.load(open(os.path.join(FORGE, CUR['files_dir'], CUR['json_file']), encoding='utf-8'))
+    a = (lambda href, t: '<a%s href="%s">%s</a>' % (' class="%s"' % a_cls if a_cls else '', e(href), t))
+    return ('<details class="%s"><summary>Process</summary>' % details_cls +
+            '<p>Each code and fault is read as ' + ', '.join(e(x['id']) for x in sd['statuses']) + '. Each reading is ' + ', '.join(e(x['id']) for x in sd['reading_outcomes']) + '.</p>'
+            '<p>Full text with every test: ' + a(base + 'STANDARD.md', 'STANDARD.md') + '. Machine-readable: ' + a(base + 'standard_v1.json', 'standard_v1.json') +
+            ' (' + a(base + 'standard_v1.schema.json', 'schema') + '). NIST AI RMF crosswalk: ' + a(base + 'CROSSWALK.md', 'CROSSWALK.md') +
+            '. Record: ' + a('https://doi.org/' + CUR['doi'], 'doi:' + e(CUR['doi'])) + '. ' + a(base + 'SHA256SUMS.txt', 'Checksums') + '.</p></details>')

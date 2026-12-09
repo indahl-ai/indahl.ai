@@ -2512,3 +2512,36 @@ row-record neo.more.nominal: value 568, lo None, hi None, unit of 585, outcome C
 row-record neo.more.other30: value 25, lo None, hi None, unit of 26, outcome COUNT, as printed: From other copies more than 30 days ahead: 26 scored, 25 inside.
 row-record neo.more.over365: value 84, lo None, hi None, unit of 95, outcome COUNT, as printed: All 95 scored statements made more than 365 days ahead are from the 9 February 2024 copy, and 84 are inside.
 row-record neo.outside.small: value 11, lo None, hi None, unit of 15, outcome COUNT, as printed: In 11 of these 15 rows the nominal distance moved by less than 2,000 km.
+
+## 2026-12-08 22:54 NEO desk refresh record: the rows as shipped, recomputed from the run of 2026-12-09T03:52:07Z and the page built from it (durable source for the neo.* ledger rows)
+packs: P
+(answer each line: holds:/fixed:/caught:/n/a:/cannot tell: followed by what was checked)
+- I: holds: every line below is read from summary_neo.json of the run at 2026-12-09T03:52:07Z, the same run neo.html prints, and the printed text is found in the rendered page (make_rows.py asserts it)
+- II: n/a: no comparison between two runs, numbers copied as printed
+- III: holds: farther and closer are separate columns in the cell lines, cannot tell is never folded into a share
+- V: holds: one ruler, the stated 3-sigma range against the later range, read against 99.7 percent on a 95 percent Wilson interval as the plan states
+- VI: holds: outcomes as the plan states them, counts of cannot tell sit beside each cell
+- R: holds: counts from the summary of 2026-12-09T03:52:07Z, no number typed by hand, after-data additions keep their after-the-data label in the claim
+- X: holds: no earlier reading corrected, a scheduled refresh from new source data replaces rows that were right for their own run
+- P1: n/a: no quoted text in this record
+- P2: holds: each line names the cell or the display count and the page names the run date
+- P3: holds: labels as the page prints them
+- P4: holds: no cause named
+- P5: holds: every share has its 95 percent Wilson interval in the line
+- P6: holds: the lines say what the page says and nothing stronger
+- P7: holds: ledger rows updated before the page ships, release through ledger/ship.sh
+- P8: holds: rows compared with the rendered page text by check_ledger.py at the gate
+- P9: holds: plain lines, no semicolons
+- P10: n/a: no rule set after the data in this record
+row-record neo.cell.all: value 0.9722, lo 0.9547, hi 0.9831, unit 525 of 540, outcome BELOW, as printed: all leads 540 525 8 7 97.2 95.5 to 98.3 below 239
+row-record neo.cell.lead0_7: value 0.9958, lo 0.9766, hi 0.9993, unit 237 of 238, outcome CANNOT_TELL, as printed: 0 to 7 days 238 237 0 1 99.6 97.7 to 99.9 cannot tell (STRADDLES_EDGE) 58
+row-record neo.cell.lead8_30: value 1.0, lo 0.9668, hi 1.0, unit 112 of 112, outcome CANNOT_TELL, as printed: 8 to 30 days 112 112 0 0 100.0 96.7 to 100.0 cannot tell (STRADDLES_EDGE) 11
+row-record neo.cell.lead30: value 0.9267, lo 0.8807, hi 0.9558, unit 177 of 191, outcome BELOW, as printed: more than 30 days 191 177 8 6 92.7 88.1 to 95.6 below 170
+row-record neo.august2026: value 1.0, lo 0.7847, hi 1.0, unit 14 of 14, outcome CANNOT_TELL, as printed: 14 rows are scored, 14 inside, 0 farther and 0 closer, and 7 cannot tell.
+row-record neo.dep.copy20240209: value 173, lo None, hi None, unit of 540 scored, 13 of 15 outside, outcome COUNT, as printed: It was made on 9 February 2024 and it gives 173 of the 540 scored rows and 13 of the 15 rows outside the range.
+row-record neo.dep.without: value 0.9946, lo 0.9804, hi 0.9985, unit 365 of 367, outcome CONSISTENT, as printed: Without that copy 365 of 367 scored rows are inside and the first row reads consistent, and the 0 to 7 day cell holds 229 of 230 and reads cannot tell (STRADDLES EDGE).
+row-record neo.more.narrow: value 11, lo None, hi None, unit of 15, outcome COUNT, as printed: 11 of the 15 stated ranges were under 1,000 km wide.
+row-record neo.more.nominal: value 569, lo None, hi None, unit of 586, outcome COUNT, as printed: 569 of 586 are inside, which reads the same.
+row-record neo.more.other30: value 25, lo None, hi None, unit of 26, outcome COUNT, as printed: From other copies more than 30 days ahead: 26 scored, 25 inside.
+row-record neo.more.over365: value 84, lo None, hi None, unit of 95, outcome COUNT, as printed: All 95 scored statements made more than 365 days ahead are from the 9 February 2024 copy, and 84 are inside.
+row-record neo.outside.small: value 11, lo None, hi None, unit of 15, outcome COUNT, as printed: In 11 of these 15 rows the nominal distance moved by less than 2,000 km.

@@ -62,6 +62,8 @@ STEP=gates; echo "== 2 GATES"
 G=$(python3 "$B/heuremen-specbook/site_gate.py" --qia "$OUT" 2>&1) || fail "site_gate --qia: $(echo "$G" | grep -m1 BREACH)"; echo "  $(echo "$G" | tail -1)"
 G=$(python3 "$L/house_terms.py" check "$Q/public" 2>&1) || fail "house_terms: $(echo "$G" | head -1)"; echo "  $(echo "$G" | tail -1)"
 G=$(python3 "$L/internal_gate.py" --tree "$Q/public" 2>&1) || fail "internal_gate: $(echo "$G" | grep -v '^\s*$' | head -1)"; echo "  internal gate: clean"
+# 9 Dec 2026 (one Standard source, two skins): the Standard body must match indahl.ai; known differences pending a ruling: ledger/standard_twin_allow.json
+ST=$(python3 "$L/standard_twin_gate.py" 2>&1) || fail "standard twin gate: $(echo "$ST" | sed -n 2p | cut -c1-200)"; echo "  standard twin gate: clean"
 G=$(python3 "$L/demo_replay_gate.py" 2>&1) || fail "demo_replay_gate: $(echo "$G" | tail -2 | head -1)"; echo "  $(echo "$G" | tail -1)"   # 24 Nov 2026: page figures must match the public replay code
 G=$(python3 "$B/heuremen-specbook/legal_name_gate.py" 2>&1) || fail "legal_name_gate: $(echo "$G" | sed -n 2p)"; echo "  $G"   # 30 Nov 2026: no accent in legal text
 G=$(python3 "$L/client_receipt_gate.py" "$Q/public" 2>&1) || fail "client_receipt_gate: $(echo "$G" | sed -n 2p)"; echo "  $G"   # 30 Nov 2026 (the referee FW-061 #10): client receipts stay private

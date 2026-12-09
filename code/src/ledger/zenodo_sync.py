@@ -13,6 +13,12 @@ Guards: one new version per record per 24 hours (read from Zenodo's own timestam
 differs. A zip that does not open, or whose .sha256 sidecar does not match, is never uploaded. The token is read from the Documents/Heuremen LLC/ACCOUNTS
 folder at call time, goes only into the Authorization header, and is never printed, logged or written. On any error ledger/zenodo_status.json is written
 (watch/alerts_check.py reads it) and the exit code stays 0 so a ship never fails here; it is removed after a clean run."""
+# arxiv_hold: no new version of the idle or kick paper until both are live on arXiv (the owner, 9 Dec 2026)
+import sys as _s, os as _o
+_s.path.insert(0, _o.path.expanduser('~/forge/ledger'))
+import arxiv_hold
+# self_audit_gate: no paper publishes without papers/<paper>/SELF_AUDIT.json (the owner, 9 Dec 2026)
+import self_audit_gate
 import os, sys, json, time, hashlib, zipfile, urllib.request, urllib.error, subprocess, datetime, re
 B = os.path.expanduser('~/forge'); L = B + '/ledger'; PUB = B + '/cloudflare-workers/heuremen-door/public'
 MAP = L + '/ZENODO_MAP.json'; STATUS = L + '/zenodo_status.json'; LOG = L + '/zenodo_log.jsonl'
@@ -29,6 +35,8 @@ def call(method, url, data=None, raw=None, ctype=None, tries=3):
             if i == tries - 1 or ' HTTP 5' not in str(e): raise   # a Zenodo 5xx is retried, anything else is final
             time.sleep(8 * (i + 1))
 def _call(method, url, data=None, raw=None, ctype=None):
+    arxiv_hold.check(method, url, token())
+    self_audit_gate.check(method, url, token())
     h = {'Authorization': 'Bearer ' + token()}; body = None
     if data is not None: body = json.dumps(data).encode(); h['Content-Type'] = 'application/json'
     if raw is not None: body = raw; h['Content-Type'] = ctype or 'application/octet-stream'

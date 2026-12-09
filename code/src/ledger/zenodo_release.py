@@ -4,9 +4,17 @@
   publish ID --yes-publish                                                                                                           mints the DOI. Permanent. Only on his word for that release.
   status  ID
 Creators match the physics record: Indahl, Heuremen LLC, both Heuremen LLC."""
+# arxiv_hold: no new version of the idle or kick paper until both are live on arXiv (the owner, 9 Dec 2026)
+import sys as _s, os as _o
+_s.path.insert(0, _o.path.expanduser('~/forge/ledger'))
+import arxiv_hold
+# self_audit_gate: no paper publishes without papers/<paper>/SELF_AUDIT.json (the owner, 9 Dec 2026)
+import self_audit_gate
 import os, sys, json, argparse, urllib.request, urllib.error
 API = 'https://zenodo.org/api'; TOK = os.environ.get('ZENODO_TOKEN', '')
 def call(method, url, data=None, raw=None, ctype='application/json'):
+    arxiv_hold.check(method, url, TOK)
+    self_audit_gate.check(method, url, TOK)
     h = {'Authorization': 'Bearer ' + TOK}
     body = raw if raw is not None else (json.dumps(data).encode() if data is not None else None)
     if body is not None: h['Content-Type'] = ctype

@@ -4,6 +4,12 @@
   python3 arxiv_ids.py --darkwave ID --readout ID --go apply: page sources, the Hugging Face data cards, the Zenodo records' related identifiers,
                                                        then ship.sh. Either ID may be left out (a paper not yet announced is skipped).
 Tokens are read by name inside this script and never printed."""
+# arxiv_hold: no new version of the idle or kick paper until both are live on arXiv (the owner, 9 Dec 2026)
+import sys as _s, os as _o
+_s.path.insert(0, _o.path.expanduser('~/forge/ledger'))
+import arxiv_hold
+# self_audit_gate: no paper publishes without papers/<paper>/SELF_AUDIT.json (the owner, 9 Dec 2026)
+import self_audit_gate
 import argparse, json, os, re, subprocess, sys, tempfile, urllib.request
 B = os.path.expanduser('~/forge')
 PAPERS = {
@@ -24,6 +30,8 @@ CARD_OLD = 'License: Creative Commons Attribution 4.0. Cite the paper and the Ze
 CARD_NEW = 'Paper: arXiv:{ID}, https://arxiv.org/abs/{ID}\n\n' + CARD_OLD
 ZTOK = os.path.expanduser('~/Documents/Heuremen LLC/ACCOUNTS/zenodo-token')
 def get(url, tok=None, method='GET', data=None):
+    arxiv_hold.check(method, url, tok or open(ZTOK).read().strip())
+    self_audit_gate.check(method, url, tok or open(ZTOK).read().strip())
     h = {'Authorization': 'Bearer ' + tok} if tok else {}
     if data is not None: h['Content-Type'] = 'application/json'
     return json.load(urllib.request.urlopen(urllib.request.Request(url, method=method, data=data, headers=h), timeout=120))

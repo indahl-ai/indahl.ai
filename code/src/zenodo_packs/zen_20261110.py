@@ -5,11 +5,19 @@
   publish   for each draft: remove carried files, upload the listed files after checking each sha256 against the live site, set the
             metadata from the plan, publish, check the md5 Zenodo stores against the local file, write zenodo_packs/dois.json and ledger/zenodo_dois.json
 """
+# arxiv_hold: no new version of the idle or kick paper until both are live on arXiv (the owner, 9 Dec 2026)
+import sys as _s, os as _o
+_s.path.insert(0, _o.path.expanduser('~/forge/ledger'))
+import arxiv_hold
+# self_audit_gate: no paper publishes without papers/<paper>/SELF_AUDIT.json (the owner, 9 Dec 2026)
+import self_audit_gate
 import hashlib, json, os, sys, urllib.request, urllib.error
 B = '~/forge'; API = 'https://zenodo.org/api'
 TOK = open('~/Documents/Heuremen LLC/ACCOUNTS/zenodo-token').read().strip()
 PLAN = B + '/ledger/zenodo_packs_PLAN.json'; DR = B + '/zenodo_packs/drafts_20261110.json'
 def call(method, url, data=None, raw=None):
+    arxiv_hold.check(method, url if url.startswith('http') else 'https://zenodo.org/api' + url, TOK)
+    self_audit_gate.check(method, url if url.startswith('http') else 'https://zenodo.org/api' + url, TOK)
     h = {'Authorization': 'Bearer ' + TOK}; body = None
     if data is not None: body = json.dumps(data).encode(); h['Content-Type'] = 'application/json'
     if raw is not None: body = raw; h['Content-Type'] = 'application/octet-stream'

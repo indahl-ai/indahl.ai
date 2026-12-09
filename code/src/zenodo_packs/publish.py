@@ -1,8 +1,16 @@
+# arxiv_hold: no new version of the idle or kick paper until both are live on arXiv (the owner, 9 Dec 2026)
+import sys as _s, os as _o
+_s.path.insert(0, _o.path.expanduser('~/forge/ledger'))
+import arxiv_hold
+# self_audit_gate: no paper publishes without papers/<paper>/SELF_AUDIT.json (the owner, 9 Dec 2026)
+import self_audit_gate
 import json, os, re, html, hashlib, sys, urllib.request
 B="~/forge"
 T=open("~/Documents/Heuremen LLC/ACCOUNTS/zenodo-token").read().strip()
 API="https://zenodo.org/api"
 def call(method,url,data=None,raw=None,ctype="application/json"):
+    arxiv_hold.check(method, url, T)
+    self_audit_gate.check(method, url, T)
     h={"Authorization":"Bearer "+T}
     body=None
     if data is not None: body=json.dumps(data).encode(); h["Content-Type"]="application/json"

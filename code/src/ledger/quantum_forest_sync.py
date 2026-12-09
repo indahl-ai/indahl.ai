@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""quantum_forest_sync.py [--push]: sync the public repo indahl-ai/quantum-forest (the Qubit Weather app) from the house tree, one source.
+"""quantum_forest_sync.py [--push]: sync the public repo heuremen-org/quantum-forest (the Qubit Weather app) from the house tree, one source.
 The live sites keep building from quantumqubitforecast/site; this copies the public files into public_mirror/quantum-forest, then runs every
 gate on the whole mirror and refuses (exit 1, nothing committed) on any hit:
   secret scan      tokens and keys (Cloudflare-style 40-char tokens, AWS key ids, GitHub/OpenAI-style keys, private-key blocks), 32-hex ids
@@ -95,7 +95,7 @@ if __name__ == '__main__':
         # Set per repo (git config in the repo, never global); noreply addresses only, never a personal one.
         FIRST = ('the operator's, '<email>'); LATER = ('heuremen.org', 'noreply@heuremen.org')
         g = lambda *a: subprocess.run(['git', '-C', M] + list(a), capture_output=True, text=True)
-        if not os.path.isdir(M + '/.git'): g('init', '-q', '-b', 'main'); g('remote', 'add', 'origin', 'https://github.com/indahl-ai/quantum-forest.git')
+        if not os.path.isdir(M + '/.git'): g('init', '-q', '-b', 'main'); g('remote', 'add', 'origin', 'https://github.com/heuremen-org/quantum-forest.git')
         first = g('rev-parse', '-q', '--verify', 'HEAD').returncode != 0
         who = FIRST if first else LATER
         g('config', 'user.name', who[0]); g('config', 'user.email', who[1])

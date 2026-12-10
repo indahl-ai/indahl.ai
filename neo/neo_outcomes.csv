@@ -1,6 +1,6 @@
 path,label,outcome,n,of,share,lo,hi,rows,inside,above,below,cannot_tell,not_yet,reason,share_beyond_1_sigma,shift_rows,time_rows,time_inside_3_sigma,from_copy_outside,outcome_if_one_outside
-/cells[0],cells[0],BELOW,,,0.9725,0.9551,0.9833,6706,530,8,7,241,5920,,0.13,545,368,362,,
-/cells[1],cells[1],CANNOT_TELL,,,0.9959,0.977,0.9993,306,241,0,1,60,4,STRADDLES_EDGE,0.041,242,149,147,,
+/cells[0],cells[0],BELOW,,,0.9725,0.9551,0.9833,6707,530,8,7,241,5921,,0.13,545,368,362,,
+/cells[1],cells[1],CANNOT_TELL,,,0.9959,0.977,0.9993,307,241,0,1,60,5,STRADDLES_EDGE,0.041,242,149,147,,
 /cells[2],cells[2],CANNOT_TELL,,,1.0,0.9671,1.0,136,113,0,0,11,12,STRADDLES_EDGE,0.062,113,100,99,,
 /cells[3],cells[3],BELOW,,,0.9267,0.8807,0.9558,6272,177,8,6,170,5911,,0.283,191,119,116,,
 /august_2026,august_2026,CANNOT_TELL,,,1.0,0.7847,1.0,21,14,0,0,7,0,STRADDLES_EDGE,0.286,14,4,4,,

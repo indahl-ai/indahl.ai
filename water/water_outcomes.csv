@@ -486,11 +486,11 @@ path,label,outcome,n,of,share,lo,hi,inside,above,below,n_wy,k_wy,reason,median_w
 /notable[33],notable[33],CONSISTENT,,,,,,,,,,,,,,,,,,,,,,,,,,,powell,,,10,latest measured month,2026-01,2026-11,3517.19,3495.69,3567.72,3541.43,24.24,,,,,,
 /notable[34],notable[34],CANNOT_TELL,,,,,,,,,,,NO_INTERVAL_FORMABLE,,,,,,,,,,,,,,,,powell,,,11,latest measured month,2025-12,2026-11,3524.07,3485.95,,3541.43,17.36,,,,,,
 /notable[35],notable[35],CANNOT_TELL,,,,,,,,,,,NO_INTERVAL_FORMABLE,,,,,,,,,,,,,,,,powell,,,12,latest measured month,2025-11,2026-11,3537.27,3494.05,,3541.43,4.16,,,,,,
-/usgs_revisions/gauges[0],gauges[0],CANNOT_TELL,,,,0.0,0.027,,,,,,NO_INTERVAL_FORMABLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09379900,62614,176,139,0,0.1 ft
+/usgs_revisions/gauges[0],gauges[0],CANNOT_TELL,,,,0.0,0.027,,,,,,NO_INTERVAL_FORMABLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09379900,62614,177,139,0,0.1 ft
 /usgs_revisions/gauges[1],gauges[1],CANNOT_TELL,,,,0.0,0.01,,,,,,NO_INTERVAL_FORMABLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09380000,00060,530,380,0,1 percent
-/usgs_revisions/gauges[2],gauges[2],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09402500,00060,539,0,0,1 percent
-/usgs_revisions/gauges[3],gauges[3],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09404200,00060,523,0,0,1 percent
-/usgs_revisions/gauges[4],gauges[4],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09415000,00060,128,0,0,1 percent
-/usgs_revisions/gauges[5],gauges[5],CANNOT_TELL,,,,0.0,0.033,,,,,,NO_INTERVAL_FORMABLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09180500,00060,191,112,0,1 percent
-/usgs_revisions/gauges[6],gauges[6],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09315000,00060,334,0,0,1 percent
-/usgs_revisions/gauges[7],gauges[7],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09379500,00060,137,0,0,1 percent
+/usgs_revisions/gauges[2],gauges[2],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09402500,00060,540,0,0,1 percent
+/usgs_revisions/gauges[3],gauges[3],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09404200,00060,524,0,0,1 percent
+/usgs_revisions/gauges[4],gauges[4],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09415000,00060,129,0,0,1 percent
+/usgs_revisions/gauges[5],gauges[5],CANNOT_TELL,,,,0.0,0.033,,,,,,NO_INTERVAL_FORMABLE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09180500,00060,192,112,0,1 percent
+/usgs_revisions/gauges[6],gauges[6],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09315000,00060,336,0,0,1 percent
+/usgs_revisions/gauges[7],gauges[7],CANNOT_TELL,,,,0.0,1.0,,,,,,TOO_WIDE_TO_RESOLVE,,,,,,,,,,,,,,,,,,,,,,,,,,,,09379500,00060,139,0,0,1 percent

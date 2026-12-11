@@ -7,4 +7,4 @@ path,label,outcome,n,of,share,lo,hi,share_lo,share_hi,n_other_tie,share_other_ti
 /previous/comparison/cf_1 corrected for humidity (Barkjohn 2021),cf_1 corrected for humidity (Barkjohn 2021),CANNOT_TELL,66,147,0.449,0.3709,0.5297,0.3709,0.5297,66,0.449,0.3709,0.5297,CANNOT_TELL,22,STRADDLES_EDGE
 "/live/comparison/Map reading (atm channels, raw)","Map reading (atm channels, raw)",ABOVE,56,61,0.918,0.8221,0.9645,0.8221,0.9645,,,,,,,
 "/live/comparison/cf_1 channels, raw","cf_1 channels, raw",ABOVE,56,61,0.918,0.8221,0.9645,0.8221,0.9645,,,,,,,
-/live/comparison/cf_1 corrected for humidity (Barkjohn 2021),cf_1 corrected for humidity (Barkjohn 2021),BELOW,22,61,0.3607,0.2517,0.4861,0.2517,0.4861,,,,,,,
+/live/comparison/cf_1 corrected for humidity (Barkjohn 2021),cf_1 corrected for humidity (Barkjohn 2021),BELOW,21,61,0.3443,0.2375,0.4695,0.2375,0.4695,,,,,,,

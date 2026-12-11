@@ -25,7 +25,7 @@ reproduce_kits.py is the code that makes the kits and the release gate that reru
 | [HFSIZE](hfsize/) | fetch and verify | `7b24ec3fe82039a323e3e6855f9ca3f725825a792e52e6384a26d288e5a52ba7` |
 | [HPT](hpt/) | included | `1e7d500a04013231e66f04bb25966d5dc381cfe6b3c2a8e22cf239f18c985082` |
 | [LAUNCH](launch/) | fetch and verify | `27411d642ca138921f14ad8b58829bf84e61fc19c522577ea8c96eade81501e4` |
-| [LETHE](linkrot/) | included | `5179c7127d908e812a65c24404dd168cdac315fefcbb2d2b6a2f06c510d8686c` |
+| [LETHE](linkrot/) | included | `04a81f8304d4caac80aa21cdb1e3debc919ff71aaf7e31519dc1781196e97862` |
 | [NEO](neo/) | fetch and verify | `8961af93d7b1ae5670c0006102662c6bf37e88b8ad0c133c32c329cde27eb05e` |
 | [PKGINSTALL](pkginstall/) | fetch and verify | `f3f8833cc26578670bf7804ca4a493e278c1c05f66d4a1513242d394043e31c5` |
 | [PKGLICENSE](pkglicense/) | fetch and verify | `46ab84f4bef32aaa4d529cf50cf780da6697bf1850dab424d7115153b5766933` |

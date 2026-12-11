@@ -1,17 +1,17 @@
 {
  "feed": "https://indahl.ai/linkrot/live.json",
- "feed_sha256": "4f98a2098233012d401666a62ceb9745c368a3f321ac4d482de7ce1605a6310e",
+ "feed_sha256": "df43d2fa26039b8608da2cb951e3afccb18d26ac97f87e1ca48d7652fc428ff3",
  "headline": {
   "desk": "LETHE",
-  "display": "3.5%",
-  "hi": 0.044,
+  "display": "3.6%",
+  "hi": 0.0451,
   "keys": [],
-  "lo": 0.0277,
-  "n": 69,
+  "lo": 0.0286,
+  "n": 71,
   "of": 1980,
-  "outcome": "CONSISTENT",
-  "value": 0.035
+  "outcome": "CANNOT_TELL",
+  "value": 0.036
  },
- "read_at": "2026-12-06T15:49:15Z",
- "stamp": "06 Dec 15:44"
+ "read_at": "2026-12-11T09:49:01Z",
+ "stamp": "11 Dec 09:46"
 }

@@ -412,13 +412,14 @@ if __name__ == '__main__':
         import csv as _csv
         _reg = os.path.expanduser('~/Documents/Heuremen LLC/EVIDENCE/REGISTRY.csv'); _have = set()
         if os.path.exists(_reg): _have = {(r[0], r[1]) for r in _csv.reader(open(_reg)) if len(r) > 1}
-        for _fn in sorted(os.listdir(OUT)):
+        for _fn in sorted(os.path.relpath(os.path.join(_d0, _x), OUT).replace(os.sep, '/') for _d0, _, _xs in os.walk(OUT) for _x in _xs):
             if not _fn.endswith('.html'): continue
             _path = '/' if _fn == 'index.html' else '/' + _fn[:-5]; _code = _ref('qia:page:' + _path)
             if not _code: continue
             _f = os.path.join(OUT, _fn); _h = open(_f, encoding='utf-8').read()
             if '<p class="qia-ai">' in _h and 'Reference HLC-' not in _h:
-                _h = _h.replace('>Details</a></p></footer>', '>Details</a> &middot; Reference %s</p></footer>' % _code, 1); open(_f, 'w', encoding='utf-8').write(_h)
+                _h = _h.replace('>Details</a></p>', '>Details</a> &middot; Reference %s</p>' % _code, 1); open(_f, 'w', encoding='utf-8').write(_h)
+                assert 'Reference HLC-' in _h, 'REFUSED: the footer of %s did not take its reference code (11 Dec 2026: a footer change silently dropped it from every page)' % _fn
                 if ('quantumidleaudit.com page', _path) not in _have and os.path.exists(_reg): open(_reg, 'a').write('quantumidleaudit.com page,%s,%s\n' % (_path, _code))
         assert not _m3.unresolved() and not _m3.placeholders(), 'REFUSED: the Console build still has unresolved links or placeholder copy: %r %r' % (_m3.unresolved(), _m3.placeholders())
     open(os.path.join(OUT, 'favicon.svg'), 'w').write(MARK.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"').replace('currentColor', '#806012'))

@@ -13,7 +13,7 @@ B = os.path.expanduser('~/forge')
 RX = [re.compile(r'\bHeuremen(?:\s+LLC)?\s+Standards\b', re.I), re.compile(r'\bthe\s+Standards\b', re.I),
       re.compile(r'\bSTANDARDS\b'), re.compile(r'\bStandards\s+v?\d', re.I),
       re.compile(r'\bHeuremen\s+Standard\s+v?\d', re.I),   # owner 21 Nov: no version number in the public name
-      re.compile(r'(?<!\bof )\bStandards\b(?! Audit of Gravitational)')]   # "Institute of Standards" and the like are other bodies' names   # "Standards" in our copy; SAGAR's own expansion is a desk name, not the Standard
+      re.compile(r'(?<!\bof )\bStandards\b(?! Audit of Gravitational)(?! that keep safety behind a paywall)')]   # 11 Dec 2026 (the owner's own sentence on /standard/crosswalk, word for word) means other bodies' standards, not the house name. Only that phrase is exempt.   # "Institute of Standards" and the like are other bodies' names   # "Standards" in our copy; SAGAR's own expansion is a desk name, not the Standard
 QUOTED = re.compile(r'^indahl\.ai/(hermes/datapapers|oy/school/|qia/data|e/)|/(study|studies|lookup)/|^indahl\.ai/(sagar|qia/list|iris/list|hermes/list|list)(\.html)?$|/list(\.html)?$')
 def clean(h):
     h = re.sub(r'<(script|style|blockquote|q|code|pre)[\s\S]*?</\1>', ' ', h, flags=re.I)

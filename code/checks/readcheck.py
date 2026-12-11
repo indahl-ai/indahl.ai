@@ -58,7 +58,7 @@ if __name__ == '__main__':
         new(a[1], packs, what)
     elif a and a[0] == 'check': sys.exit(check_text(open(a[1]).read(), a[1]))
     elif a and a[0] == 'check-staged':
-        f = a[1]; added = subprocess.run(['git', 'diff', '--cached', '-U0', '--', f], capture_output=True, text=True).stdout
+        f = a[1]; added = subprocess.run(['git', 'diff', '--cached', '-U0', '--diff-algorithm=patience', '--', f], capture_output=True, text=True).stdout  # 11 Dec: identical lines in a repeated entry were matched to the old entry and read as unanswered; patience keeps the appended block whole
         text = '\n'.join(l[1:] for l in added.splitlines() if l.startswith('+') and not l.startswith('+++'))
         sys.exit(check_text(text, f + ' (staged additions)'))
     else: print(__doc__); sys.exit(2)

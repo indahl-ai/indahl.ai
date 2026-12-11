@@ -113,8 +113,8 @@ def get(p):
     except urllib.error.HTTPError as e: return e.code, e.read()
     except Exception: return 0, b''
 want = {}
-for f in sorted(os.listdir(out)):
-    if f.startswith('_'): continue   # 23 Nov 2026: _inquiry-*.html are templates the worker fills (/inquiry and the handler's answers), not pages
+for f in sorted(os.path.relpath(os.path.join(d0, x), out) for d0, _, xs in os.walk(out) for x in xs):
+    if os.path.basename(f).startswith('_'): continue   # 23 Nov 2026: _inquiry-*.html are templates the worker fills (/inquiry and the handler's answers), not pages
     p = '/' if f == 'index.html' else '/' + (f[:-5] if f.endswith('.html') else f)
     want[p] = open(os.path.join(out, f), 'rb').read()
 for attempt in range(4):

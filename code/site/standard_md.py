@@ -91,12 +91,75 @@ def render(cls=None, src=SRC):
     return toc_html, '\n'.join(out), len(toc)
 
 
+# 11 Dec 2026 (the owner, word for word): site copy above the released crosswalk text, the same on both sites. It is not part of the released file.
+CROSSWALK_LEAD = ("The Heuremen Standard is free to read, use and check, and always will be. We map only to frameworks anyone can read for free, such as NIST AI RMF 1.0, "
+                  "so every mapping can be checked by the person relying on it. Standards that keep safety behind a paywall can't be checked by the people they're meant to protect.")
+
+
+def render_crosswalk(cls=None, src=None):
+    """11 Dec 2026 (the owner): the NIST AI RMF crosswalk as a page on both sites, from the CROSSWALK.md that the files folder CURRENT.json names
+    (the same file served raw at /standard/CROSSWALK.md). Nothing is retyped: every paragraph, table row and list item is the file's own text,
+    escaped, in the file's own order. An id cell (QIA-F1, FLT-01) is the anchor of its row. The H1 is left to the page hero.
+      render_crosswalk(cls) -> (title, body_html); cls keys: h2 p ul li a wrap table"""
+    cls = cls or {}
+    src = src or os.path.join(FORGE, CUR['files_dir'], 'CROSSWALK.md')
+    lines = open(src, encoding='utf-8').read().split('\n')
+    title = next(l[2:].strip() for l in lines if l.startswith('# '))
+    out, para, lst, tab, ids = [], [], [], [], set()
+    n_rows = [0]
+
+    def flush():
+        if para:
+            out.append('<p%s>%s</p>' % (_attr(cls.get('p', '')), _inline(' '.join(para), cls))); para.clear()
+        if lst:
+            out.append('<ul%s>%s</ul>' % (_attr(cls.get('ul', '')), ''.join('<li%s>%s</li>' % (_attr(cls.get('li', '')), _inline(i, cls)) for i in lst))); lst.clear()
+        if tab:
+            rows = [[c.strip() for c in r.strip().strip('|').split('|')] for r in tab]; tab.clear()
+            head, body = rows[0], [r for r in rows[2:]]
+            assert all(set(c) <= set('-: ') for c in rows[1]), 'crosswalk table has no separator row'
+            assert all(len(r) == len(head) for r in body), 'crosswalk row width differs from its header'
+            trs = []
+            for r in body:
+                rid = r[0] if re.fullmatch(r'(?:QIA-F|FLT-)\d+', r[0]) else None
+                if rid:
+                    assert rid not in ids, 'duplicate anchor ' + rid
+                    ids.add(rid)
+                trs.append('<tr%s>%s</tr>' % (' id="%s"' % rid if rid else '', ''.join('<td>%s</td>' % _inline(c, cls) for c in r)))
+            n_rows[0] += len(body)
+            out.append('<div%s><table%s><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (
+                _attr(cls.get('wrap', '')), _attr(cls.get('table', '')), ''.join('<th>%s</th>' % _inline(c, cls) for c in head), ''.join(trs)))
+
+    for ln in lines:
+        if ln.startswith('# '): flush(); continue
+        m = re.match(r'^## (.+)$', ln)
+        if m:
+            flush(); t = m.group(1).strip(); sid = re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
+            assert sid not in ids, 'duplicate anchor ' + sid
+            ids.add(sid); out.append('<h2 id="%s"%s>%s</h2>' % (sid, _attr(cls.get('h2', '')), _inline(t, cls))); continue
+        if ln.startswith('|'):
+            if para or lst: flush()
+            tab.append(ln); continue
+        if ln.startswith('- '):
+            if para or tab: flush()
+            lst.append(ln[2:]); continue
+        if not ln.strip(): flush(); continue
+        if tab or lst: flush()
+        para.append(ln.strip())
+    flush()
+    # the page must carry every table row and list item the file has
+    raw = open(src, encoding='utf-8').read().split('\n')
+    want_rows = sum(1 for l in raw if l.startswith('|')) - 2 * sum(1 for i, l in enumerate(raw) if l.startswith('|') and (i == 0 or not raw[i - 1].startswith('|')))
+    assert n_rows[0] == want_rows, 'crosswalk rows: page %d, file %d' % (n_rows[0], want_rows)
+    assert sum(1 for l in raw if l.startswith('- ')) == sum(x.count('<li') for x in out), 'crosswalk list items differ from the file'
+    return title, '\n'.join(out)
+
+
 if __name__ == '__main__':
     t, b, n = render()
     print('%d sections, %d characters of HTML from %s' % (n, len(b), os.path.relpath(SRC, FORGE)))
 
 
-def process(base='/standard/', details_cls='stdproc', a_cls=None):
+def process(base='/standard/', details_cls='stdproc', a_cls=None, crosswalk='/standard/crosswalk'):
     """9 Dec 2026 (the owner: the Standards match EXACTLY on both sites, only the colours differ): the Process fold, one source for both builds.
     The statuses and reading outcomes come from the machine-readable record CURRENT.json names; the file links point at the files indahl.ai
     serves (base). Only the classes (skin) differ between the sites."""
@@ -106,5 +169,5 @@ def process(base='/standard/', details_cls='stdproc', a_cls=None):
     return ('<details class="%s"><summary>Process</summary>' % details_cls +
             '<p>Each code and fault is read as ' + ', '.join(e(x['id']) for x in sd['statuses']) + '. Each reading is ' + ', '.join(e(x['id']) for x in sd['reading_outcomes']) + '.</p>'
             '<p>Full text with every test: ' + a(base + 'STANDARD.md', 'STANDARD.md') + '. Machine-readable: ' + a(base + 'standard_v1.json', 'standard_v1.json') +
-            ' (' + a(base + 'standard_v1.schema.json', 'schema') + '). NIST AI RMF crosswalk: ' + a(base + 'CROSSWALK.md', 'CROSSWALK.md') +
+            ' (' + a(base + 'standard_v1.schema.json', 'schema') + '). NIST AI RMF crosswalk: ' + a(crosswalk, 'Crosswalk') + ' (raw file: ' + a(base + 'CROSSWALK.md', 'CROSSWALK.md') + ')' +
             '. Record: ' + a('https://doi.org/' + CUR['doi'], 'doi:' + e(CUR['doi'])) + '. ' + a(base + 'SHA256SUMS.txt', 'Checksums') + '.</p></details>')

@@ -13,7 +13,7 @@ reproduce_kits.py is the code that makes the kits and the release gate that reru
 | [AIRQ](airq/) | fetch and verify | `b75016c019c344ca87609c27552c4a4427926f8b1d52d8f465db81ee6445942a` |
 | [ARES](ares/) | fetch and verify | `9a571f396218edaa23e43a66cc94ee236638effeee24d169c434b525372d0ca2` |
 | [ARGUS](argus/) | fetch and verify | `a3f1012ded4bad73f008cca85340107e4bae889deadf585c0cb3f2fab3ffe442` |
-| [CADENCE](cadence/) | included | `ad663835589792160c46b941ac49b74da19764a451f689f952cca805f4c64cb0` |
+| [CADENCE](cadence/) | included | `bf4bce00c5d6a409a063825ec37557ee6780630f55477ec47eb263835dc34723` |
 | [CAMPUS](campus/) | fetch and verify | `22572b4fe1bc948eb21e38a0e02e1ea36fbbc63e61e3775b58d734dc395bfe24` |
 | [CENSUS](census/) | included | `1a4440bf8f730442337be269ab734863c1b8b6a7b993e40ae7ff2769468fc98d` |
 | [CHANGE](change/) | fetch and verify | `3da1b7f2707fa3cff0dab7ba2eb91494b96fadb45ee93ef03eeadccd7041c4a8` |

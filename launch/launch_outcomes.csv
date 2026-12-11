@@ -1,7 +1,7 @@
 path,label,outcome,n,of,share,lo,hi,who,lead,later_than_24h,earlier_than_24h,over_24h,reason
-/cells[0],All providers,CANNOT_TELL,34,,0.0,0.0,0.102,All providers,1 day,0,0,0,STRADDLES_EDGE
+/cells[0],All providers,CONSISTENT,35,,0.0,0.0,0.099,All providers,1 day,0,0,0,
 /cells[1],SpaceX,CANNOT_TELL,12,,0.0,0.0,0.243,SpaceX,1 day,0,0,0,TOO_WIDE_TO_RESOLVE
-/cells[2],China Aerospace Science and Technology Corporation,CANNOT_TELL,10,,0.0,0.0,0.278,China Aerospace Science and Technology Corporation,1 day,0,0,0,TOO_WIDE_TO_RESOLVE
+/cells[2],China Aerospace Science and Technology Corporation,CANNOT_TELL,11,,0.0,0.0,0.259,China Aerospace Science and Technology Corporation,1 day,0,0,0,TOO_WIDE_TO_RESOLVE
 /cells[3],All providers,CANNOT_TELL,21,,0.476,0.283,0.676,All providers,7 days,10,0,10,TOO_WIDE_TO_RESOLVE
 /cells[4],SpaceX,CANNOT_TELL,10,,0.5,0.237,0.763,SpaceX,7 days,5,0,5,TOO_WIDE_TO_RESOLVE
 /cells[5],All providers,CANNOT_TELL,1,,0.0,0.0,0.793,All providers,30 days,0,0,0,TOO_WIDE_TO_RESOLVE

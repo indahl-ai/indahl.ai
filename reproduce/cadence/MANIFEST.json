@@ -9,13 +9,13 @@
  "desk": "cadence",
  "inputs": [
   {
-   "bytes": 827,
+   "bytes": 829,
    "gzip_added": true,
-   "modified": "2026-12-10T04:48:27Z",
+   "modified": "2026-12-11T04:48:29Z",
    "path": "data/portal_bls.json",
-   "sha256": "200225bc31357b83fb065705ad10ca639abe4e8f23af60d07129e060410c2fb9",
+   "sha256": "e95ee0aeca3fb9aff5c48046e2f6b873493f14a0a180d1a824a9961a99e91a77",
    "stored": "data/portal_bls.json.gz",
-   "stored_sha256": "393e72290530353cc55b8f165350ebdcf8d1f716c070e905b4f3193b51ee756f"
+   "stored_sha256": "e7219f8bccdbafefaae3b6ba68356d70ee6980132d56cf979646b01823b66f6d"
   },
   {
    "bytes": 129119,
@@ -47,20 +47,20 @@
   {
    "bytes": 39052,
    "gzip_added": true,
-   "modified": "2026-12-10T00:47:57Z",
+   "modified": "2026-12-11T00:47:58Z",
    "path": "data/portal_healthcare_gov.json",
-   "sha256": "5fb13969c11b9adc63c236cdfbb52da1dc338269132f88afe2e37a94a4c6adb2",
+   "sha256": "1f07f0f7567d437277fbe07b099120519b75d7afb31d194f613bb64a64fa0327",
    "stored": "data/portal_healthcare_gov.json.gz",
-   "stored_sha256": "6bda0afa7be8c811fc25a56c5bc383facb809f5f7aba3fee30820d5d1c2a3807"
+   "stored_sha256": "192c42f7c41db3fa5538e224689cd0aba87f239aee399990832faa8936d99194"
   },
   {
-   "bytes": 452740,
+   "bytes": 2999567,
    "gzip_added": true,
-   "modified": "2026-12-10T02:48:32Z",
+   "modified": "2026-12-11T02:48:17Z",
    "path": "data/portal_healthdata_gov.json",
-   "sha256": "1eac0c98788ad3b4db2b9fdf1b9e9cc7d3a92525d712a41084fc7f1b81d5c413",
+   "sha256": "fed56b2e026622b445eddbb4a66653ef0d03ba3551a6f08ad8e6dc87d31e1fbb",
    "stored": "data/portal_healthdata_gov.json.gz",
-   "stored_sha256": "5d7cbb6d87cbb2e3888792034a8b7fd31cb72cad549f542a59ae3ffc1f66c297"
+   "stored_sha256": "d00c0e9617dde6660bb713d0149cd70afb2d8ff44bb2efaeed3b68562889302c"
   },
   {
    "bytes": 98682,
@@ -81,7 +81,7 @@
    "stored_sha256": "41f8977553ff7ad821024a1379c084c9bf8d786319e064207c25a20ce2081f64"
   }
  ],
- "made": "2026-12-10T22:49:43Z",
+ "made": "2026-12-11T05:49:33Z",
  "mode": "inputs",
  "name": "CADENCE",
  "reference": [

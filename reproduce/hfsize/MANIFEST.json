@@ -14,25 +14,25 @@
  "desk": "hfsize",
  "inputs": [
   {
-   "bytes": 216758,
+   "bytes": 215671,
    "gzip_added": true,
-   "modified": "2026-11-22T17:00:57Z",
+   "modified": "2026-12-12T07:51:58Z",
    "path": "data/repos.json",
-   "sha256": "db53ba2b5cc3c926f4433a8dde50d7a271c11aea6e10bc6ebf3ef634f66408d9",
+   "sha256": "12af962c31e1ed81670379fbff85d04207310ee04d07cfe18c1e7b6f7ae89c15",
    "stored": "data/repos.json.gz",
-   "stored_sha256": "5915aca114a55b5d6b6c0e063b1f6ef0d5d3582be9c9912c41e1e24e9aca1f6a"
+   "stored_sha256": "780e3da9e29788564fa6879bfacace211e46a684431a1099ce65ece066a60f62"
   },
   {
-   "bytes": 4447,
+   "bytes": 3426,
    "gzip_added": true,
-   "modified": "2026-11-22T17:00:57Z",
+   "modified": "2026-12-12T07:51:58Z",
    "path": "summary_hfsize.json",
-   "sha256": "019ec0426dee86d6e4c1ee41754a044c47d93cd8bb06f156915410347bd6396f",
+   "sha256": "7c4ecd447ac1825ce6ac9a9213369356dee55f4c7e063bea99a419d9a307e933",
    "stored": "summary_hfsize.json.gz",
-   "stored_sha256": "ac439a5034be7453a36021cff9721000ec1cbf5171705af714e5be4ed060ede8"
+   "stored_sha256": "5155dc32c4379d9f9555593d33c587db27b1b05a1c1a3df7e4ddb646cdacbffc"
   }
  ],
- "made": "2026-11-22T18:39:47Z",
+ "made": "2026-12-12T09:49:03Z",
  "mode": "fetch",
  "name": "HFSIZE",
  "reference": [

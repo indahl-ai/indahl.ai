@@ -60,7 +60,7 @@ export function locateRuns(index, processor) {
 }
 
 export function answerText(r) {
-  return [r.headline ? `Record: ${r.headline}` : null, ...r.lines, ...(r.history_lines || []),
+  return [r.headline ? `Record: ${r.headline}` : null, ...r.lines, ...(r.history_lines || []), ...(r.estimate_lines || []),
           r.runs_fetched && r.runs_fetched.failed.length ? `${r.runs_fetched.failed.length} of ${r.runs_fetched.asked} hourly job files did not load: ` + r.runs_fetched.failed.join(', ') + '.' : null,
           `Source: ${r.source}.`, r.caveat].filter(Boolean).join('\n');
 }

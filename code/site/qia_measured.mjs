@@ -11,7 +11,8 @@
 // each is translated into one fixed plain sentence per quantity (DIRECTION). Fields the run or the record lack are said out loud.
 // Heuremen LLC.
 
-export const VERSION = '0.2.0';
+import { ESTIMATE_SCORE } from './estimate_score.mjs';
+export const VERSION = '0.3.0';
 export const CAL_BASE = 'https://indahl.ai/qia/cal/';
 // Age limit on OUR latest run, from its window end to the answer. Hourly runs: 3 h allows one missed run plus slack (the designer's pick; the referee/the operator
 // may set it). Past it the answer reads "no recent run" with the last run's time and presents no measured value as current.
@@ -205,8 +206,61 @@ export function historyLine(processor, qubit, hst) {
     (hst.left_out_no_known_good ? `, ${hst.left_out_no_known_good} without a known-good result left out` : '') + '): ' + (parts.join('; ') || 'not measured in any of them') + '.';
 }
 
+// ---- ESTIMATE (12 Dec 2026, the owner GO): readout only. When our newest run is past the recent-run limit, the readout is carried forward from that run,
+// labelled ESTIMATE, beside IBM's current figure, but only on a chip whose held-out score passed (qia_cal/estimate_score.py: the rule was fixed before the
+// run) and only while the run's age is inside the longest lead that passed. T1 is never estimated (F105: kingston T1 moves outside noise 52-56% of the
+// time; F104: IBM's T1/T2 steps do not track it): the answer gives IBM's figure and the date of our last run.
+export const EST_LABEL = { p10: 'P(1|0)', p01: 'P(0|1)' };
+const pctf = x => (100 * x).toFixed(1) + '%';
+export function scoreFor(processor, ageH, score = ESTIMATE_SCORE) {
+  const c = score && score.chips && score.chips[processor]; if (!c) return null;
+  const leads = score.leads_h.filter(L => c.leads[String(L)] && c.leads[String(L)].share_ci);
+  const L = leads.find(l => l >= ageH) ?? null;   // the scored lead that covers this age
+  const ok = L !== null && L <= c.longest_passing_lead_h;
+  const r = L !== null ? c.leads[String(L)] : null;
+  return { ok, lead_h: L, longest_passing_lead_h: c.longest_passing_lead_h, runs: c.passed_runs, score: r, seed: score.seed, draws: score.draws };
+}
+export function scoreLine(processor, sc) {
+  const r = sc.score;
+  return `ESTIMATE score for ${processor}, held out: carrying our last measured readout value forward ${sc.lead_h} h and comparing it with our own later runs it never saw (${r.runs} run pairs, ${r.items} items), ` +
+    `mean absolute error ${fmt(r.mae)} (95% interval ${fmt(r.mae_ci[0])} to ${fmt(r.mae_ci[1])}) and inside the later run's own measured interval in ${pctf(r.share_inside)} of cases (95% interval ${pctf(r.share_ci[0])} to ${pctf(r.share_ci[1])}), ` +
+    `so about ${Math.round(100 - 100 * r.share_inside)} in 100 fall outside. Method: cluster bootstrap over run start times, ${sc.draws} draws, seed ${sc.seed}. This estimate is shown on ${processor} for runs up to ${sc.longest_passing_lead_h} h old.`;
+}
+export function attachEstimate(block, fig, cal, hst, now, calRaw) {
+  if (block.current || !cal || !cal.end || block.measurement_age_h == null) return;
+  const processor = cal.processor, age = hoursBetween(cal.end, now);
+  const passedRun = calRaw && (calRaw.known_good === 'passed' || calRaw.known_good === 'PASSED' || calRaw.known_good === true);
+  const sc = scoreFor(processor, age);
+  const m = cal.qubits[fig.qubit];
+  if (!passedRun) { block.estimate = { shown: false, reason: 'our last run did not pass its own known-good check' }; return; }
+  if (!sc || !sc.ok) { block.estimate = { shown: false, reason: sc && sc.score ? `no estimate for ${processor}: held out, a value carried ${sc.lead_h} h fell inside the later run's measured interval too rarely (lower 95% bound ${pctf(sc.score.share_ci[0])}, we require 80%)` : `no estimate for ${processor}: our last run is ${age.toFixed(0)} h old, past the ${sc ? sc.longest_passing_lead_h : 0} h its held-out score covers` }; return; }
+  if (!m) { block.estimate = { shown: false, reason: `qubit ${fig.qubit} was not measured in our last run` }; return; }
+  const out = { shown: true, age_h: +age.toFixed(1), run_end: cal.end, score: sc, fields: {} };
+  for (const p of ['p10', 'p01']) {
+    const x = m[p]; if (!x || !Number.isFinite(Number(x.value))) continue;
+    const h = hst && hst.fields && hst.fields[LABEL[p]];
+    const lo = Math.min(x.lo ?? x.value, h && h.range ? h.range[0] : x.value), hi = Math.max(x.hi ?? x.value, h && h.range ? h.range[1] : x.value);
+    const ibm = Number(fig[STATED[p][0]]), ibmDate = utcStamp(fig[STATED[p][1]] || '').utc || null;
+    out.fields[EST_LABEL[p]] = { estimate: x.value, band: [lo, hi], runs: h ? h.runs : null, median: h ? h.median : null, ibm_now: Number.isFinite(ibm) ? ibm : null, ibm_entry: ibmDate,
+      ibm_age_h: ibmDate ? +hoursBetween(ibmDate, now).toFixed(1) : null, ibm_outside: Number.isFinite(ibm) ? (ibm < lo || ibm > hi) : null };
+  }
+  const t = m.t1; if (t) out.t1 = { ibm: fig.t1_us ?? null, our_last: t.value, run_end: cal.end };
+  block.estimate = out;
+}
+export function estimateLine(processor, b) {
+  const e = b.estimate; if (!e) return '';
+  if (!e.shown) return ` Readout: IBM's current figure only (${e.reason}).`;
+  const parts = Object.entries(e.fields).map(([k, f]) => {
+    const rng = `its own band over our last ${f.runs} runs ${fmt(f.band[0])} to ${fmt(f.band[1])}`;
+    const ibm = f.ibm_now == null ? "IBM states no current figure" : `IBM's current ${k} is ${fmt(f.ibm_now)}` + (f.ibm_entry ? ` (entry ${f.ibm_entry}, ${fmt(f.ibm_age_h, 1)} h old)` : '') + (f.ibm_outside ? `, OUTSIDE the estimate's band` : ', inside the estimate\'s band');
+    return `${k} ESTIMATE ${fmt(f.estimate)} (carried forward from our last measured run, ended ${e.run_end}, ${fmt(e.age_h, 1)} h ago; not measured now; ${rng}); ${ibm}`;
+  });
+  const t = e.t1 ? ` T1 is not estimated: IBM's figure ${e.t1.ibm == null ? 'n/a' : fmt(e.t1.ibm) + ' us'}, our last measured T1 ${fmt(e.t1.our_last)} us on ${e.t1.run_end}.` : '';
+  return ' ' + parts.join('; ') + '.' + t + ` Held-out score: mean error ${fmt(e.score.score.mae)}, inside measured noise ${pctf(e.score.score.share_inside)} (${e.score.lead_h} h ahead).`;
+}
+
 export function line(processor, b) {
-  if (!b.current) return `${processor} q${b.qubit}: ${b.note}.`;
+  if (!b.current) return `${processor} q${b.qubit}: ${b.note}.` + estimateLine(processor, b);
   const parts = Object.entries(b.fields).map(([k, f]) => {
     const iv = (f.interval[0] == null || f.interval[1] == null) ? '(no interval in the run)' : `[${fmt(f.interval[0])}, ${fmt(f.interval[1])}]`;
     return `${k}: IBM states ${f.stated == null ? 'no figure' : fmt(f.stated)}` +
@@ -242,6 +296,7 @@ export function attach(data, calRaw, opts = {}) {
     const rs = data.record && data.record.stamp ? utcStamp(data.record.stamp).utc : null;
     if (rs) { fig.measured.record_stamp = rs; fig.measured.record_stamp_age_h = +hoursBetween(rs, now).toFixed(1); }
     if (opts.history) fig.measured.history = history(opts.history, data.processor, fig.qubit, opts.historyN || HISTORY_N);
+    if (cal) attachEstimate(fig.measured, fig, cal, fig.measured.history, now, calRaw);
   }
   data.measured_note = {
     source: cal ? cal.url : 'no published hourly run for this processor',
@@ -249,6 +304,7 @@ export function attach(data, calRaw, opts = {}) {
     lines: (data.figures || []).map(f => line(data.processor, f.measured)),
     history_lines: opts.history ? (data.figures || []).map(f => historyLine(data.processor, f.qubit, f.measured.history)) : ['no earlier hourly runs supplied'],
     recent_run_limit_h: RECENT_RUN_H,
+    estimate_lines: [...new Set((data.figures || []).filter(f => f.measured.estimate && f.measured.estimate.shown).map(f => scoreLine(data.processor, f.measured.estimate.score)))],
     t1_median_measured_over_stated: (cal && cal.end && hoursBetween(cal.end, now) <= RECENT_RUN_H) ? t1Median(cal, data.figures || []) : null,
     caveat: CAVEAT,
     method: 'qia_cal hourly: in-session P(1|0), P(0|1) with exact intervals and T1 with a profile interval against the record in force; outcome words are cal.py\'s (ABOVE = IBM\'s figure above our interval), translated, not recomputed. ' + T1_METHOD + '. ' +
@@ -274,7 +330,7 @@ export function qiaMeasured(checkData, calRaw, opts = {}) {
   const d = attach(JSON.parse(JSON.stringify(checkData)), calRaw, opts);
   return { processor: d.processor, headline: d.headline, record: d.record,
            qubits: (d.figures || []).map(f => ({ qubit: f.qubit, measured: f.measured })), lines: d.measured_note.lines,
-           history_lines: d.measured_note.history_lines, recent_run_limit_h: RECENT_RUN_H,
+           history_lines: d.measured_note.history_lines, estimate_lines: d.measured_note.estimate_lines, recent_run_limit_h: RECENT_RUN_H,
            t1_median_measured_over_stated: d.measured_note.t1_median_measured_over_stated, caveat: CAVEAT, source: d.measured_note.source,
            reproduce: { job_file: d.measured_note.source, stated: (d.reproduce || {}).records } };
 }

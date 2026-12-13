@@ -1,17 +1,17 @@
 {
  "feed": "https://indahl.ai/hfsize/live.json",
- "feed_sha256": "7c4ecd447ac1825ce6ac9a9213369356dee55f4c7e063bea99a419d9a307e933",
+ "feed_sha256": "85c160860eb33d72f751b41e5f39f96d499041c5ae7687dc0b0a537666674b52",
  "headline": {
   "desk": "HFSIZE",
-  "display": "10 of 109",
-  "hi": 0.1607,
+  "display": "9 of 108",
+  "hi": 0.1508,
   "keys": [],
-  "lo": 0.0506,
-  "n": 10,
-  "of": 109,
-  "outcome": "ABOVE",
-  "value": 0.0917
+  "lo": 0.0445,
+  "n": 9,
+  "of": 108,
+  "outcome": "CANNOT_TELL",
+  "value": 0.0833
  },
- "read_at": "2026-12-12T09:49:03Z",
- "stamp": "12 Dec 07:51"
+ "read_at": "2026-12-13T09:49:12Z",
+ "stamp": "13 Dec 07:52"
 }

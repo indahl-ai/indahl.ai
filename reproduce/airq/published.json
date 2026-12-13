@@ -1,22 +1,22 @@
 {
  "feed": "https://indahl.ai/airq/live.json",
- "feed_sha256": "e3fb3b5f48797bac820ad3ac786a154091f440cd2222a09806ac9b358f675c0c",
+ "feed_sha256": "ff9dcef864ff417de3cabaa9c3ce6257003ad07d5bfdb05f9e550466d9aaeb14",
  "headline": {
   "desk": "AIRQ",
-  "display": "53 of 61",
-  "hi": 0.932,
+  "display": "57 of 61",
+  "hi": 0.9742,
   "keys": [
-   24,
+   20,
    61,
-   "CANNOT_TELL",
-   "2026-11-21"
+   "BELOW",
+   "2026-12-12"
   ],
-  "lo": 0.762,
-  "n": 53,
+  "lo": 0.8432,
+  "n": 57,
   "of": 61,
   "outcome": "ABOVE",
-  "value": 0.8689
+  "value": 0.9344
  },
- "read_at": "2026-11-22T18:39:59Z",
- "stamp": "22 Nov 18:03 UTC"
+ "read_at": "2026-12-13T09:49:18Z",
+ "stamp": "13 Dec 09:48 UTC"
 }

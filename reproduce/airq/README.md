@@ -10,15 +10,15 @@ This kit recomputes the AIRQ headline number and its outcome label with the desk
 python3 run.py --check
 ```
 
-Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `b75016c019c344ca87609c27552c4a4427926f8b1d52d8f465db81ee6445942a`.
+Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `2756f1f21617f0bd43bce72148f3dc04f94dbc8d0e290af6c4bafd08e15e217b`.
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/airq/live.json served it at the feed stamp 22 Nov 18:03 UTC, read by us at 2026-11-22T18:39:59Z. The feed bytes had sha256 `e3fb3b5f48797bac820ad3ac786a154091f440cd2222a09806ac9b358f675c0c`.
+The headline as the live feed https://indahl.ai/airq/live.json served it at the feed stamp 13 Dec 09:48 UTC, read by us at 2026-12-13T09:49:18Z. The feed bytes had sha256 `ff9dcef864ff417de3cabaa9c3ce6257003ad07d5bfdb05f9e550466d9aaeb14`.
 
-- number: 53 of 61
-- value: 0.8689
-- interval: 0.762 to 0.932
+- number: 57 of 61
+- value: 0.9344
+- interval: 0.8432 to 0.9742
 - outcome: ABOVE
 
 The live page can move inside the interval between releases. Each move outside it, or a change of label, gets a new row in the indahl.ai ledger, and a release is refused until this kit reproduces the number that row covers. The headline fields are the ones the ledger reads (`kit.json`, headline).
@@ -46,7 +46,7 @@ As the AIRQ data pack lists them. Credit each source when using its values.
 | File | Bytes | sha256 |
 |---|---|---|
 | data/pairs.json | 129,089 | `d6a7d46b4db8c67ec78cacebfac6a25935bebdebe2c2f54233a724fb688fb1e8` |
-| data/live_days.json | 673,523 | `06577fa0bc7b27c6686cb6b393afa951c3652829b80a0389deab2cad7c42dbc8` |
+| data/live_days.json | 840,416 | `0e513617b459b8bee553407f01f072ab38a64fe437f4238da62102236fbffac1` |
 
 ## Code
 

@@ -10,16 +10,16 @@ This kit recomputes the HFSIZE headline number and its outcome label with the de
 python3 run.py --check
 ```
 
-Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `068d83c6ff8431f8d26494ed899e8c136c18051d8d3857fdc0aa92b9055a7f90`.
+Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `171090a964b235fc6c9204bbb9428edc6c81ffa882a8e40a9b6f488d28863fd8`.
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/hfsize/live.json served it at the feed stamp 12 Dec 07:51, read by us at 2026-12-12T09:49:03Z. The feed bytes had sha256 `7c4ecd447ac1825ce6ac9a9213369356dee55f4c7e063bea99a419d9a307e933`.
+The headline as the live feed https://indahl.ai/hfsize/live.json served it at the feed stamp 13 Dec 07:52, read by us at 2026-12-13T09:49:12Z. The feed bytes had sha256 `85c160860eb33d72f751b41e5f39f96d499041c5ae7687dc0b0a537666674b52`.
 
-- number: 10 of 109
-- value: 0.0917
-- interval: 0.0506 to 0.1607
-- outcome: ABOVE
+- number: 9 of 108
+- value: 0.0833
+- interval: 0.0445 to 0.1508
+- outcome: CANNOT_TELL
 
 The live page can move inside the interval between releases. Each move outside it, or a change of label, gets a new row in the indahl.ai ledger, and a release is refused until this kit reproduces the number that row covers. The headline fields are the ones the ledger reads (`kit.json`, headline).
 
@@ -42,8 +42,8 @@ As the HFSIZE data pack lists them. Credit each source when using its values.
 
 | File | Bytes | sha256 |
 |---|---|---|
-| data/repos.json | 215,671 | `12af962c31e1ed81670379fbff85d04207310ee04d07cfe18c1e7b6f7ae89c15` |
-| summary_hfsize.json | 3,426 | `7c4ecd447ac1825ce6ac9a9213369356dee55f4c7e063bea99a419d9a307e933` |
+| data/repos.json | 215,637 | `82e4b021772458966277f593b680f013af853da9869ffac4229fce7ca62786be` |
+| summary_hfsize.json | 3,494 | `85c160860eb33d72f751b41e5f39f96d499041c5ae7687dc0b0a537666674b52` |
 
 ## Code
 

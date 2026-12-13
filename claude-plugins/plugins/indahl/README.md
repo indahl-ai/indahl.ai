@@ -13,7 +13,7 @@ Built by build_bundle.py from the plugins beside it; the parts and their version
 - indahl-data 1.0.0
 - qia-calibration 1.1.1
 - reproduce 1.0.0
-- darkwave-correction 1.1.1
+- darkwave-correction 1.1.2
 - prereg 1.0.0
 - readcheck 1.1.0
 - triangulate 1.0.0

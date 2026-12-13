@@ -69,7 +69,7 @@
       "name": "indahl-darkwave",
       "source": "./claude-plugins/src/darkwave-correction",
       "description": "Measure the phase turn on untouched qubits after a mid-circuit readout on IBM Quantum hardware, and add the matching virtual-Z correction to your own circuits. Self-test on the simulator needs no account.",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "category": "research",
       "homepage": "https://indahl.ai/darkwave"
     },

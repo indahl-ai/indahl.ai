@@ -51,6 +51,8 @@ SURFACES = {  # surface key -> file (paths relative to ~/forge unless absolute)
     'media_oct29': 'indahl-ai/media/2026-10-29.html',   # 27 Nov 2026: the 29 Oct release, archived when the QIA launch release took /media
     'media': 'indahl-ai/media.html',   # 26 Oct 2026: the press release lives on indahl.ai (heuremen.org links to it)
     'qia_matrix': 'indahl-ai/qia.html',
+    'qia_findings': 'calibrations/site/console/pages.json',   # 13 Dec 2026: the live source of the quantumidleaudit.com Findings rows (R-rows)
+    'qia_record_dec13': 'indahl-ai/qia_record_audit_dec13.html',   # 13 Dec 2026: the dated F148/F149 section on indahl.ai /qia/record-audit
     'qia_process': 'indahl-ai/qia/process.html',
     'qia_corp': 'indahl-ai/qia/studies/corporate.html',   # 15 Nov 2026: calibrated studies moved off /qia
     'qia_research': 'indahl-ai/qia/studies/research.html',   # 15 Nov 2026: how each QIA reading is made, moved off the QIA page by his word   # 25 Oct: Recount Matrix: Quantum Hardware (generated from qia_leads/matrix_page)

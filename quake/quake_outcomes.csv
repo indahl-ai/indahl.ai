@@ -1,5 +1,5 @@
 path,label,outcome,n,of,share,lo,hi,desk,publisher,generated,plan,plan_unchanged_since_commit,outcome_rule,updated,cell,scored,inside,above,below,claim,reason,sequences,blocks,versions,range_zero_zero,occurred,stated_mean,tol,seq,issued,window,t0,t1,mag,p,nmin,nmax,count,beyond,kind,item,counts,stated,delivered,interval
-/,,,,,,,,QUAKE,Heuremen LLC,2026-12-13T15:52:00Z,PLAN.md,True,"PLAN.md with PLAN_ADDENDUM_std2.md (Standards 2.0, 12 Nov 2026)",2026-12-13T15:52:00Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+/,,,,,,,,QUAKE,Heuremen LLC,2026-12-13T17:52:15Z,PLAN.md,True,"PLAN.md with PLAN_ADDENDUM_std2.md (Standards 2.0, 12 Nov 2026)",2026-12-13T17:52:15Z,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 /headline_cell,headline_cell,ABOVE,,,0.9674,0.9518,0.98,,,,,,,,"M3 and above, every window",30034,29056,629,349,0.95,,197,80,9234,11686,,,,,,,,,,,,,,,,,,,,
 /cover_by_magnitude[0],cover_by_magnitude[0],ABOVE,,,0.9674,0.9518,0.98,,,,,,,,M3 and above,30034,29056,629,349,0.95,,197,80,9234,11686,,,,,,,,,,,,,,,,,,,,
 /cover_by_magnitude[1],cover_by_magnitude[1],ABOVE,,,0.9869,0.9811,0.9932,,,,,,,,M4 and above,29914,29522,385,7,0.95,,196,79,9204,21506,,,,,,,,,,,,,,,,,,,,

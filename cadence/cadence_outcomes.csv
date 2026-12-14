@@ -1,5 +1,5 @@
 path,label,outcome,n,of,share,lo,hi,portal,read,datasets_total,stating_cadence,series,readable,consistent,below,cannot_tell,on_cadence,at_bound,outcome_rule,below_share
-/portals[0],portals[0],,,,,,,CMS,13 Dec 18:48,3585,3585,159,159,143,16,0,143,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
+/portals[0],portals[0],,,,,,,CMS,14 Dec 18:48,3583,3583,159,159,143,16,0,143,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
 /portals[1],portals[1],,,,,,,CDC,13 Dec 20:48,1415,342,205,144,104,40,61,104,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
 /portals[2],portals[2],,,,,,,HealthData.gov,14 Dec 03:48,10483,5034,1729,583,272,311,1146,272,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
 /portals[3],portals[3],,,,,,,Veterans Affairs,13 Dec 21:48,2084,0,0,0,0,0,0,0,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",

@@ -20,7 +20,7 @@
 # Exit 0 = every repo saved; 1 = a scan hit, a commit or a push failed (one line per problem on stdout).
 set -uo pipefail
 MSG="${1:?usage: save_source.sh \"what changed\"}"
-B="$HOME/forge"; L="$B/ledger"; HG="$HOME/.house-ops.git"
+B="$HOME/forge"; L="$B/ledger"; HG="$HOME/.house-ops.git"; QG="$HOME/.qpk.git"
 cd "$B"   # 23 Nov 2026: house-ops adds the pathspec "." against its work tree, which git reads from the current folder; run from ledger/ it named only ledger/ (ignored there) and refused every ship request made from that folder
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 # 23 Nov 2026 (separate lanes): SAVE_SCOPE=qia saves only the qia.com source paths, under its own lock, so a qia.com ship never waits on
@@ -42,8 +42,7 @@ mkdir -p "$HG/info" 2>/dev/null && cat > "$HG/info/exclude" <<'EOF'
 /cloudflare-workers/*
 !/cloudflare-workers/heuremen-door/
 !/cloudflare-workers/qia-site/
-# 14 Dec 2026 (the owner): the Play Kit worker (quantumplaykit.com) joins house-ops; its own .gitignore keeps out .bak files, out*/, .wrangler and .dev.vars
-!/cloudflare-workers/quantumplaykit/
+# 14 Dec 2026: the Play Kit moved to its own private repo (indahl-ai/quantum-play-kit, git dir ~/.qpk.git); it is NOT in house-ops.
 # 23 Nov 2026: tools/ holds the off-site backup and log rotation scripts, which were in no repo and not in the backup itself.
 # Scripts only: the ESP toolchains, built packs, caches, logs and backups stay out.
 !/tools/
@@ -55,10 +54,36 @@ mkdir -p "$HG/info" 2>/dev/null && cat > "$HG/info/exclude" <<'EOF'
 /tools/*.bak-*
 EOF
 
+# quantum-play-kit whitelist (14 Dec 2026, his ask: the Play Kit in its own private repo). Rewritten every run like house-ops.
+[ -d "$QG" ] && cat > "$QG/info/exclude" <<'EOF'
+# quantum-play-kit: work tree is ~/forge; only the Play Kit is versioned here (save_source.sh rewrites this file)
+/*
+!/cloudflare-workers/
+/cloudflare-workers/*
+!/cloudflare-workers/quantumplaykit/
+!/playkit/
+/playkit/DECK*
+/playkit/CONTACT_*
+/playkit/ORDERS.jsonl
+/playkit/GREATEST_HITS_PRIVATE.md
+/playkit/greatest_hits_src/
+/playkit/referee/
+/playkit/pixel_shots/
+/playkit/bench_shots/
+/playkit/garage_shots/
+*.bak-*
+.*_key
+*.key
+.dev.vars
+.wrangler/
+.DS_Store
+__pycache__/
+EOF
+
 # once a day: every remote must be a PRIVATE indahl-ai repo, or nothing is pushed
 STAMP="$L/.save_source_private"
 if [ ! -f "$STAMP" ] || [ $(( $(date +%s) - $(stat -f %m "$STAMP") )) -gt 86400 ]; then
-  PV=ok; for r in house-site-source ledger-private calibrations house-ops; do
+  PV=ok; for r in house-site-source ledger-private calibrations house-ops quantum-play-kit; do
     v=$(gh repo view "indahl-ai/$r" --json visibility -q .visibility 2>/dev/null); [ "$v" = PRIVATE ] || { PV="indahl-ai/$r is ${v:-unreadable}, not PRIVATE"; break; }; done
   if [ "$PV" = ok ]; then touch "$STAMP"; else echo "save_source: REFUSED: $PV (nothing committed or pushed)"; exit 1; fi
 fi
@@ -74,10 +99,12 @@ save() {   # save NAME REMOTE BRANCH git-args...   (env PATHS: only these paths,
   if ! "${g[@]}" diff --cached --quiet; then
     n=$("${g[@]}" diff --cached --name-only | wc -l | tr -d ' ')
     if [ "$name" = house-ops ]; then out=$(python3 "$L/source_scan.py" --git-dir "$HG" --work-tree "$B" 2>&1); r=$?
+    elif [ "$name" = quantum-play-kit ]; then out=$(python3 "$L/source_scan.py" --git-dir "$QG" --work-tree "$B" 2>&1); r=$?
     else out=$(python3 "$L/source_scan.py" "$("${g[@]}" rev-parse --show-toplevel)" 2>&1); r=$?; fi
     if [ $r -ne 0 ]; then "${g[@]}" reset -q; echo "$out" | sed "s/^/  /"
       OUT+=("$name: SCAN REFUSED ($(echo "$out" | grep -c '^  HIT') hits, first: $(echo "$out" | grep -m1 '^  HIT' | sed 's/^  HIT //' | cut -c1-140)); nothing committed"); BAD=1; return; fi
-    out=$(gtry "${g[@]}" "${AUTHOR[@]}" commit -q --no-verify -m "$SUBJ" -- "${pa[@]:-.}") || { OUT+=("$name: COMMIT FAILED: $(echo "$out" | grep -v '^\s*$' | head -1 | cut -c1-160)"); BAD=1; return; }
+    if [ ${#pa[@]} -gt 0 ]; then out=$(gtry "${g[@]}" "${AUTHOR[@]}" commit -q --no-verify -m "$SUBJ" -- "${pa[@]}"); else out=$(gtry "${g[@]}" "${AUTHOR[@]}" commit -q --no-verify -m "$SUBJ"); fi   # 14 Dec: a "-- ." pathspec commit dropped staged deletions of now-ignored key files
+    [ $? -eq 0 ] || { OUT+=("$name: COMMIT FAILED: $(echo "$out" | grep -v '^\s*$' | head -1 | cut -c1-160)"); BAD=1; return; }
     OUT+=("$name: committed $n files ($("${g[@]}" log -1 --format=%h))")
   else OUT+=("$name: nothing to commit"); fi
   out=$("${g[@]}" push -q "$remote" "HEAD:$branch" 2>&1); r=$?
@@ -95,6 +122,7 @@ else
   save ledger       backup main -C "$L"
   save calibrations origin lane -C "$B/calibrations"
   save house-ops    origin main --git-dir="$HG" --work-tree="$B"
+  [ -d "$QG" ] && save quantum-play-kit origin main --git-dir="$QG" --work-tree="$B"
 fi
 
 for o in "${OUT[@]}"; do echo "  save_source $o"; done

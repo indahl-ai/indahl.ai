@@ -42,6 +42,8 @@ mkdir -p "$HG/info" 2>/dev/null && cat > "$HG/info/exclude" <<'EOF'
 /cloudflare-workers/*
 !/cloudflare-workers/heuremen-door/
 !/cloudflare-workers/qia-site/
+# 14 Dec 2026 (the owner): the Play Kit worker (quantumplaykit.com) joins house-ops; its own .gitignore keeps out .bak files, out*/, .wrangler and .dev.vars
+!/cloudflare-workers/quantumplaykit/
 # 23 Nov 2026: tools/ holds the off-site backup and log rotation scripts, which were in no repo and not in the backup itself.
 # Scripts only: the ESP toolchains, built packs, caches, logs and backups stay out.
 !/tools/

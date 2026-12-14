@@ -10,16 +10,16 @@ This kit recomputes the LETHE headline number and its outcome label with the des
 python3 run.py --check
 ```
 
-Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `04a81f8304d4caac80aa21cdb1e3debc919ff71aaf7e31519dc1781196e97862`.
+Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `1dedb72c69da0ea41f24446e09db735f714d5add64bd0c230d5f51de0da0b445`.
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/linkrot/live.json served it at the feed stamp 14 Dec 09:35, read by us at 2026-12-14T09:49:16Z. The feed bytes had sha256 `e44496f922c4de2694faacb3efb8f728d39b6c31f0bb67ac722b0f8148a39763`.
+The headline as the live feed https://indahl.ai/linkrot/live.json served it at the feed stamp 14 Dec 12:44, read by us at 2026-12-14T12:49:36Z. The feed bytes had sha256 `1a84f78fd2d8c4cbcdefb812c6644d9147b1928c3f06d4187cc4637580a04073`.
 
 - number: 3.6%
 - value: 0.036
 - interval: 0.0286 to 0.0451
-- outcome: CANNOT_TELL
+- outcome: CONSISTENT
 
 The live page can move inside the interval between releases. Each move outside it, or a change of label, gets a new row in the indahl.ai ledger, and a release is refused until this kit reproduces the number that row covers. The headline fields are the ones the ledger reads (`kit.json`, headline).
 
@@ -39,7 +39,7 @@ As the LETHE data pack lists them. Credit each source when using its values.
 | File | Bytes | sha256 |
 |---|---|---|
 | data/links.json | 712,317 | `6d934d1d08c894753f14c398cd6aee587a5ef6887c512a485cd796778bd051e1` |
-| summary_linkrot.json | 14,080 | `e44496f922c4de2694faacb3efb8f728d39b6c31f0bb67ac722b0f8148a39763` |
+| summary_linkrot.json | 13,707 | `1a84f78fd2d8c4cbcdefb812c6644d9147b1928c3f06d4187cc4637580a04073` |
 
 ## Code
 

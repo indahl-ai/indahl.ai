@@ -36,8 +36,15 @@ for b in iter(lambda:f.read(1<<20),b''): h.update(b)
 print(h.hexdigest())" "$K" bk_$D.tar.gz.enc > bk_$D.tar.gz.enc.hmac
 echo "offsite: encrypted size $(du -h bk_$D.tar.gz.enc | cut -f1)"
 split -b 1900m bk_$D.tar.gz.enc bk_$D.tar.gz.enc.part
-gh release create backup-$D bk_$D.tar.gz.enc.part* bk_$D.tar.gz.enc.hmac --repo indahl-ai/backup-private --title "Encrypted backup $D" --notes "AES-256, key held offline. Parts: cat bk_$D.tar.gz.enc.part* > bk_$D.tar.gz.enc" >/dev/null
+# 13 Dec 2026: one 1.9 GB part hit "HTTP 408 upload body timed out" and the all-at-once create sank the whole backup (it was 7 days old
+# by then). Now: create the release with the small HMAC file, then upload each part on its own, up to 4 tries with a growing wait.
+gh release create backup-$D bk_$D.tar.gz.enc.hmac --repo indahl-ai/backup-private --title "Encrypted backup $D" --notes "AES-256, key held offline. Parts: cat bk_$D.tar.gz.enc.part* > bk_$D.tar.gz.enc" >/dev/null
+for prt in bk_$D.tar.gz.enc.part*; do
+  ok=0; for try in 1 2 3 4; do gh release upload backup-$D "$prt" --clobber --repo indahl-ai/backup-private >/dev/null 2>&1 && { ok=1; break; }; echo "offsite: $prt try $try failed, retrying" >&2; sleep $((try * 60)); done
+  [ $ok = 1 ] || echo "offsite: $prt failed after 4 tries" >&2
+done
 # keep the newest 4 releases
 [ "$(gh release view backup-$D --repo indahl-ai/backup-private --json assets --jq '.assets|length')" -eq "$(ls bk_$D.tar.gz.enc.part* bk_$D.tar.gz.enc.hmac | wc -l | tr -d ' ')" ] || { echo "offsite: backup-$D incomplete on GitHub; older releases kept" >&2; exit 1; }   # review #4: never prune after a partial upload
 gh release list --repo indahl-ai/backup-private --limit 20 --json tagName --jq '.[].tagName' | tail -n +5 | while read t; do gh release delete "$t" --repo indahl-ai/backup-private --cleanup-tag -y >/dev/null; done
+python3 -c "[...]"   # 13 Dec: the alert cached the old date for 6 h after a good upload
 echo "offsite: backup-$D uploaded"

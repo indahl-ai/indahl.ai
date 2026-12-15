@@ -64,3 +64,23 @@ packs: P
 - P8: n/a: no page copy edited by hand
 - P9: holds: plain sentences, no semicolons
 - P10: holds: no new lead chosen
+
+## 2026-12-15 07:10 PETROL window rolled to November 2026 by the desk rider (ledger row petrol.part1.all)
+packs: P
+- I: holds: sealed plan unchanged (plan_sha256 8b2605ce matches the seal, gates_all_passed true in summary_petrol.json updated 2026-12-15T05:49:45Z), widths and baselines untouched
+- II: holds: every member and month stays its own row, 550 rows = 22 members x 25 months (Nov 2024 to Nov 2026), no netting
+- III: holds: ABOVE and BELOW kept separate, counts read per outcome
+- V: n/a: no new ruler, the same zero-width published-against-published rule
+- VI: holds: four outcomes kept. November 2026 is 22 CANNOT_TELL (no production figure printed yet for that month)
+- R: holds: read from summary_petrol.json after the 05:49Z rider run: 54 ABOVE, 188 BELOW, 94 CONSISTENT, 214 CANNOT_TELL (was 50, 182, 93, 203 over 528 rows). Arithmetic: 203 + 22 new November rows - 11 = 214 CANNOT_TELL, and the 11 went to ABOVE +4, BELOW +6, CONSISTENT +1. Read as later source prints filling 11 earlier CANNOT_TELL rows. CANNOT TELL which months: the previous summary was not kept, so the per-month change can't be shown
+- X: fixed: the earlier count went stale because the window grows each month and this row pins a fixed count. Cause and the lasting fix go to the owner (keep a dated copy of each summary so a revision can be audited, and decide whether this row should track the rolling window)
+- P1: n/a: no quotation of any source
+- P2: n/a: no new figure source, every number is read from summary_petrol.json
+- P3: n/a: no setting labels touched
+- P4: holds: no cause named for the revisions, only that 11 rows moved out of CANNOT_TELL
+- P5: n/a: zero-width published-against-published rule, no interval method applies
+- P6: holds: the claim says only the new window and counts
+- P7: holds: ledger row edited first, surfaces none
+- P8: n/a: no page copy edited by hand
+- P9: holds: plain sentences, no semicolons
+- P10: holds: no new lead chosen

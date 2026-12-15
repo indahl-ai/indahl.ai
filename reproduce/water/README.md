@@ -10,14 +10,14 @@ This kit recomputes the WATER headline number and its outcome label with the des
 python3 run.py --check
 ```
 
-Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `9fa82deee3bf63d3989a180ae7ff29fed0d2d341b59a49bcbe5a37f4640537cf`.
+Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `88bbef9f3cdf7399c3db763141dfa04e89679ad4414f9f9e886241c123f8413c`.
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/water/live.json served it at the feed stamp 2026-11-22 10:11, read by us at 2026-11-22T16:02:45Z. The feed bytes had sha256 `d4328ab6f1fa300eabfbba7230103234cf4aa16ef3f518ad120f31494cdb58a8`.
+The headline as the live feed https://indahl.ai/water/live.json served it at the feed stamp 2026-12-15 12:22, read by us at 2026-12-15T13:48:59Z. The feed bytes had sha256 `a41ee8684fc873078115ac5c492d889501a8bf3c940587ce99ec0aabeb715faa`.
 
-- number: 42 of 83
-- value: 0.51
+- number: 42 of 84
+- value: 0.5
 - interval: 0.299 to 0.701
 - outcome: BELOW
 
@@ -40,8 +40,8 @@ As the WATER data pack lists them. Credit each source when using its values.
 
 | File | Bytes | sha256 |
 |---|---|---|
-| data/water.json | 5,292,832 | `a62a8000782249438c1dbfab6ce4239bfe5a92107d5b85c021ca671135240a02` |
-| summary_water.json | 228,772 | `669bdd5803bea68211adf76e663d404f7ee49c9c844129a9463f5562fd6c3be7` |
+| data/water.json | 5,295,617 | `c672881d9cfb51695cec28a289a0ec6f925aaff3114ffddbf472958bb20a7865` |
+| summary_water.json | 228,940 | `abc5bc7dd71363260d11d6fb59cdfb960c421162d635ca48f9e991621097f644` |
 
 ## Code
 

@@ -42,7 +42,15 @@ def pct(xs, q):
     s = sorted(xs); i = (len(s) - 1) * q; lo = math.floor(i); hi = math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo)
 
 # ---------------- 1. stated side: 24-Month Study reports ----------------
-reports = W.catalog(refresh=not OFF)
+# 15 Dec 2026: one failed catalog fetch at USBR (RISE) killed the whole tick, and the rider runs about every 6 h, so the live feed sat
+# 12.9 h stale. The catalog only changes when a new monthly study appears, so a failed refresh now falls back to the cached catalog,
+# names the source in stale_sources, and the tick goes on (the per-report files are cached too).
+CATALOG_STALE = None
+try:
+    reports = W.catalog(refresh=not OFF)
+except RuntimeError as _e:
+    print('water: catalog refresh failed, using the cached catalog: %s' % str(_e)[:160])
+    reports = W.catalog(refresh=False); CATALOG_STALE = 'usbr_rise_catalog'
 reports = [r for r in reports if r.get('parsed')]
 for r in reports:
     f = os.path.join('data/raw/24ms', r['file'])
@@ -479,7 +487,7 @@ def notable():
 head = {key: dict(band=next(c['band'] for c in cells if c['res'] == key and c['lead'] == 6), mp=next(c['mp'] for c in cells if c['res'] == key and c['lead'] == 6)) for key in ('mead', 'powell')}
 with open('data/water_history.jsonl', 'a') as hf:   # one line per run, so later readings can be traced
     hf.write(json.dumps(dict(run=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(NOW)), plan_sha256=hashlib.sha256(open('PLAN.md', 'rb').read()).hexdigest()[:16], lead6={k: dict(band=[v['band']['inside'], v['band']['n'], v['band']['outcome']], mp=[v['mp']['above'], v['mp']['n'], v['mp']['outcome']]) for k, v in head.items()}, mead_ft=(live.get('mead') or {}).get('daily_ft'), powell_ft=(live.get('powell') or {}).get('daily_ft'), measured_last=cov['measured_last'])) + '\n')
-summary = dict(updated=time.strftime('%Y-%m-%d %H:%M', time.gmtime(NOW)),stale_sources=STALE + (['offline run'] if OFF else []), plan_sha256=hashlib.sha256(open('PLAN.md', 'rb').read()).hexdigest(), known_good=kg, gate='passed' if GATE else 'FAILED',
+summary = dict(updated=time.strftime('%Y-%m-%d %H:%M', time.gmtime(NOW)),stale_sources=STALE + (['offline run'] if OFF else []) + ([CATALOG_STALE] if CATALOG_STALE else []), plan_sha256=hashlib.sha256(open('PLAN.md', 'rb').read()).hexdigest(), known_good=kg, gate='passed' if GATE else 'FAILED',
                coverage=cov, headline_lead6=head, cells=cells, flagged=dict(cells=len(cells) * 2, flagged=flags, groups=flagged, note='Neighbouring cells share reports and target months, so these are not separate results.'),
                band_sentence_months=dict(note='Added after the data: band cells restricted to the issue months whose Probable Minimum and Probable Maximum reports both print the 80 percent sentence.', months=sorted(SENT), cells=sent_cells),
                misread_by_era=era_rate, measured_cross_checks=xc,

@@ -1,2 +1,2 @@
 path,label,outcome,n,of,share,lo,hi,share_lo,share_hi,reason,organizations,awaiting
-/comparison,comparison,CANNOT_TELL,9,105,0.0857,0.0457,0.1549,0.0457,0.1549,STRADDLES_EDGE,6,2
+/comparison,comparison,CANNOT_TELL,8,104,0.0769,0.0395,0.1445,0.0395,0.1445,STRADDLES_EDGE,5,1

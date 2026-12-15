@@ -1,17 +1,17 @@
 {
  "feed": "https://indahl.ai/water/live.json",
- "feed_sha256": "d4328ab6f1fa300eabfbba7230103234cf4aa16ef3f518ad120f31494cdb58a8",
+ "feed_sha256": "a41ee8684fc873078115ac5c492d889501a8bf3c940587ce99ec0aabeb715faa",
  "headline": {
   "desk": "WATER",
-  "display": "42 of 83",
+  "display": "42 of 84",
   "hi": 0.701,
   "keys": [],
   "lo": 0.299,
   "n": 42,
-  "of": 83,
+  "of": 84,
   "outcome": "BELOW",
-  "value": 0.51
+  "value": 0.5
  },
- "read_at": "2026-11-22T16:02:45Z",
- "stamp": "2026-11-22 10:11"
+ "read_at": "2026-12-15T13:48:59Z",
+ "stamp": "2026-12-15 12:22"
 }

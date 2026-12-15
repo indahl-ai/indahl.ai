@@ -40,7 +40,7 @@ reproduce_kits.py is the code that makes the kits and the release gate that reru
 | [TORNADO](tornado/) | fetch and verify | `81fe3c588bfc98918871070d6b762f3b513b5dc6b840b6ef1b186d73a7b34383` |
 | [TRIALS](trials/) | included | `c0198e3bcf6f733e76fda3767f5eb6d23187cc889a1194cc25803da53363736b` |
 | [VOIGHT-KAMPFF](voightkampff/) | fetch and verify | `a20e3cd5ca0283b8f9547c4a1c49066dde6fd855d5c9c7f3c24bb38f3c0e84db` |
-| [WATER](water/) | included | `9fa82deee3bf63d3989a180ae7ff29fed0d2d341b59a49bcbe5a37f4640537cf` |
+| [WATER](water/) | included | `88bbef9f3cdf7399c3db763141dfa04e89679ad4414f9f9e886241c123f8413c` |
 | [WEIGHTS](weights/) | fetch and verify | `bdce6e899a3da067e02c2e04eb54cf694c04b3982f864df23a413e306f551fbc` |
 | [ZEUS](zeus/) | included | `a5bdac732f9a5db530dfe954c0db51980b8b3980c652506c8e2284bc585399f6` |
 

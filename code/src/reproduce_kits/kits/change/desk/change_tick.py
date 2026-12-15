@@ -21,7 +21,7 @@ try: fcntl.flock(_l, fcntl.LOCK_EX | fcntl.LOCK_NB)
 except OSError: print('change: another run holds the lock'); sys.exit(0)
 UA = 'heuremen-change/0.1 (+https://indahl.ai/change)'; W = os.path.expanduser('~/forge/cloudflare-workers/heuremen-door'); SUMMARY_ONLY = bool(os.environ.get('CHANGE_SUMMARY_ONLY'))
 SRC = {'Anthropic': 'https://platform.claude.com/docs/en/about-claude/model-deprecations', 'OpenAI': 'https://developers.openai.com/api/docs/deprecations',
-       'Google': 'https://ai.google.dev/gemini-api/docs/deprecations', 'Cloudflare': 'https://developers.cloudflare.com/deprecations/'}
+       'Google': 'https://aistudio.google.com/docs/deprecations', 'Cloudflare': 'https://developers.cloudflare.com/deprecations/'}
 MON = {m: i + 1 for i, m in enumerate(['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'])}
 # 30 Oct (site pass I-1): OpenAI writes Dec 11, 2026 and Nov 30, 2026 with three-letter months and some dates with a non-breaking hyphen. The full names alone dropped those rows, so the three-letter forms and the Unicode hyphens are read too (PLAN.md, Addendum 3).
 MON.update({m[:3]: n for m, n in list(MON.items())}); MON['sept'] = 9
@@ -66,11 +66,16 @@ def parse(vendor, t):
                 else: put(r[1][:160], None, pdate(r[0]))
     elif vendor == 'Google':
         # 2 Nov: Google moved the page to a Markdoc layout ({% table %} blocks with "* cell" lines and "---" row breaks, no HTML tables). Rows are read from those blocks, and the old HTML table reading stays as a fallback.
+        # 15 Dec 2026: Google moved the page to aistudio.google.com (301 from ai.google.dev) and now serves the tables as
+        # HTML-escaped markdown source (&lt;table&gt;...), so the raw page held 0 tables and the pass stopped on 0 of 96.
+        # Unescape first; the HTML table reader then reads them (first cell may be <th>, which TP keeps).
+        import html as _h; t = _h.unescape(t) if '&lt;table' in t else t
         rr = rows_of(t)
         for blk in re.findall(r'\{% table %\}(.*?)\{% /table %\}', t, flags=re.S):
             for chunk in re.split(r'\n\s*---\s*\n', blk):
                 cells = [re.sub(r'\s+', ' ', c.replace('`', '')).strip() for c in re.findall(r'^\s*\* (.*)$', chunk, flags=re.M)]
                 if cells: rr.append(cells)
+        rr = [[c.replace('`', '').strip() for c in r] for r in rr]   # 15 Dec: names now arrive wrapped in backticks
         for r in rr:
             if len(r) >= 3 and r[0] != 'Model' and re.match(r'^[a-z0-9.\-_/]+$', r[0]): put(r[0], None, pdate(r[2]), rel=pdate(r[1]))
     elif vendor == 'Cloudflare':

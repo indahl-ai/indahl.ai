@@ -1,6 +1,6 @@
 {
  "feed": "https://indahl.ai/change/live.json",
- "feed_sha256": "d22fedd31c3b9251e1dffc0c470ecc035d5ea7d41bad55683baa709b15f93aac",
+ "feed_sha256": "651adf0459f04596d826aeb7e7ab8ba8d33aac61bf4b24d7064af34c2f73d0f0",
  "headline": {
   "desk": "CHANGE",
   "display": "10 of 33",
@@ -15,6 +15,6 @@
   "outcome": null,
   "value": 10
  },
- "read_at": "2026-11-22T18:39:50Z",
- "stamp": "22 Nov 18:03"
+ "read_at": "2026-12-15T16:49:22Z",
+ "stamp": "15 Dec 16:48"
 }

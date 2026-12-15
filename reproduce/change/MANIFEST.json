@@ -9,22 +9,22 @@
  "desk": "change",
  "inputs": [
   {
-   "bytes": 116884,
+   "bytes": 122773,
    "gzip_added": true,
-   "modified": "2026-11-22T18:03:25Z",
+   "modified": "2026-12-15T16:48:23Z",
    "path": "data/rows.json",
-   "sha256": "8cbcc478fba52d3484cbbbaa3517690e399398edeb379f1431d509cc77f42ecf",
+   "sha256": "8bd6e4bb455afcba0da862a0d4a8facc2a5faf0be589d990710afa8349221037",
    "stored": "data/rows.json.gz",
-   "stored_sha256": "bb148b87f1e498546d516914908cd8b92fb291d78511621eda23ee3077abb2e9"
+   "stored_sha256": "86780ff22b45337afe3d242cc6de7aab38be770e112543eca9e505c4988746df"
   }
  ],
- "made": "2026-11-22T18:39:50Z",
+ "made": "2026-12-15T16:49:22Z",
  "mode": "fetch",
  "name": "CHANGE",
  "reference": [
   {
    "path": "desk/change_tick.py",
-   "sha256": "c7ebcac4d608a122d29c8b3170f9185a311d6acbf6d9f542e3b5d7cfd355c4d6"
+   "sha256": "199194a8e532423c31972bb54153476e27f081848b64e21e0f25858a85a90438"
   }
  ],
  "sources": [

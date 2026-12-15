@@ -14,7 +14,7 @@ Needs Python 3.9 or later and nothing else. It prints one line of JSON and check
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/change/live.json served it at the feed stamp 22 Nov 18:03, read by us at 2026-11-22T18:39:50Z. The feed bytes had sha256 `d22fedd31c3b9251e1dffc0c470ecc035d5ea7d41bad55683baa709b15f93aac`.
+The headline as the live feed https://indahl.ai/change/live.json served it at the feed stamp 15 Dec 16:48, read by us at 2026-12-15T16:49:22Z. The feed bytes had sha256 `651adf0459f04596d826aeb7e7ab8ba8d33aac61bf4b24d7064af34c2f73d0f0`.
 
 - number: 10 of 33
 - value: 10
@@ -34,7 +34,7 @@ The input files are what the desk kept from its reads of the sources, with the t
 
 | File | Bytes | sha256 |
 |---|---|---|
-| data/rows.json | 116,884 | `8cbcc478fba52d3484cbbbaa3517690e399398edeb379f1431d509cc77f42ecf` |
+| data/rows.json | 122,773 | `8bd6e4bb455afcba0da862a0d4a8facc2a5faf0be589d990710afa8349221037` |
 
 ## Code
 

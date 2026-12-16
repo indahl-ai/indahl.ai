@@ -199,12 +199,12 @@ def main():
         p = (cal.get('processors') or {}).get(PROC)
         if not p or not p.get('job_id'): fail('/qia/cal.json has no newest job for %s' % PROC)
         else: jget('/qia/cal/%s.json' % p['job_id'])
-    # 24 Nov 2026 (owner): "Check a qubit live" is its own page, /check-a-qubit, opened from the overview button; it must answer and carry the form.
+    # 16 Dec 2026 (the owner): Check a qubit is retired on both sites. Guard the other way: nothing may still offer it.
     _st, _ct, _bd = get('/check-a-qubit')
-    if _st == 200 and b'id="qubit-form"' in _bd and b'/qubit.js' in _bd: ok('quantumidleaudit.com/check-a-qubit page carries the qubit form')
-    else: fail('quantumidleaudit.com/check-a-qubit answered %s or lacks the qubit form (the overview button points here)' % _st)
+    if _st == 200 and b'id="qubit-form"' in _bd: fail('quantumidleaudit.com/check-a-qubit still carries the retired qubit form')
+    else: ok('quantumidleaudit.com/check-a-qubit is retired (moves on to /services)')
     _st, _ct, _bd = get('/')
-    if _st == 200 and b'href="/check-a-qubit"' not in _bd: fail('the QIA overview no longer links /check-a-qubit')
+    if b'Check a qubit' in _bd: fail('the QIA overview still offers Check a qubit, which is retired')
     # 29 Nov 2026 (owner: the check endpoint is part of the demo): /check-api is an overview button; its keyless replay must queue a job.
     if _st == 200 and b'href="/check-api"' not in _bd: fail('the QIA overview no longer links /check-api')
     # 29 Nov 2026: Google showed no logo for the site (only a cream-on-transparent SVG icon). The favicon, PNG logo and its link must stay.

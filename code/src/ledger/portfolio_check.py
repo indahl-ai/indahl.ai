@@ -20,7 +20,13 @@ SKIP = {
 PULLED = {'24296305': 'A Pinned Model Is Not a Stable Tool (pulled, not up to the Heuremen Standard)'}
 UA = {'User-Agent': 'heuremen-portfolio-check'}
 def get(u):
-    return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read().decode()
+    # 16 Dec 2026: one HTTPError (Zenodo rate limit) raised portfolio:missing; retry twice with backoff before failing.
+    import time
+    for i in range(3):
+        try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read().decode()
+        except Exception:
+            if i == 2: raise
+            time.sleep(5 * (i + 1))
 def scan():
     page = get('https://heuremen.com/')
     hits = []

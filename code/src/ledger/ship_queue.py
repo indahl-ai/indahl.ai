@@ -170,6 +170,28 @@ def ring_line(rc, n, label):
     return 'SHIP QUEUE: ship exit 0 for %s' % req
 
 
+LEGAL_PAGES = ('contact.html', 'privacy.html', 'terms.html', 'agree.html')   # built by the indahl.ai ship; quantumidleaudit.com/inquiry COPIES them (calibrations/site/console/build.py _cut_form)
+LEGAL_HASH = L + '/.legal_pages_hash'
+
+
+def qia_follow():
+    """16 Dec 2026 (cause sweep): after an indahl.ai ship that changed the built legal pages, ship the QIA site too, so its copy never lags
+    (the old privacy version history stayed live on quantumidleaudit.com/inquiry for hours). The first run only records the hash. Non-fatal;
+    the hash is stored only after a good QIA ship, so a refused or failed one is retried after the next indahl.ai ship. ledger/copy_gate.py is the hourly check."""
+    try:
+        import hashlib
+        h = hashlib.sha256(b''.join(open(os.path.join(B, 'indahl-ai', f), 'rb').read() for f in LEGAL_PAGES)).hexdigest()
+        old = open(LEGAL_HASH).read().strip() if os.path.exists(LEGAL_HASH) else None
+        if old is None: open(LEGAL_HASH, 'w').write(h); return
+        if old == h: return
+        print('%s ship_queue: legal pages changed, shipping the QIA copy' % ts(), flush=True)
+        r = subprocess.run(['bash', L + '/ship_qia.sh', 'QIA follows indahl.ai legal pages (automatic, ship_queue)'], cwd=B, stdout=open(L + '/ship_queue_runner.log', 'a'),
+                           stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, timeout=1800)
+        if r.returncode == 0: open(LEGAL_HASH, 'w').write(h)
+        else: log('RING: QIA FOLLOW SHIP FAILED (rc %s) after an indahl.ai legal-page change; run ledger/ship_qia.sh by hand' % r.returncode)
+    except Exception as e: print('%s ship_queue: qia_follow failed: %s' % (ts(), type(e).__name__), flush=True)
+
+
 def run():
     try: os.setsid()   # outlive the caller's session (a tick rider's process group)
     except OSError: pass
@@ -195,6 +217,7 @@ def run():
                 finish({r['id'] for r in reqs}, rc, label); auto_status(reqs, rc)
                 open(LASTAT, 'w').write(str(time.time()))
                 log(ring_line(rc, len(reqs), label))
+                if rc == 0: qia_follow()
                 # 26 Nov 2026: ship.sh writes stamps, releases, builds and desk packs AFTER its own save_source step, so they sat
                 # uncommitted until the next ship and tripped the 2 h source alert on every quiet afternoon. Save them now. Non-fatal.
                 try:

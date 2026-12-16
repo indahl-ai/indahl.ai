@@ -193,7 +193,7 @@
    "interval": "99 % bootstrap over qubits",
    "cost": "no QPU time to apply; about 11 s to measure a table",
    "status": "Demonstrated on hardware, 31 Oct and 17 Nov 2026",
-   "source": "the_show/runs/2026-10-31-keystone/; paper 2 (preprint): Zenodo 10.5281/zenodo.23843468",
+   "source": "the_show/runs/2026-10-31-keystone/; paper 2 (preprint): Zenodo 10.5281/zenodo.24879355",
    "client": "Entanglement quality lost on untouched qubit pairs over 8 readouts, without / with a table measured before the job (17 Nov 2026): kingston -14.8 / -0.4 points; fez -5.2 / -0.1; marrakesh -2.7 / +0.0 (99 % intervals in the source)."
   },
   {

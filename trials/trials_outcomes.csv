@@ -179,5 +179,5 @@ path,label,outcome,n,of,share,lo,hi,posted,no_results,in_review,share_no_results
 /by_year/2023,2023,ABOVE,3423,,0.2378,0.2238,0.2524,2609,814,0,0.2378,,,,,,,,
 /by_year/2024,2024,ABOVE,3291,,0.2914,0.2761,0.3072,2332,959,0,0.2914,,,,,,,,
 /by_year/2025,2025,ABOVE,1917,,0.3949,0.3732,0.417,1160,757,0,0.3949,,,,,,,,
-/cancelled/tests/Stopped records with no reason given,Stopped records with no reason given,CONSISTENT,25,1683,0.0149,0.0101,0.0218,,,,,,,,,,0.0101,0.0218,24
-/cancelled/tests/Withdrawn records that list participants enrolled,Withdrawn records that list participants enrolled,CONSISTENT,0,1100,0.0,0.0,0.0035,,,,,,,,,,0.0,0.0035,
+/cancelled/tests/Stopped records with no reason given,Stopped records with no reason given,CONSISTENT,25,1681,0.0149,0.0101,0.0219,,,,,,,,,,0.0101,0.0219,24
+/cancelled/tests/Withdrawn records that list participants enrolled,Withdrawn records that list participants enrolled,CONSISTENT,0,1098,0.0,0.0,0.0035,,,,,,,,,,0.0,0.0035,

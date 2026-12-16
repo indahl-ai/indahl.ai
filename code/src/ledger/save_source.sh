@@ -122,7 +122,9 @@ else
   save ledger       backup main -C "$L"
   save calibrations origin lane -C "$B/calibrations"
   save house-ops    origin main --git-dir="$HG" --work-tree="$B"
-  [ -d "$QG" ] && save quantum-play-kit origin main --git-dir="$QG" --work-tree="$B"
+  # 15 Dec 2026: PUSH ONLY for the Play Kit. Committing here swept Jack's half-built work (the NaN split's next_path.json) into HEAD,
+  # and the hourly site smoke tests HEAD against live, so it went red on a stop that was not deployed. Jack's ship.sh commits on green.
+  if [ -d "$QG" ]; then out=$(gtry git --git-dir="$QG" --work-tree="$B" push -q origin main 2>&1) && OUT+=("quantum-play-kit: push only, commits come from ship.sh") || { OUT+=("quantum-play-kit: push failed: $(echo "$out" | head -1)"); BAD=1; }; fi
 fi
 
 for o in "${OUT[@]}"; do echo "  save_source $o"; done

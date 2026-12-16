@@ -1,7 +1,7 @@
 path,label,outcome,n,of,share,lo,hi,rows,inside,above,below,cannot_tell,not_yet,reason,share_beyond_1_sigma,shift_rows,time_rows,time_inside_3_sigma
-/cells[0],cells[0],BELOW,,,0.9714,0.9541,0.9823,6713,544,9,7,243,5910,,0.13,560,383,376
-/cells[1],cells[1],CANNOT_TELL,,,0.996,0.9775,0.9993,309,247,0,1,60,1,STRADDLES_EDGE,0.04,248,154,152
-/cells[2],cells[2],CANNOT_TELL,,,0.9917,0.9543,0.9985,140,119,1,0,11,9,STRADDLES_EDGE,0.067,120,107,105
+/cells[0],cells[0],BELOW,,,0.9714,0.9541,0.9823,6718,544,9,7,243,5915,,0.13,560,383,376
+/cells[1],cells[1],CANNOT_TELL,,,0.996,0.9775,0.9993,313,247,0,1,60,5,STRADDLES_EDGE,0.04,248,154,152
+/cells[2],cells[2],CANNOT_TELL,,,0.9917,0.9543,0.9985,141,119,1,0,11,10,STRADDLES_EDGE,0.067,120,107,105
 /cells[3],cells[3],BELOW,,,0.9275,0.8819,0.9563,6272,179,8,6,172,5907,,0.285,193,122,119
 /august_2026,august_2026,CANNOT_TELL,,,1.0,0.7847,1.0,21,14,0,0,7,0,STRADDLES_EDGE,0.286,14,4,4
 /dependence/cells[0]/without,without,CANNOT_TELL,,,,0.9775,0.9974,,384,,,,,STRADDLES_EDGE,,,,

@@ -14,7 +14,7 @@ Needs Python 3.9 or later and nothing else. It prints one line of JSON and check
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/linkrot/live.json served it at the feed stamp 14 Dec 12:44, read by us at 2026-12-14T12:49:36Z. The feed bytes had sha256 `1a84f78fd2d8c4cbcdefb812c6644d9147b1928c3f06d4187cc4637580a04073`.
+The headline as the live feed https://indahl.ai/linkrot/live.json served it at the feed stamp 16 Dec 22:10, read by us at 2026-12-16T22:21:59Z. The feed bytes had sha256 `745601f3c62eb0c393d167d24ce97553396112054f42d844d1c9b5095a2ba0fb`.
 
 - number: 3.6%
 - value: 0.036
@@ -39,7 +39,7 @@ As the LETHE data pack lists them. Credit each source when using its values.
 | File | Bytes | sha256 |
 |---|---|---|
 | data/links.json | 712,317 | `6d934d1d08c894753f14c398cd6aee587a5ef6887c512a485cd796778bd051e1` |
-| summary_linkrot.json | 13,707 | `1a84f78fd2d8c4cbcdefb812c6644d9147b1928c3f06d4187cc4637580a04073` |
+| summary_linkrot.json | 13,707 | `745601f3c62eb0c393d167d24ce97553396112054f42d844d1c9b5095a2ba0fb` |
 
 ## Code
 

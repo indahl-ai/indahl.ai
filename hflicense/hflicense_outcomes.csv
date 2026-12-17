@@ -1,5 +1,5 @@
 path,label,outcome,n,of,share,lo,hi,share_lo,share_hi,reason,awaiting,no_file
-/comparison/Models,Models,CONSISTENT,0,124,0.0,0.0,0.03,0.0,0.03,,0,
-/comparison/Datasets,Datasets,CANNOT_TELL,0,43,0.0,0.0,0.082,0.0,0.082,STRADDLES_EDGE,0,
-/stated_without_file/Models,Models,,,,0.7287,0.6942,0.7608,0.6942,0.7608,,,497
-/stated_without_file/Datasets,Datasets,,,,0.8779,0.8496,0.9014,0.8496,0.9014,,,539
+/comparison/Models,Models,CONSISTENT,0,125,0.0,0.0,0.0298,0.0,0.0298,,0,
+/comparison/Datasets,Datasets,CANNOT_TELL,0,44,0.0,0.0,0.0803,0.0,0.0803,STRADDLES_EDGE,0,
+/stated_without_file/Models,Models,,,,0.7289,0.6944,0.7608,0.6944,0.7608,,,500
+/stated_without_file/Datasets,Datasets,,,,0.8762,0.848,0.8998,0.848,0.8998,,,545

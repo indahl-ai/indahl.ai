@@ -61,7 +61,8 @@ def pages():
 # Pages that are made of other people's words (study pages, study lists, the lookup) quote papers' own terms inside our sentences
 # ("the paper prints Run C labelled as..."; a table head "fitted centre"; a title "Portfolio optimisation"). We never change a quote, so
 # those pages are not gated; every other page is ours and is.
-QUOTED = re.compile(r'/(study|studies|lookup)/|^indahl\.ai/(sagar|qia/list|iris/list|hermes/list|list)(\.html)?$|/list(\.html)?$')
+# 17 Dec 2026: the By topic pages carry the same verbatim study titles and quoted basis lines as The List, so they are data-built pages too.
+QUOTED = re.compile(r'/(study|studies|lookup)/|^indahl\.ai/(sagar|qia/list(/topics(/[a-j][0-9])?)?|iris/list|hermes/list|list)(\.html)?$|/list(\.html)?$')
 hits = []
 for url, h in pages():
     if QUOTED.search(url): continue

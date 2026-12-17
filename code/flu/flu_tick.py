@@ -255,6 +255,10 @@ def _sens():
         for L in ('95', '50'):
             key = 'o%s_final' % L; sc = [r for r in rows if r[key] in (K.CONSISTENT, K.ABOVE, K.BELOW)]
             lo, hi = boot_ratio(per_week(sc, lambda r: r[key] == K.CONSISTENT), per_week(sc, lambda r: 1.0), Mb)
+            # 16 Dec 2026: boot_ratio returns (None, None) when fewer than 100 replicates have a nonzero denominator. That crashed the whole
+            # desk (round(None)) for 3 runs. Under the Standard 6.4 step 1 this cell is CANNOT_TELL / NO_INTERVAL_FORMABLE, printed, never a crash.
+            if lo is None or hi is None:
+                out.append(dict(block_weeks=bl, level=L, lo=None, hi=None, outcome=K.CANNOT_TELL, reason=K.NO_INTERVAL_FORMABLE, scored_rows=len(sc))); continue
             _o, _r = cov_outcome(lo, hi, LEVELS[L][2], len(sc), len({r['week'] for r in sc})) if GATE else (K.CANNOT_TELL, K.NO_INTERVAL_FORMABLE)
             out.append(dict(block_weeks=bl, level=L, lo=round(lo, 4), hi=round(hi, 4), outcome=_o, reason=_r))
     return out
@@ -262,7 +266,7 @@ sensitivity = _sens()
 _nus = [r for r in rows if r['loc'] != 'US' and 'wis_ens_final' in r]
 wis_no_us = dict(rows=len(_nus), ratio=round(sum(r['wis_ens_final'] for r in _nus) / sum(r['wis_base_final'] for r in _nus), 4) if _nus else None)
 if _nus:
-    lo_, hi_ = boot_ratio(per_week(_nus, lambda r: r['wis_ens_final']), per_week(_nus, lambda r: r['wis_base_final']), M); wis_no_us.update(lo=round(lo_, 4), hi=round(hi_, 4))
+    lo_, hi_ = boot_ratio(per_week(_nus, lambda r: r['wis_ens_final']), per_week(_nus, lambda r: r['wis_base_final']), M); wis_no_us.update(lo=None if lo_ is None else round(lo_, 4), hi=None if hi_ is None else round(hi_, 4), **({} if lo_ is not None else dict(outcome=K.CANNOT_TELL, reason=K.NO_INTERVAL_FORMABLE)))   # 16 Dec 2026: None crashed the desk
 _us = [r for r in rows if r['loc'] == 'US' and 'wis_ens_final' in r]; _all = [r for r in rows if 'wis_ens_final' in r]
 wis_no_us['us_share_of_ensemble_total'] = round(sum(r['wis_ens_final'] for r in _us) / sum(r['wis_ens_final'] for r in _all), 4) if _all else None
 wis_by_loc = []

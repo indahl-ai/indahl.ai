@@ -342,13 +342,6 @@
 "name": "ibm_fez",
 "url": "/e/backend/ibm-fez"
 },
-"backend/ibm-guadalupe": {
-"feed": false,
-"kind": "backend",
-"kword": "quantum backend",
-"name": "ibm_guadalupe",
-"url": "/e/backend/ibm-guadalupe"
-},
 "backend/ibm-hanoi": {
 "feed": false,
 "kind": "backend",
@@ -488,13 +481,6 @@
 "kword": "quantum backend",
 "name": "ibm_strasbourg",
 "url": "/e/backend/ibm-strasbourg"
-},
-"backend/ibm-tokyo": {
-"feed": false,
-"kind": "backend",
-"kword": "quantum backend",
-"name": "ibm_tokyo",
-"url": "/e/backend/ibm-tokyo"
 },
 "backend/ibm-torino": {
 "feed": false,

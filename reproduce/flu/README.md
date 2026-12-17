@@ -10,16 +10,15 @@ This kit recomputes the FLU headline number and its outcome label with the deskâ
 python3 run.py --check
 ```
 
-Needs Python 3.9 or later with numpy (PyPI). It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `70f134448e6c3f2a7285cfaf31417c87974d33c7ed61d39d0c0736a8baf3e013`.
+Needs Python 3.9 or later with numpy (PyPI). It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `56ba9cbbf6586765f0d5376a7043951e75db1b88810e338137ba38b637d19fc3`.
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/flu/live.json served it at the feed stamp 2026-11-22T12:17:24Z, read by us at 2026-11-22T15:55:27Z. The feed bytes had sha256 `b3b905bac0578269167a7e6c893d74990c4f0855f1a5f2d6757f27b7d032772e`.
+The headline as the live feed https://indahl.ai/flu/live.json served it at the feed stamp 2026-12-17T05:51:48Z, read by us at 2026-12-17T06:48:50Z. The feed bytes had sha256 `11e4cd7026cbde831d1e04386a361b9b32171394dff8b70d45c9dc799bb14951`.
 
-- number: 88.8%
-- value: 0.8877
-- interval: 0.8171 to 0.9449
-- outcome: BELOW
+- number: cannot tell
+- value: null
+- outcome: CANNOT_TELL
 
 The live page can move inside the interval between releases. Each move outside it, or a change of label, gets a new row in the indahl.ai ledger, and a release is refused until this kit reproduces the number that row covers. The headline fields are the ones the ledger reads (`kit.json`, headline).
 
@@ -37,7 +36,7 @@ As the FLU data pack lists them. Credit each source when using its values.
 
 | File | Bytes | sha256 |
 |---|---|---|
-| data/flu_live.json | 156,387 | `e2f4158138c1d20f30a171b01a37ab22873a4b921a96afa30ffe55e3d7d66f0f` |
+| data/flu_live.json | 161,957 | `11e4cd7026cbde831d1e04386a361b9b32171394dff8b70d45c9dc799bb14951` |
 | data/raw/hub/model-output/FluSight-ensemble/2023-10-14-FluSight-ensemble.csv | 524,323 | `0495532d8fc3885fb64b62f541a35cc1aa851a6869f82480645a8c58831293bc` |
 | data/raw/hub/model-output/FluSight-ensemble/2023-10-21-FluSight-ensemble.csv | 531,866 | `047c6086ce9ed1bb864c05caf640fb028afa8e22c3151210b43e5f664988e23a` |
 | data/raw/hub/model-output/FluSight-ensemble/2023-10-28-FluSight-ensemble.csv | 524,028 | `9b6e7391ca116c160e0efa34a07cda890dfb5a2bce060f092dbf1f0f30f42071` |
@@ -130,8 +129,11 @@ As the FLU data pack lists them. Credit each source when using its values.
 | data/raw/hub/model-output/FluSight-ensemble/2026-11-07-FluSight-ensemble.csv | 1,114,677 | `f22dba7ebcad2a0e697d4d0af14efabef1ba5da4ba0e1a0110f9bdb63659a03a` |
 | data/raw/hub/model-output/FluSight-ensemble/2026-11-14-FluSight-ensemble.csv | 1,107,431 | `491948abe563bb2599b8efb3635a1477194c01c82060914734b186efb9a58ab0` |
 | data/raw/hub/model-output/FluSight-ensemble/2026-11-21-FluSight-ensemble.csv | 1,115,959 | `a7b1658f09d297aee26a9cfc454bbc54278696353de67ebd0ca824adee37b6d2` |
-| data/raw/hub/target-data/time-series.csv | 98,788,907 | `3dc540aabbdf3e30351ac077843e8483481da5060d135b3022eb3cb4d8803e20` |
-| data/raw/hub/target-data/target-hospital-admissions.csv | 621,281 | `bd51bd4121ad0cbbfc5027891b3d03616d2c50e25ee318f6e5d79fc9738a4dcc` |
+| data/raw/hub/model-output/FluSight-ensemble/2026-11-28-FluSight-ensemble.csv | 1,010,762 | `7e23fca720a68d70a0834a7102838cb02718ea8f6561d9849e33471361c9e7db` |
+| data/raw/hub/model-output/FluSight-ensemble/2026-12-05-FluSight-ensemble.csv | 1,009,762 | `634d89da904cf400c4198dadb2dcf5eb6002bc90731ca53145cc8c7a638047fa` |
+| data/raw/hub/model-output/FluSight-ensemble/2026-12-12-FluSight-ensemble.csv | 1,000,236 | `cd9a1fe141e411863fd74933252128326bb56962de64d860cf6895e06345e877` |
+| data/raw/hub/target-data/time-series.csv | 102,819,962 | `11e930963f304b3d466e36b07c8d8e0426fb25ae288aa04c9b03a0d73308b6f7` |
+| data/raw/hub/target-data/target-hospital-admissions.csv | 631,521 | `946d37b4090408747f833ff5de470daac2bc93437fbb2799a8cad6519431eb26` |
 | data/raw/hub/auxiliary-data/locations.csv | 3,197 | `80aaa24750044a837e063812a1d0a22339c8b3a92513f71a23dac613eaaa29e0` |
 | data/known_good_rows.json | 453 | `53ba7dd6abbd3ad748961363591cf8efb63ab2eeceb02c670204a73a948d0f00` |
 | PLAN.md | 10,016 | `b68f3fa1fe96eb0a7ad870c01038153467a83fdf9a4ca0c327fb5b38ac0018c2` |

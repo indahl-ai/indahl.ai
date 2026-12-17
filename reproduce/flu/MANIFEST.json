@@ -3,7 +3,7 @@
   {
    "path": "flu_tick.py",
    "public_copy": "https://github.com/indahl-ai/indahl.ai/blob/main/code/flu/flu_tick.py",
-   "sha256": "a528ea665b6a8faa487d3253b663b2494ee3936028f2b54c67bf2d561c7e16a1"
+   "sha256": "1e42d6059f9c5f7fed30f4186e36b8171fb756069c3a2b5fbba5f65aff8d8a2a"
   },
   {
    "path": "heuremen_kit.py",
@@ -19,13 +19,13 @@
  "desk": "flu",
  "inputs": [
   {
-   "bytes": 156387,
+   "bytes": 161957,
    "gzip_added": true,
-   "modified": "2026-11-22T14:38:54Z",
+   "modified": "2026-12-17T05:51:54Z",
    "path": "data/flu_live.json",
-   "sha256": "e2f4158138c1d20f30a171b01a37ab22873a4b921a96afa30ffe55e3d7d66f0f",
+   "sha256": "11e4cd7026cbde831d1e04386a361b9b32171394dff8b70d45c9dc799bb14951",
    "stored": "data/flu_live.json.gz",
-   "stored_sha256": "299fd89594f2ab943d3f9e286bec433775847e7f898666d312e022b28bdc88ac"
+   "stored_sha256": "f90215746cf0ebbbc1efa247bfd80d662d4c1294033f729adaebe534c97dbc9e"
   },
   {
    "bytes": 524323,
@@ -856,22 +856,49 @@
    "stored_sha256": "b1a6140827271b1af509f16097448b0f9e908d724734e543fe9d9deb49dc1f58"
   },
   {
-   "bytes": 98788907,
+   "bytes": 1010762,
    "gzip_added": true,
-   "modified": "2026-11-19T00:00:54Z",
-   "path": "data/raw/hub/target-data/time-series.csv",
-   "sha256": "3dc540aabbdf3e30351ac077843e8483481da5060d135b3022eb3cb4d8803e20",
-   "stored": "data/raw/hub/target-data/time-series.csv.gz",
-   "stored_sha256": "a80b407640a19fd51c813ebc293ae5e1324981f8a47570229f638f26cbbb65c7"
+   "modified": "2026-11-27T15:52:44Z",
+   "path": "data/raw/hub/model-output/FluSight-ensemble/2026-11-28-FluSight-ensemble.csv",
+   "sha256": "7e23fca720a68d70a0834a7102838cb02718ea8f6561d9849e33471361c9e7db",
+   "stored": "data/raw/hub/model-output/FluSight-ensemble/2026-11-28-FluSight-ensemble.csv.gz",
+   "stored_sha256": "22280ed23f5675a5d99cacc3c43c45ea95c775946e89e2657b4e18a1ef657932"
   },
   {
-   "bytes": 621281,
+   "bytes": 1009762,
    "gzip_added": true,
-   "modified": "2026-11-19T00:00:53Z",
+   "modified": "2026-12-03T13:52:19Z",
+   "path": "data/raw/hub/model-output/FluSight-ensemble/2026-12-05-FluSight-ensemble.csv",
+   "sha256": "634d89da904cf400c4198dadb2dcf5eb6002bc90731ca53145cc8c7a638047fa",
+   "stored": "data/raw/hub/model-output/FluSight-ensemble/2026-12-05-FluSight-ensemble.csv.gz",
+   "stored_sha256": "d0783179e385f264bc0a5fd63f9494e26ce1278f70c334836b5bb6e2a8285cf8"
+  },
+  {
+   "bytes": 1000236,
+   "gzip_added": true,
+   "modified": "2026-12-10T11:52:20Z",
+   "path": "data/raw/hub/model-output/FluSight-ensemble/2026-12-12-FluSight-ensemble.csv",
+   "sha256": "cd9a1fe141e411863fd74933252128326bb56962de64d860cf6895e06345e877",
+   "stored": "data/raw/hub/model-output/FluSight-ensemble/2026-12-12-FluSight-ensemble.csv.gz",
+   "stored_sha256": "3351543fb9fac47c31e3303944124befcbb1c3d74ada943cd000486ff494f1ea"
+  },
+  {
+   "bytes": 102819962,
+   "gzip_added": true,
+   "modified": "2026-12-09T19:52:23Z",
+   "path": "data/raw/hub/target-data/time-series.csv",
+   "sha256": "11e930963f304b3d466e36b07c8d8e0426fb25ae288aa04c9b03a0d73308b6f7",
+   "stored": "data/raw/hub/target-data/time-series.csv.gz",
+   "stored_sha256": "17d7f7bcb55506a5cd41a63fb483927c057a227730997e0035326dced26eb58a"
+  },
+  {
+   "bytes": 631521,
+   "gzip_added": true,
+   "modified": "2026-12-16T19:52:40Z",
    "path": "data/raw/hub/target-data/target-hospital-admissions.csv",
-   "sha256": "bd51bd4121ad0cbbfc5027891b3d03616d2c50e25ee318f6e5d79fc9738a4dcc",
+   "sha256": "946d37b4090408747f833ff5de470daac2bc93437fbb2799a8cad6519431eb26",
    "stored": "data/raw/hub/target-data/target-hospital-admissions.csv.gz",
-   "stored_sha256": "a52de496f7ee1434ef90813881015c1867235372ee32fea1c8ee44564ac14707"
+   "stored_sha256": "095fa0a9e3e509b45718908dd92e3a14f29c9e0c72c8cc58f268c41bfaac0b8d"
   },
   {
    "bytes": 3197,
@@ -910,7 +937,7 @@
    "stored_sha256": "f7840b80b541bc34152d154413f4129697176bdd932c06129631571105d45bcd"
   }
  ],
- "made": "2026-11-22T15:55:27Z",
+ "made": "2026-12-17T06:48:50Z",
  "mode": "inputs",
  "name": "FLU",
  "reference": []

@@ -34,6 +34,9 @@ def _f(n): return '{:,}'.format(int(n))
 
 def display(spec, d):
     v = dig(d, spec['field']); s = spec['show']
+    # 16 Dec 2026: FLU scored 0 weeks (its join gate held at 98.98% < 99%), share = None, and this crashed every desk's headlines for 3 runs.
+    # An empty reading is shown as what it is under the Standard, never a crash.
+    if v is None and s not in ('n_of', 'of_minus_n'): return 'cannot tell'
     if s == 'pct': return '%.0f%%' % (100 * v)
     if s == 'pct1': return '%.1f%%' % (100 * v)
     if s == 'below': return '%s below' % _f(v)   # 21 Nov 2026: the PETROL card

@@ -39,7 +39,8 @@ def scan():
         rid = str(h['id']); m = h['metadata']
         if not any(c.get('name') in OURS for c in m.get('creators', [])): continue
         if rid in PULLED: continue
-        if rid in SKIP or ('zenodo.' + rid) in page: continue
+        cid = str(h.get('conceptrecid') or '')   # 16 Dec 2026: desk packs version nightly; the page links the all-versions DOI, which always resolves to the newest
+        if rid in SKIP or ('zenodo.' + rid) in page or (cid and ('zenodo.' + cid) in page): continue
         missing.append('%s %s' % (rid, m['title'][:60]))
     for rid, why in PULLED.items():
         if ('zenodo.' + rid) in page: missing.append('PULLED WORK ON PAGE: %s %s' % (rid, why))

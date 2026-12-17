@@ -18,13 +18,13 @@
    "stored_sha256": "e71d7b91fe414786b4fb7c47aea9ebfa8bfd61fab1ed7e7d2df85381d124e61e"
   },
   {
-   "bytes": 129529,
+   "bytes": 130182,
    "gzip_added": true,
-   "modified": "2026-12-15T21:48:07Z",
+   "modified": "2026-12-16T22:48:00Z",
    "path": "data/portal_cdc.json",
-   "sha256": "660a88c81e05dfd9708ad4e518cc13a89ec5c3268b12f4e8d4e93ab063f88281",
+   "sha256": "bddb9ff6e47124bb83ff270884fa22aff01448f62ad8992ae3b0c84460ba6a9c",
    "stored": "data/portal_cdc.json.gz",
-   "stored_sha256": "0a1063746750283677b4dd9b23eb0aa8777234b547f5b1a620aabfa8c7f2fefe"
+   "stored_sha256": "d8adcd305c6430880f736599e063949e28be3ee8179b8d56b0fede315e44a1ce"
   },
   {
    "bytes": 2303287,
@@ -74,14 +74,14 @@
   {
    "bytes": 59,
    "gzip_added": true,
-   "modified": "2026-12-15T22:48:49Z",
+   "modified": "2026-12-16T23:48:18Z",
    "path": "data/portal_veterans_affairs.json",
-   "sha256": "fd73249ad7cd025c4d7a9a319a32ae82723fa162d1a1c46e2c232494c8913fe6",
+   "sha256": "4cfca0270d0c4edec2622b0e5a23be34c06c9fea3b41c815568f513041113a3c",
    "stored": "data/portal_veterans_affairs.json.gz",
-   "stored_sha256": "4d172029f986a51cd0d2a6bb6849ef7766a8e4d9c527e25b0e33601df08e4c0f"
+   "stored_sha256": "42802b767343665f857a5579c4ccbd87a6bbcd4b489d9417150305aa881b0854"
   }
  ],
- "made": "2026-12-16T19:49:40Z",
+ "made": "2026-12-16T23:49:00Z",
  "mode": "inputs",
  "name": "CADENCE",
  "reference": [

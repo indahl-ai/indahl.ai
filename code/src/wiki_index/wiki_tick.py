@@ -64,12 +64,13 @@ def http(url, data=None, headers=None, pace=0.35, tries=5, timeout=90, host_key=
         if gap > 0: time.sleep(gap)
         _last[hk] = time.time()
         h = {'User-Agent': UA, 'Accept-Encoding': 'gzip'}; h.update(headers or {})
+        _t0 = time.time()   # 16 Dec 2026: seconds per request go in the log (four runs died at the 3600 s wrap limit while the World Bank archive answered in 10 to 20 s each, and the log could not show it)
         try:
             req = urllib.request.Request(url, data=data, headers=h)
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 b = r.read()
                 if r.headers.get('Content-Encoding') == 'gzip': b = gzip.decompress(b)
-                log(f'200 {len(b)} {url[:300]}'); return 200, b
+                log(f'200 {len(b)} {url[:300]} t={time.time() - _t0:.1f}s'); return 200, b
         except urllib.error.HTTPError as e:
             log(f'{e.code} {url[:300]}')
             if e.code in (429, 500, 502, 503, 504):

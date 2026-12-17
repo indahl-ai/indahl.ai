@@ -1,7 +1,7 @@
 path,label,outcome,n,of,share,lo,hi,who,lead,later_than_24h,earlier_than_24h,over_24h,reason
-/cells[0],All providers,CONSISTENT,40,,0.0,0.0,0.088,All providers,1 day,0,0,0,
-/cells[1],SpaceX,CANNOT_TELL,14,,0.0,0.0,0.215,SpaceX,1 day,0,0,0,TOO_WIDE_TO_RESOLVE
+/cells[0],All providers,CONSISTENT,41,,0.0,0.0,0.086,All providers,1 day,0,0,0,
+/cells[1],SpaceX,CANNOT_TELL,15,,0.0,0.0,0.204,SpaceX,1 day,0,0,0,TOO_WIDE_TO_RESOLVE
 /cells[2],China Aerospace Science and Technology Corporation,CANNOT_TELL,12,,0.0,0.0,0.243,China Aerospace Science and Technology Corporation,1 day,0,0,0,TOO_WIDE_TO_RESOLVE
-/cells[3],All providers,CANNOT_TELL,24,,0.5,0.314,0.686,All providers,7 days,12,0,12,TOO_WIDE_TO_RESOLVE
-/cells[4],SpaceX,CANNOT_TELL,12,,0.5,0.254,0.746,SpaceX,7 days,6,0,6,TOO_WIDE_TO_RESOLVE
+/cells[3],All providers,CANNOT_TELL,25,,0.52,0.335,0.7,All providers,7 days,13,0,13,TOO_WIDE_TO_RESOLVE
+/cells[4],SpaceX,CANNOT_TELL,13,,0.538,0.291,0.768,SpaceX,7 days,7,0,7,TOO_WIDE_TO_RESOLVE
 /cells[5],All providers,CANNOT_TELL,2,,0.5,0.095,0.905,All providers,30 days,1,0,1,TOO_WIDE_TO_RESOLVE

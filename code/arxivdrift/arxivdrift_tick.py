@@ -56,12 +56,14 @@ def ctl(i, readv):
 c1 = ctl('1706.03762', 'v1'); c2 = ctl('1512.03385', 'v1'); gate = (c1 == 'REVISED_NUMBERS' and c2 == 'UNCHANGED'); print('arxivdrift: gate', 'passed' if gate else 'FAILED', c1, c2)
 # lists
 studies = json.load(open('data/studies.json')) if os.path.exists('data/studies.json') else {}
+sys.path.insert(0, os.path.expanduser('~/forge/qia_leads')); import banned   # 17 Dec 2026: permanent ban list
+studies = {k: v for k, v in studies.items() if not banned.is_banned(k)}
 for d in ('qia', 'iris'):
     try: L = json.load(urllib.request.urlopen(urllib.request.Request('https://indahl.ai/%s/list.json' % d, headers=UA), timeout=60))['studies']
     except Exception: continue
     for r in L:
         m = re.search(r'arxiv\.org/abs/(.+?)(v\d+)$', r.get('link', ''))
-        if m:
+        if m and not banned.is_banned(m.group(1)):
             e = studies.setdefault(m.group(1), dict(read_version=m.group(2), title=r['study'], division=d, indexed=r.get('indexed'), hist=[]))
             e['read_version'] = m.group(2)
 now = time.time(); due = [i for i, e in studies.items() if not e['hist'] or now - e['hist'][-1][0] > 7 * 86400]

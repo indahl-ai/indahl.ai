@@ -293,13 +293,6 @@
 "name": "ibm_auckland",
 "url": "/e/backend/ibm-auckland"
 },
-"backend/ibm-belem": {
-"feed": false,
-"kind": "backend",
-"kword": "quantum backend",
-"name": "ibm_belem",
-"url": "/e/backend/ibm-belem"
-},
 "backend/ibm-boston": {
 "feed": false,
 "kind": "backend",
@@ -3643,7 +3636,7 @@
 "ares": {
 "div": "hermes",
 "every": "checked about every 30 minutes",
-"every_min": 25,
+"every_min": 29,
 "mode": "outcome",
 "name": "ARES",
 "src": "ledger pass",
@@ -3652,7 +3645,7 @@
 "argus": {
 "div": "hermes",
 "every": "checked about every 30 minutes",
-"every_min": 25,
+"every_min": 29,
 "mode": "outcome",
 "name": "ARGUS",
 "src": "ledger pass",
@@ -3798,7 +3791,7 @@
 "deus": {
 "div": "hermes",
 "every": "checked about every 30 minutes",
-"every_min": 25,
+"every_min": 29,
 "mode": "outcome",
 "name": "DEUS",
 "src": "ledger pass",
@@ -4002,7 +3995,7 @@
 "prometheus": {
 "div": "hermes",
 "every": "checked about every 30 minutes",
-"every_min": 25,
+"every_min": 29,
 "mode": "outcome",
 "name": "PROMETHEUS",
 "src": "ledger pass",
@@ -4193,7 +4186,7 @@
 "voightkampff": {
 "div": "hermes",
 "every": "checked about every 30 minutes",
-"every_min": 25,
+"every_min": 29,
 "mode": "outcome",
 "name": "VOIGHT-KAMPFF",
 "src": "ledger pass",
@@ -4334,5 +4327,5 @@
 ]
 }
 },
-"tick_min": 2.09
+"tick_min": 2.41
 }

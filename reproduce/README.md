@@ -23,7 +23,7 @@ reproduce_kits.py is the code that makes the kits and the release gate that reru
 | [FEDSEP](fedsep/) | included | `0d992fb204e98127560358a234492afc70b2d5c279c040963dc62e86937fd975` |
 | [FLU](flu/) | included | `56ba9cbbf6586765f0d5376a7043951e75db1b88810e338137ba38b637d19fc3` |
 | [HFSIZE](hfsize/) | fetch and verify | `171090a964b235fc6c9204bbb9428edc6c81ffa882a8e40a9b6f488d28863fd8` |
-| [HPT](hpt/) | included | `1e7d500a04013231e66f04bb25966d5dc381cfe6b3c2a8e22cf239f18c985082` |
+| [HPT](hpt/) | included | `1978adc803e314f9a06c8f7238918fd26e937cc8d0e8fae60f7a1aecb365be76` |
 | [LAUNCH](launch/) | fetch and verify | `27411d642ca138921f14ad8b58829bf84e61fc19c522577ea8c96eade81501e4` |
 | [LETHE](linkrot/) | included | `1dedb72c69da0ea41f24446e09db735f714d5add64bd0c230d5f51de0da0b445` |
 | [NEO](neo/) | fetch and verify | `8961af93d7b1ae5670c0006102662c6bf37e88b8ad0c133c32c329cde27eb05e` |

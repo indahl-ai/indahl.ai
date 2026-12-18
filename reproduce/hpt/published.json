@@ -1,17 +1,17 @@
 {
  "feed": "https://indahl.ai/hpt/live.json",
- "feed_sha256": "5265f22c263958631f72dfac0ba7972fc930f5992f3c7ba44a5756503de25502",
+ "feed_sha256": "d56610de90e6fbcc45c18b771f00571eba065f7332d2e053c74ffc7ee07d3490",
  "headline": {
   "desk": "HPT",
-  "display": "474 of 985",
-  "hi": 0.5124,
+  "display": "527 of 1,024",
+  "hi": 0.5451,
   "keys": [],
-  "lo": 0.4501,
-  "n": 474,
-  "of": 985,
+  "lo": 0.484,
+  "n": 527,
+  "of": 1024,
   "outcome": "CANNOT_TELL",
-  "value": 0.4812
+  "value": 0.5146
  },
- "read_at": "2026-11-22T18:39:43Z",
- "stamp": "21 Nov 13:49"
+ "read_at": "2026-12-18T13:48:07Z",
+ "stamp": "18 Dec 09:42"
 }

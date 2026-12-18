@@ -10,15 +10,15 @@ This kit recomputes the HPT headline number and its outcome label with the deskâ
 python3 run.py --check
 ```
 
-Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `1e7d500a04013231e66f04bb25966d5dc381cfe6b3c2a8e22cf239f18c985082`.
+Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `1978adc803e314f9a06c8f7238918fd26e937cc8d0e8fae60f7a1aecb365be76`.
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/hpt/live.json served it at the feed stamp 21 Nov 13:49, read by us at 2026-11-22T18:39:43Z. The feed bytes had sha256 `5265f22c263958631f72dfac0ba7972fc930f5992f3c7ba44a5756503de25502`.
+The headline as the live feed https://indahl.ai/hpt/live.json served it at the feed stamp 18 Dec 09:42, read by us at 2026-12-18T13:48:07Z. The feed bytes had sha256 `d56610de90e6fbcc45c18b771f00571eba065f7332d2e053c74ffc7ee07d3490`.
 
-- number: 474 of 985
-- value: 0.4812
-- interval: 0.4501 to 0.5124
+- number: 527 of 1,024
+- value: 0.5146
+- interval: 0.484 to 0.5451
 - outcome: CANNOT_TELL
 
 The live page can move inside the interval between releases. Each move outside it, or a change of label, gets a new row in the indahl.ai ledger, and a release is refused until this kit reproduces the number that row covers. The headline fields are the ones the ledger reads (`kit.json`, headline).
@@ -38,8 +38,8 @@ As the HPT data pack lists them. Credit each source when using its values.
 
 | File | Bytes | sha256 |
 |---|---|---|
-| data/domains.json | 445,118 | `7805e095cec597ccf5c230f22f2c9c908e65a2182e58e150323285d10fe52d19` |
-| summary_hpt.json | 6,350 | `5265f22c263958631f72dfac0ba7972fc930f5992f3c7ba44a5756503de25502` |
+| data/domains.json | 442,993 | `338e935047a27d676fd0505d92d39de41bef6b7f97e8281129360e619502a4ca` |
+| summary_hpt.json | 4,517 | `d56610de90e6fbcc45c18b771f00571eba065f7332d2e053c74ffc7ee07d3490` |
 
 ## Code
 

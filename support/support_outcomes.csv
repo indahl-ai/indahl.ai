@@ -1,7 +1,7 @@
 path,label,outcome,n,of,share,lo,hi,tested,unreleased,share_lo,share_hi,reason,wilson_lo,wilson_hi,products_tested
-/all,all,ABOVE,,,0.2403,0.1635,0.3212,412,99,0.1635,0.3212,,0.2016,0.2838,222
-/product_level/Products with at least one unreleased supported cycle,Products with at least one unreleased supported cycle,ABOVE,,,0.1982,0.1511,0.2556,222,44,0.1511,0.2556,,,,
-/product_level/Products where every tested supported cycle is unreleased,Products where every tested supported cycle is unreleased,ABOVE,,,0.0946,0.0627,0.1403,222,21,0.0627,0.1403,,,,
+/all,all,ABOVE,,,0.2427,0.1662,0.3233,412,100,0.1662,0.3233,,0.2038,0.2864,222
+/product_level/Products with at least one unreleased supported cycle,Products with at least one unreleased supported cycle,ABOVE,,,0.2027,0.1551,0.2604,222,45,0.1551,0.2604,,,,
+/product_level/Products where every tested supported cycle is unreleased,Products where every tested supported cycle is unreleased,ABOVE,,,0.0991,0.0664,0.1455,222,22,0.0664,0.1455,,,,
 /by_product/amazon-neptune,amazon-neptune,CANNOT_TELL,,,1.0,0.7961,1.0,15,15,0.7961,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/jira-service-management,jira-service-management,CANNOT_TELL,,,0.875,0.5291,0.9776,8,7,0.5291,0.9776,TOO_WIDE_TO_RESOLVE,,,
 /by_product/jira-software,jira-software,CANNOT_TELL,,,0.875,0.5291,0.9776,8,7,0.5291,0.9776,TOO_WIDE_TO_RESOLVE,,,
@@ -37,6 +37,7 @@ path,label,outcome,n,of,share,lo,hi,tested,unreleased,share_lo,share_hi,reason,w
 /by_product/netbackup-appliance-os,netbackup-appliance-os,CANNOT_TELL,,,0.5,0.0945,0.9055,2,1,0.0945,0.9055,TOO_WIDE_TO_RESOLVE,,,
 /by_product/nomad,nomad,CANNOT_TELL,,,1.0,0.2065,1.0,1,1,0.2065,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/numpy,numpy,CANNOT_TELL,,,1.0,0.2065,1.0,1,1,0.2065,1.0,TOO_WIDE_TO_RESOLVE,,,
+/by_product/ovirt,ovirt,CANNOT_TELL,,,1.0,0.2065,1.0,1,1,0.2065,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/phpmyadmin,phpmyadmin,CANNOT_TELL,,,1.0,0.2065,1.0,1,1,0.2065,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/pigeonhole,pigeonhole,CANNOT_TELL,,,0.5,0.0945,0.9055,2,1,0.0945,0.9055,TOO_WIDE_TO_RESOLVE,,,
 /by_product/robo,robo,CANNOT_TELL,,,0.5,0.0945,0.9055,2,1,0.0945,0.9055,TOO_WIDE_TO_RESOLVE,,,

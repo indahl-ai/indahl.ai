@@ -89,75 +89,75 @@ path,label,outcome,n,of,share,lo,hi,series,geo,step,width_basis,rows,scored,insi
 /cells[29],cells[29],ABOVE,,,0.9767441860465116,0.9338547672904618,0.9920600063948897,SALES,West,S3,as served 2026,129,129,126,3,0,,0,6.61764705882353,0.2819585971995872,0.9689922480620154,0.9844961240310077,0.7978970278335712,1.0965056557761723,0,2016-01,2026-09
 /cells[29]/counted_in,counted_in,,,,0.9767441860465116,0.9338547672904618,0.9920600063948897,,,,,,129,126,,,,,,,,,,,,,
 /cells[29]/without_same_release,without_same_release,,,,,0.9338547672904618,0.9920600063948897,,,,,,129,126,,,,,,,,,,,,,
-/cells[30],cells[30],CANNOT_TELL,,,,0.0,1.0,STARTS,US,S1,as printed,1,0,0,0,0,NO_INTERVAL_FORMABLE,1,,,,,,,0,2026-10,2026-10
-/cells[30]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[30]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
+/cells[30],cells[30],CANNOT_TELL,,,1.0,0.20654329147389294,1.0,STARTS,US,S1,as printed,2,1,1,0,0,TOO_WIDE_TO_RESOLVE,1,2.0626432391138274,0.2089810779243999,1.0,1.0,,0.2089810779243999,0,2026-10,2026-11
+/cells[30]/counted_in,counted_in,,,,1.0,0.20654329147389294,1.0,,,,,,1,1,,,,,,,,,,,,,
+/cells[30]/without_same_release,without_same_release,,,,,0.20654329147389294,1.0,,,,,,1,1,,,,,,,,,,,,,
 /cells[31],cells[31],ABOVE,,,1.0,0.9684705387979147,1.0,STARTS,US,S1,as served 2026,129,118,118,0,0,,11,1.197518368571,0.13685500899217384,1.0,1.0,0.4040284164723916,0.7078319523670733,3,2016-01,2026-09
 /cells[31]/counted_in,counted_in,,,,1.0,0.9710813480114663,1.0,,,,,,129,129,,,,,,,,,,,,,
 /cells[31]/without_same_release,without_same_release,,,,,0.9676746189886368,1.0,,,,,,115,115,,,,,,,,,,,,,
-/cells[32],cells[32],CANNOT_TELL,,,,0.0,1.0,STARTS,US,S2,as printed,1,0,0,0,0,NO_INTERVAL_FORMABLE,1,,,,,,,0,2026-10,2026-10
+/cells[32],cells[32],CANNOT_TELL,,,,0.0,1.0,STARTS,US,S2,as printed,2,0,0,0,0,NO_INTERVAL_FORMABLE,2,,,,,,,0,2026-10,2026-11
 /cells[32]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[32]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[33],cells[33],ABOVE,,,0.9905660377358491,0.9484851921062201,0.9983327712155086,STARTS,US,S2,as served 2026,129,106,105,1,0,,23,1.6611927591141606,0.18907756070375425,0.9905660377358491,1.0,0.4874429071977076,1.0630529408541876,0,2016-01,2026-09
-/cells[33]/counted_in,counted_in,,,,0.9921875,0.9570726816506786,0.998619603637121,,,,,,128,127,,,,,,,,,,,,,
-/cells[33]/without_same_release,without_same_release,,,,,0.9484851921062201,0.9983327712155086,,,,,,106,105,,,,,,,,,,,,,
-/cells[34],cells[34],CANNOT_TELL,,,,0.0,1.0,STARTS,US,S3,as printed,1,0,0,0,0,NO_INTERVAL_FORMABLE,1,,,,,,,0,2026-10,2026-10
-/cells[34]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[34]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[35],cells[35],ABOVE,,,0.9922480620155039,0.9573955085729391,0.9986303146631554,STARTS,US,S3,as served 2026,129,129,128,1,0,,0,2.05761316872428,0.24561726689386268,0.9922480620155039,1.0,0.5342333720170254,1.0630529408541876,0,2016-01,2026-09
+/cells[33],cells[33],ABOVE,,,0.9906542056074766,0.9489493946110185,0.9983483708488808,STARTS,US,S2,as served 2026,129,107,106,1,0,,22,1.6845329249617151,0.18912529550827425,0.9906542056074766,1.0,0.48713942867024834,1.0630529408541876,0,2016-01,2026-09
+/cells[33]/counted_in,counted_in,,,,0.9922480620155039,0.9573955085729391,0.9986303146631554,,,,,,129,128,,,,,,,,,,,,,
+/cells[33]/without_same_release,without_same_release,,,,,0.9489493946110185,0.9983483708488808,,,,,,107,106,,,,,,,,,,,,,
+/cells[34],cells[34],CANNOT_TELL,,,1.0,0.20654329147389294,1.0,STARTS,US,S3,as printed,2,1,1,0,0,TOO_WIDE_TO_RESOLVE,1,2.0626432391138274,0.2089810779243999,1.0,1.0,,0.2089810779243999,0,2026-10,2026-11
+/cells[34]/counted_in,counted_in,,,,1.0,0.20654329147389294,1.0,,,,,,1,1,,,,,,,,,,,,,
+/cells[34]/without_same_release,without_same_release,,,,,0.20654329147389294,1.0,,,,,,1,1,,,,,,,,,,,,,
+/cells[35],cells[35],ABOVE,,,0.9922480620155039,0.9573955085729391,0.9986303146631554,STARTS,US,S3,as served 2026,129,129,128,1,0,,0,2.0361990950226243,0.2438578308845943,0.9922480620155039,1.0,0.5342333720170254,1.0630529408541876,0,2016-01,2026-09
 /cells[35]/counted_in,counted_in,,,,0.9922480620155039,0.9573955085729391,0.9986303146631554,,,,,,129,128,,,,,,,,,,,,,
 /cells[35]/without_same_release,without_same_release,,,,,0.9573955085729391,0.9986303146631554,,,,,,129,128,,,,,,,,,,,,,
-/cells[36],cells[36],CANNOT_TELL,,,,0.0,1.0,STARTS,Northeast,S1,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[36],cells[36],CANNOT_TELL,,,,0.0,1.0,STARTS,Northeast,S1,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[36]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[36]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[37],cells[37],CANNOT_TELL,,,,0.0,1.0,STARTS,Northeast,S2,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[37],cells[37],CANNOT_TELL,,,,0.0,1.0,STARTS,Northeast,S2,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[37]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[37]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[38],cells[38],CANNOT_TELL,,,,0.0,1.0,STARTS,Northeast,S3,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[38],cells[38],CANNOT_TELL,,,,0.0,1.0,STARTS,Northeast,S3,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[38]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[38]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[39],cells[39],CANNOT_TELL,,,,0.0,1.0,STARTS,Midwest,S1,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[39],cells[39],CANNOT_TELL,,,,0.0,1.0,STARTS,Midwest,S1,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[39]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[39]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[40],cells[40],CANNOT_TELL,,,,0.0,1.0,STARTS,Midwest,S2,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[40],cells[40],CANNOT_TELL,,,,0.0,1.0,STARTS,Midwest,S2,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[40]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[40]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[41],cells[41],CANNOT_TELL,,,,0.0,1.0,STARTS,Midwest,S3,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[41],cells[41],CANNOT_TELL,,,,0.0,1.0,STARTS,Midwest,S3,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[41]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[41]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[42],cells[42],CANNOT_TELL,,,,0.0,1.0,STARTS,South,S1,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[42],cells[42],CANNOT_TELL,,,,0.0,1.0,STARTS,South,S1,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[42]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[42]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[43],cells[43],CANNOT_TELL,,,,0.0,1.0,STARTS,South,S2,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[43],cells[43],CANNOT_TELL,,,,0.0,1.0,STARTS,South,S2,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[43]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[43]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[44],cells[44],CANNOT_TELL,,,,0.0,1.0,STARTS,South,S3,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[44],cells[44],CANNOT_TELL,,,,0.0,1.0,STARTS,South,S3,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[44]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[44]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[45],cells[45],CANNOT_TELL,,,,0.0,1.0,STARTS,West,S1,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[45],cells[45],CANNOT_TELL,,,,0.0,1.0,STARTS,West,S1,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[45]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[45]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[46],cells[46],CANNOT_TELL,,,,0.0,1.0,STARTS,West,S2,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[46],cells[46],CANNOT_TELL,,,,0.0,1.0,STARTS,West,S2,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[46]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[46]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[47],cells[47],CANNOT_TELL,,,,0.0,1.0,STARTS,West,S3,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[47],cells[47],CANNOT_TELL,,,,0.0,1.0,STARTS,West,S3,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[47]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[47]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[48],cells[48],CANNOT_TELL,,,,0.0,1.0,COMPLETIONS,US,S1,as printed,1,0,0,0,0,NO_INTERVAL_FORMABLE,1,,,,,,,0,2026-10,2026-10
-/cells[48]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[48]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
+/cells[48],cells[48],CANNOT_TELL,,,1.0,0.20654329147389294,1.0,COMPLETIONS,US,S1,as printed,2,1,1,0,0,TOO_WIDE_TO_RESOLVE,1,0.4716981132075472,0.04779109556307468,1.0,1.0,,0.04779109556307468,0,2026-10,2026-11
+/cells[48]/counted_in,counted_in,,,,1.0,0.20654329147389294,1.0,,,,,,1,1,,,,,,,,,,,,,
+/cells[48]/without_same_release,without_same_release,,,,,0.20654329147389294,1.0,,,,,,1,1,,,,,,,,,,,,,
 /cells[49],cells[49],ABOVE,,,0.9830508474576272,0.9403013738539171,0.9953396551542378,COMPLETIONS,US,S1,as served 2026,129,118,116,1,1,,11,1.4646736453243239,0.15502622802515703,0.9830508474576272,0.9915254237288136,0.45955924881686006,1.3521264127365877,3,2016-01,2026-09
 /cells[49]/counted_in,counted_in,,,,0.9844961240310077,0.9452322795481141,0.995738018912609,,,,,,129,127,,,,,,,,,,,,,
 /cells[49]/without_same_release,without_same_release,,,,,0.9387986235183484,0.9952177478532923,,,,,,115,113,,,,,,,,,,,,,
-/cells[50],cells[50],CANNOT_TELL,,,,0.0,1.0,COMPLETIONS,US,S2,as printed,1,0,0,0,0,NO_INTERVAL_FORMABLE,1,,,,,,,0,2026-10,2026-10
+/cells[50],cells[50],CANNOT_TELL,,,,0.0,1.0,COMPLETIONS,US,S2,as printed,2,0,0,0,0,NO_INTERVAL_FORMABLE,2,,,,,,,0,2026-10,2026-11
 /cells[50]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[50]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[51],cells[51],ABOVE,,,1.0,0.9650260010779157,1.0,COMPLETIONS,US,S2,as served 2026,129,106,106,0,0,,23,1.6248371689101173,0.17655936452497795,0.9905660377358491,1.0,0.471467390732911,0.9641723054940433,0,2016-01,2026-09
-/cells[51]/counted_in,counted_in,,,,1.0,0.9708620041018919,1.0,,,,,,128,128,,,,,,,,,,,,,
-/cells[51]/without_same_release,without_same_release,,,,,0.9650260010779157,1.0,,,,,,106,106,,,,,,,,,,,,,
-/cells[52],cells[52],CANNOT_TELL,,,,0.0,1.0,COMPLETIONS,US,S3,as printed,1,0,0,0,0,NO_INTERVAL_FORMABLE,1,,,,,,,0,2026-10,2026-10
-/cells[52]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[52]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
+/cells[51],cells[51],ABOVE,,,1.0,0.9653415324210404,1.0,COMPLETIONS,US,S2,as served 2026,129,107,107,0,0,,22,1.6170212765957446,0.1721616356732682,0.9906542056074766,1.0,0.471022780220432,0.9641723054940433,0,2016-01,2026-09
+/cells[51]/counted_in,counted_in,,,,1.0,0.9710813480114663,1.0,,,,,,129,129,,,,,,,,,,,,,
+/cells[51]/without_same_release,without_same_release,,,,,0.9653415324210404,1.0,,,,,,107,107,,,,,,,,,,,,,
+/cells[52],cells[52],CANNOT_TELL,,,1.0,0.20654329147389294,1.0,COMPLETIONS,US,S3,as printed,2,1,1,0,0,TOO_WIDE_TO_RESOLVE,1,0.4716981132075472,0.04779109556307468,1.0,1.0,,0.04779109556307468,0,2026-10,2026-11
+/cells[52]/counted_in,counted_in,,,,1.0,0.20654329147389294,1.0,,,,,,1,1,,,,,,,,,,,,,
+/cells[52]/without_same_release,without_same_release,,,,,0.20654329147389294,1.0,,,,,,1,1,,,,,,,,,,,,,
 /cells[53],cells[53],ABOVE,,,0.9689922480620154,0.9229820910947879,0.9878771578151919,COMPLETIONS,US,S3,as served 2026,129,129,125,3,1,,0,2.259522272433828,0.23812212285104384,0.9689922480620154,1.0,0.5452457353034618,1.073897577018592,0,2016-01,2026-09
 /cells[53]/counted_in,counted_in,,,,0.9689922480620154,0.9229820910947879,0.9878771578151919,,,,,,129,125,,,,,,,,,,,,,
 /cells[53]/without_same_release,without_same_release,,,,,0.9229820910947879,0.9878771578151919,,,,,,129,125,,,,,,,,,,,,,
@@ -179,12 +179,12 @@ path,label,outcome,n,of,share,lo,hi,series,geo,step,width_basis,rows,scored,insi
 /cells[59],cells[59],CANNOT_TELL,,,1.0,0.20654329147389294,1.0,RETAIL,US,S3,as served 2026,129,1,1,0,0,TOO_WIDE_TO_RESOLVE,128,0.20563178756035067,0.10663889828364395,1.0,1.0,,0.10663889828364395,0,2016-01,2026-09
 /cells[59]/counted_in,counted_in,,,,0.03875968992248062,0.01666725738662231,0.08752901847876926,,,,,,129,5,,,,,,,,,,,,,
 /cells[59]/without_same_release,without_same_release,,,,,0.20654329147389294,1.0,,,,,,1,1,,,,,,,,,,,,,
-/cells[60],cells[60],CANNOT_TELL,,,,0.0,1.0,PERMITS,US,S1,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[60],cells[60],CANNOT_TELL,,,,0.0,1.0,PERMITS,US,S1,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[60]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[60]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[61],cells[61],CANNOT_TELL,,,,0.0,1.0,PERMITS,US,S2,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[61],cells[61],CANNOT_TELL,,,,0.0,1.0,PERMITS,US,S2,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[61]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[61]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
-/cells[62],cells[62],CANNOT_TELL,,,,0.0,1.0,PERMITS,US,S3,none,130,0,0,0,0,NO_INTERVAL_FORMABLE,130,,,,,,,0,2016-01,2026-10
+/cells[62],cells[62],CANNOT_TELL,,,,0.0,1.0,PERMITS,US,S3,none,131,0,0,0,0,NO_INTERVAL_FORMABLE,131,,,,,,,0,2016-01,2026-11
 /cells[62]/counted_in,counted_in,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,
 /cells[62]/without_same_release,without_same_release,,,,,0.0,1.0,,,,,,0,0,,,,,,,,,,,,,

@@ -489,6 +489,13 @@
 "name": "IonQ Aria1",
 "url": "/e/backend/ionq-aria1"
 },
+"backend/ionq-forte-1": {
+"feed": false,
+"kind": "backend",
+"kword": "quantum backend",
+"name": "IonQ Forte-1",
+"url": "/e/backend/ionq-forte-1"
+},
 "backend/quantinuum-h1-1": {
 "feed": false,
 "kind": "backend",

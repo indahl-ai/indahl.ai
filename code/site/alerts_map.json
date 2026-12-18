@@ -377,13 +377,6 @@
 "name": "ibm_lagos",
 "url": "/e/backend/ibm-lagos"
 },
-"backend/ibm-manhattan": {
-"feed": false,
-"kind": "backend",
-"kword": "quantum backend",
-"name": "ibm_manhattan",
-"url": "/e/backend/ibm-manhattan"
-},
 "backend/ibm-manila": {
 "feed": false,
 "kind": "backend",
@@ -502,13 +495,6 @@
 "kword": "quantum backend",
 "name": "Quantinuum H1-1",
 "url": "/e/backend/quantinuum-h1-1"
-},
-"backend/rigetti-ankaa-3": {
-"feed": false,
-"kind": "backend",
-"kword": "quantum backend",
-"name": "Rigetti Ankaa-3",
-"url": "/e/backend/rigetti-ankaa-3"
 },
 "backend/rigetti-cepheus-1-108q": {
 "feed": false,

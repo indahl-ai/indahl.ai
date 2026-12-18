@@ -142,9 +142,25 @@ function parseId(raw) {
   if (/^10\.\d{4,9}\/\S+$/.test(s)) return { doi: s };
   return null;
 }
+async function arxivAbs(id) {
+  const h = await getText(`https://arxiv.org/abs/${encodeURIComponent(id)}`); if (!h) return null;
+  const meta = (n) => { const m = h.match(new RegExp(`<meta name="${n}" content="([^"]*)"`)); return m ? m[1] : null; };
+  const title = meta('citation_title'); if (!title) return null;
+  const vs = [...h.matchAll(/\[v(\d+)\]/g)].map(m => +m[1]); const v = vs.length ? Math.max(...vs) : null;
+  const dec = (t) => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&#x27;/g, "'");
+  const cm = (h.match(/<td class="tablecell comments[^"]*">([\s\S]*?)<\/td>/) || [])[1] || '';
+  const comment = dec(cm.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  const abs = dec((meta('citation_abstract') || ''));
+  const jd = (h.match(/<td class="tablecell jref">[\s\S]*?<\/td>/) ? null : null) || (h.match(/data-doi="([^"]+)"/) || [])[1] || null;
+  const links = [...new Set(((abs + ' ' + comment).match(/https?:\/\/[^\s<>"')\]]+/g) || []).map(u => u.replace(/[.,;:]+$/, '')))].slice(0, 6);
+  return { comment, title: dec(title), current_version: v, published: meta('citation_date'), updated: null, journal_doi: jd, links, url: `http://arxiv.org/abs/${id}`, read_from: 'arxiv.org/abs page (export API gave no answer)' };
+}
 async function arxivMeta(id) {
-  const x = await getText(`https://export.arxiv.org/api/query?id_list=${encodeURIComponent(id)}&max_results=1`); if (!x) return null;
-  const e = (x.split('<entry>')[1] || ''); if (!e) return null;
+  // 18 Dec: the export API answered in 15 s (or not at all to the worker) while arxiv.org/abs answered in 0.25 s, so every
+  // paper_check read CANNOT_TELL "no record". Fall back to the abs page when the API gives nothing.
+  const x = await getText(`https://export.arxiv.org/api/query?id_list=${encodeURIComponent(id)}&max_results=1`);
+  const e = x ? (x.split('<entry>')[1] || '') : '';
+  if (!e) return arxivAbs(id);
   const tag = (t) => { const m = e.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)); return m ? m[1].replace(/\s+/g, ' ').trim() : null; };
   const idUrl = tag('id') || ''; const v = (idUrl.match(/v(\d+)$/) || [])[1];
   const doi = (e.match(/<arxiv:doi[^>]*>([^<]+)</) || [])[1] || null, comment = (e.match(/<arxiv:comment[^>]*>([\s\S]*?)</) || [])[1] || '';

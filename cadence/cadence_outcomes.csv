@@ -1,8 +1,8 @@
 path,label,outcome,n,of,share,lo,hi,portal,read,datasets_total,stating_cadence,series,readable,consistent,below,cannot_tell,on_cadence,at_bound,outcome_rule,below_share
 /portals[0],portals[0],,,,,,,CMS,18 Dec 21:48,3582,3582,159,159,142,17,0,142,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
-/portals[1],portals[1],,,,,,,CDC,17 Dec 23:47,1416,343,206,147,140,7,59,140,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
+/portals[1],portals[1],,,,,,,CDC,18 Dec 23:48,1416,343,206,147,140,7,59,140,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
 /portals[2],portals[2],,,,,,,HealthData.gov,18 Dec 05:48,10483,5034,1729,583,272,311,1146,272,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
-/portals[3],portals[3],,,,,,,Veterans Affairs,18 Dec 00:48,2084,0,0,0,0,0,0,0,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
+/portals[3],portals[3],,,,,,,Veterans Affairs,19 Dec 01:47,2084,0,0,0,0,0,0,0,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
 /portals[4],portals[4],,,,,,,Energy,18 Dec 01:48,487,309,130,103,1,102,27,1,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
 /portals[5],portals[5],,,,,,,Labor,18 Dec 02:48,404,333,264,223,32,191,41,32,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
 /portals[6],portals[6],,,,,,,HealthCare.gov,18 Dec 04:48,347,122,122,122,26,96,0,26,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",

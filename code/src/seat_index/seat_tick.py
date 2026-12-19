@@ -51,6 +51,19 @@ try:
         if _ps.returncode: print('seat: targets push FAILED', _ps.stderr.strip()[-200:]); (open(os.path.expanduser('~/forge/sagar/pipeline/pipe.log'),'a').write(time.strftime('%Y-%m-%dT%H:%M:%S')+' RING: SEAT targets push FAILED (dirty or diverged nodes_repo; uncommitted target edits never reach the seat): '+_ps.stderr.strip()[-200:].replace(chr(10),' ')+chr(10)))
 except Exception as e: print('seat: targets not updated', type(e).__name__)
 subprocess.run(['/opt/homebrew/bin/gh', 'api', 'repos/indahl-ai/nodes/dispatches', '-f', 'event_type=drift-probe'], capture_output=True, text=True)
+# 19 Dec 2026: this rider dispatched the probe and read the history at once, so every summary showed the PREVIOUS hour's probe and a deploy's
+# page alerts outlived the fix by an hour (18 Dec: 23:48Z probe MATCH, summary still on 22:48Z DIFFER). Wait for THIS run's completion event,
+# capped at 180 s (a normal probe takes about 30 s; a settle run of up to 12 min is read next cycle, as before). Not a schedule: one bounded wait.
+try:
+    _t0 = time.time(); _rid = None
+    for _ in range(6):
+        _r = subprocess.run(['/opt/homebrew/bin/gh', 'run', 'list', '-R', 'indahl-ai/nodes', '-w', 'drift-probe', '-L', '3', '--json', 'databaseId,createdAt,status'], capture_output=True, text=True, timeout=30)
+        _new = [x for x in json.loads(_r.stdout or '[]') if D.datetime.fromisoformat(x['createdAt'].replace('Z', '+00:00')).timestamp() >= _t0 - 20]
+        if _new: _rid = _new[0]['databaseId']; break
+        time.sleep(5)
+    if _rid: subprocess.run(['/opt/homebrew/bin/gh', 'run', 'watch', str(_rid), '-R', 'indahl-ai/nodes', '--exit-status', '-i', '10'], capture_output=True, text=True, timeout=max(30, 180 - (time.time() - _t0)))
+    print('seat: waited %.0f s for probe run %s' % (time.time() - _t0, _rid))
+except Exception as e: print('seat: probe wait skipped', type(e).__name__)
 # 21 Nov 2026: raw's main/ path is cached up to 5 minutes whatever the query string, so the probes are read at the commit main points to now
 try: _rev = subprocess.run(['git', 'ls-remote', 'https://github.com/indahl-ai/nodes', 'refs/heads/main'], capture_output=True, text=True, timeout=60).stdout.split()[0]
 except Exception: _rev = 'main'

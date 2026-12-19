@@ -21,6 +21,15 @@ jobs:
         run: |
           git config user.name "Heuremen LLC"
           git config user.email "349448817+indahl-ai@users.noreply.github.com"
-          git add data/drift
-          git commit -m "DRIFT seat probe from the GitHub runner" || exit 0
-          for i in 1 2 3 4 5; do git pull --rebase -q && git push && exit 0; sleep $((i*7)); done; exit 1
+          # 19 Dec 2026: two probes dispatched 15 s apart both appended to history.jsonl from the same checkout; the second rebase hit an
+          # append/append conflict and failed (run 50416926774). Keep this run's new rows, and on every try rebuild from the newest main:
+          # history = origin's history + our rows, latest = ours. Nothing else under data/drift is written by the probe.
+          git diff --no-color -U0 -- data/drift/history.jsonl | grep '^+{' | cut -c2- > /tmp/new_rows.jsonl || true
+          cp data/drift/latest.json /tmp/latest.json
+          [ -s /tmp/new_rows.jsonl ] || exit 0
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cat /tmp/new_rows.jsonl >> data/drift/history.jsonl && cp /tmp/latest.json data/drift/latest.json
+            git add data/drift && git commit -q -m "DRIFT seat probe from the GitHub runner" && git push -q origin HEAD:main && exit 0
+            sleep $((i*7))
+          done; exit 1

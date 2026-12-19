@@ -1,5 +1,5 @@
 path,label,outcome,n,of,share,lo,hi,tested,unreleased,share_lo,share_hi,reason,wilson_lo,wilson_hi,products_tested
-/all,all,ABOVE,,,0.2446,0.1684,0.3254,413,101,0.1684,0.3254,,0.2056,0.2882,222
+/all,all,ABOVE,,,0.2427,0.1667,0.3247,412,100,0.1667,0.3247,,0.2038,0.2864,222
 /product_level/Products with at least one unreleased supported cycle,Products with at least one unreleased supported cycle,ABOVE,,,0.2027,0.1551,0.2604,222,45,0.1551,0.2604,,,,
 /product_level/Products where every tested supported cycle is unreleased,Products where every tested supported cycle is unreleased,ABOVE,,,0.0991,0.0664,0.1455,222,22,0.0664,0.1455,,,,
 /by_product/amazon-neptune,amazon-neptune,CANNOT_TELL,,,1.0,0.7961,1.0,15,15,0.7961,1.0,TOO_WIDE_TO_RESOLVE,,,
@@ -7,9 +7,9 @@ path,label,outcome,n,of,share,lo,hi,tested,unreleased,share_lo,share_hi,reason,w
 /by_product/jira-software,jira-software,CANNOT_TELL,,,0.875,0.5291,0.9776,8,7,0.5291,0.9776,TOO_WIDE_TO_RESOLVE,,,
 /by_product/confluence,confluence,CANNOT_TELL,,,0.8333,0.4365,0.9699,6,5,0.4365,0.9699,TOO_WIDE_TO_RESOLVE,,,
 /by_product/amazon-msk,amazon-msk,CANNOT_TELL,,,1.0,0.5101,1.0,4,4,0.5101,1.0,TOO_WIDE_TO_RESOLVE,,,
-/by_product/horizon,horizon,CANNOT_TELL,,,0.8,0.3755,0.9638,5,4,0.3755,0.9638,TOO_WIDE_TO_RESOLVE,,,
 /by_product/bitbucket,bitbucket,CANNOT_TELL,,,1.0,0.4385,1.0,3,3,0.4385,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/ghc,ghc,CANNOT_TELL,,,0.75,0.3006,0.9544,4,3,0.3006,0.9544,TOO_WIDE_TO_RESOLVE,,,
+/by_product/horizon,horizon,CANNOT_TELL,,,0.6,0.2307,0.8824,5,3,0.2307,0.8824,TOO_WIDE_TO_RESOLVE,,,
 /by_product/kindle,kindle,CANNOT_TELL,,,0.25,0.0889,0.5323,12,3,0.0889,0.5323,TOO_WIDE_TO_RESOLVE,,,
 /by_product/magento,magento,CANNOT_TELL,,,1.0,0.4385,1.0,3,3,0.4385,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/redhat-build-of-openjdk,redhat-build-of-openjdk,CANNOT_TELL,,,1.0,0.4385,1.0,3,3,0.4385,1.0,TOO_WIDE_TO_RESOLVE,,,

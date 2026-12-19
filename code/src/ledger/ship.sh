@@ -109,6 +109,7 @@ bash "$L/runcheck_gate.sh" || refuse "the Check a Run page and the qia-check pac
 node "$B/indahl-ai/tests/stats_regression.mjs" > $GT/stats_regression.log 2>&1 || { cat $GT/stats_regression.log; refuse "the statistics checker failed its regression tests (stats_regression.mjs)"; }   # 15 Nov 2026 (the referee): pins the &lt; reader bug, unicode minus, df rounding and the slash rule
 gate source_gate 1 python3 "$B/qia_leads/matrix_page/source_gate.py"
 python3 "$B/qia_leads/matrix_page/render_list.py" --check || refuse "the /qia/list page and list.json disagree (render_list.py --check)"   # 11 Nov
+python3 "$B/brigade/screen_gate.py" || refuse "the QIA list carries a row screened REMOVE, a non-Latin title with no translation, or a new row with no screen verdict (brigade/screen_gate.py, 19 Dec 2026)"   # Seat: runs before every list ship
 gate findable 1 python3 "$B/indahl-ai/findable.py" --gate   # 10 Nov: every served page's JSON-LD parses and each Dataset has the fields Google requires
 gate entities 1 python3 "$B/indahl-ai/entities.py" --gate   # 10 Nov evening: every entity page traces its rows to a served page or a brand-page row
 gate forecasters 1 python3 "$B/indahl-ai/forecasters.py" --gate   # 10 Nov: every /forecasters number traces to a desk feed or a ledger row, labels sit where the drawn intervals sit

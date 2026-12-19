@@ -7,7 +7,7 @@ def get(p):
     r = subprocess.run(['curl', '-s', '-m', '40', '-H', 'User-Agent: heuremen-sitecheck', '-w', '\n%{http_code}', 'https://indahl.ai' + p + ('&' if '?' in p else '?') + 'x=%d' % time.time()], capture_output=True, text=True)
     b, _, c = r.stdout.rpartition('\n'); return int(c or 0), b
 bad = []; tot = None; n = 0
-page = 1
+page = 0   # the pager is 0-based (listrows.js: page = max(0, ...)); starting at 1 skipped the first 50 rows
 while True:
     c, b = get('/qia/list/rows?page=%d' % page)
     if c != 200: bad.append(('rows page', page, c)); break
@@ -30,6 +30,7 @@ for i in banned.ids():
     if re.fullmatch(r'\d{4}\.\d{4,5}', i):
         c, _ = get('/qia/study/' + i)
         if c == 200: bad.append(('study page still served', i))
-note = '' if n == tot else ' (rows served %d vs total %d: pager quirk, every served page was read)' % (n, tot)
+if tot is not None and n != tot: bad.append('rows read %d of total %d: a page was skipped or the pager changed' % (n, tot))
+note = ''
 print('BAN LIVE CHECK:', 'CLEAN' if not bad else bad, '| list total', tot, '| rows read', n, '| pages', len(tp), note)
 sys.exit(1 if bad else 0)

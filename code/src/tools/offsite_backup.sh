@@ -20,8 +20,20 @@ sort -u -o $T/list.txt $T/list.txt
 mkdir -p $T/dbsnap; grep '\.db$' $T/list.txt | while read -r f; do mkdir -p "$T/dbsnap/$(dirname "$f")"; sqlite3 "$f" ".backup '$T/dbsnap/$f'" || exit 1; done
 grep -v '\.db$' $T/list.txt > $T/list2.txt; mv $T/list2.txt $T/list.txt
 tar -czf $T/bk/dbsnap_$D.tar.gz -C $T/dbsnap .
-while IFS= read -r f; do [ -f "$f" ] && printf '%s\n' "$f"; done < $T/list.txt > $T/list3.txt; mv $T/list3.txt $T/list.txt   # 25 Nov 2026: the 16:45 run died on a file deleted between listing and packing (rerun clean); re-check right before tar
-tar -czf $T/bk/internal_$D.tar.gz -T $T/list.txt   # 23 Nov 2026: a failed tar fails the backup (it used to upload a partial one)
+while IFS= read -r f; do [ -f "$f" ] || continue; if [ -r "$f" ]; then printf '%s\n' "$f"; else echo "$f" >> $T/unreadable.txt; fi; done < $T/list.txt > $T/list3.txt; mv $T/list3.txt $T/list.txt
+# 19 Dec 2026 (cause of the 14:11 failures): three empty mode-000 tombstones (product/models/T-100__smollm2-360m*.json, 8 Dec) made tar and rsync
+# exit non-zero. Unreadable files are skipped and NAMED in the pipe log, never silently dropped and never chmod-ed (they may be deliberate locks).
+[ -s $T/unreadable.txt ] && echo "$(date +%Y-%m-%dT%H:%M:%S) backup: skipped $(wc -l < $T/unreadable.txt | tr -d ' ') unreadable file(s): $(head -3 $T/unreadable.txt | tr '\n' ' ')" >> ~/forge/sagar/pipeline/pipe.log || true   # 25 Nov 2026: the 16:45 run died on a file deleted between listing and packing (rerun clean); re-check right before tar
+# 19 Dec 2026 (cause fix): three runs in a row died with "tar: Error exit delayed" while the Brigade was writing files all day: tar fails
+# when a file changes while it reads it. Freeze the list into a staging copy first (a copy of a changing file still completes), then tar
+# the frozen copy. rsync exit 24 = files vanished after listing (counted and logged, not fatal); any other rsync error fails the backup.
+mkdir -p $T/stage; set +e; rsync -a --files-from=$T/list.txt ./ $T/stage/ 2> $T/rsync_err.txt; RC=$?; set -e
+# rsync --files-from reports a file deleted after listing as rc 23 "No such file or directory", not 24: treat those as vanished too
+if [ $RC -eq 23 ] && ! grep -v "No such file or directory" $T/rsync_err.txt | grep -q "error"; then RC=24; grep -c "No such file" $T/rsync_err.txt | xargs -I{} echo "{} vanished" >> $T/rsync_err.txt; fi
+if [ $RC -ne 0 ] && [ $RC -ne 24 ]; then echo "offsite: rsync staging failed rc=$RC: $(head -3 $T/rsync_err.txt)"; exit 1; fi
+[ $RC -eq 24 ] && echo "$(date +%Y-%m-%dT%H:%M:%S) backup: $(grep -c -E "vanished|No such file" $T/rsync_err.txt) files vanished between listing and staging (not in this backup)" >> ~/forge/sagar/pipeline/pipe.log
+tar -czf $T/bk/internal_$D.tar.gz -C $T/stage .   # 23 Nov 2026: a failed tar fails the backup (it used to upload a partial one)
+rm -rf $T/stage
 tar -czf $T/bk/memory_$D.tar.gz -C ~/.claude/projects/-Users-heuremen memory
 K=~/Documents/"Heuremen LLC"/ACCOUNTS/offsite-backup-key; cd $T; tar -czf bk.tar.gz bk
 openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass file:"$K" -in bk.tar.gz -out bk_$D.tar.gz.enc

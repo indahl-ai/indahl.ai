@@ -1,7 +1,7 @@
 path,label,outcome,n,of,share,lo,hi,tested,unreleased,share_lo,share_hi,reason,wilson_lo,wilson_hi,products_tested
-/all,all,ABOVE,,,0.2409,0.1644,0.3231,411,99,0.1644,0.3231,,0.2021,0.2845,222
-/product_level/Products with at least one unreleased supported cycle,Products with at least one unreleased supported cycle,ABOVE,,,0.1982,0.1511,0.2556,222,44,0.1511,0.2556,,,,
-/product_level/Products where every tested supported cycle is unreleased,Products where every tested supported cycle is unreleased,ABOVE,,,0.1036,0.07,0.1507,222,23,0.07,0.1507,,,,
+/all,all,ABOVE,,,0.2324,0.1536,0.3127,413,96,0.1536,0.3127,,0.1943,0.2755,222
+/product_level/Products with at least one unreleased supported cycle,Products with at least one unreleased supported cycle,ABOVE,,,0.1937,0.1471,0.2507,222,43,0.1471,0.2507,,,,
+/product_level/Products where every tested supported cycle is unreleased,Products where every tested supported cycle is unreleased,ABOVE,,,0.0991,0.0664,0.1455,222,22,0.0664,0.1455,,,,
 /by_product/amazon-neptune,amazon-neptune,CANNOT_TELL,,,1.0,0.7961,1.0,15,15,0.7961,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/jira-service-management,jira-service-management,CANNOT_TELL,,,0.875,0.5291,0.9776,8,7,0.5291,0.9776,TOO_WIDE_TO_RESOLVE,,,
 /by_product/jira-software,jira-software,CANNOT_TELL,,,0.875,0.5291,0.9776,8,7,0.5291,0.9776,TOO_WIDE_TO_RESOLVE,,,
@@ -12,7 +12,6 @@ path,label,outcome,n,of,share,lo,hi,tested,unreleased,share_lo,share_hi,reason,w
 /by_product/horizon,horizon,CANNOT_TELL,,,0.6,0.2307,0.8824,5,3,0.2307,0.8824,TOO_WIDE_TO_RESOLVE,,,
 /by_product/kindle,kindle,CANNOT_TELL,,,0.25,0.0889,0.5323,12,3,0.0889,0.5323,TOO_WIDE_TO_RESOLVE,,,
 /by_product/magento,magento,CANNOT_TELL,,,1.0,0.4385,1.0,3,3,0.4385,1.0,TOO_WIDE_TO_RESOLVE,,,
-/by_product/redhat-build-of-openjdk,redhat-build-of-openjdk,CANNOT_TELL,,,1.0,0.4385,1.0,3,3,0.4385,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/amazon-elasticache-redis,amazon-elasticache-redis,CANNOT_TELL,,,1.0,0.3424,1.0,2,2,0.3424,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/apache-hadoop,apache-hadoop,CANNOT_TELL,,,0.6667,0.2077,0.9385,3,2,0.2077,0.9385,TOO_WIDE_TO_RESOLVE,,,
 /by_product/azure-devops-server,azure-devops-server,CANNOT_TELL,,,0.6667,0.2077,0.9385,3,2,0.2077,0.9385,TOO_WIDE_TO_RESOLVE,,,

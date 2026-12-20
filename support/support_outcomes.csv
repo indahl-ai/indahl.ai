@@ -1,7 +1,7 @@
 path,label,outcome,n,of,share,lo,hi,tested,unreleased,share_lo,share_hi,reason,wilson_lo,wilson_hi,products_tested
-/all,all,ABOVE,,,0.2409,0.164,0.3229,411,99,0.164,0.3229,,0.2021,0.2845,222
+/all,all,ABOVE,,,0.2409,0.1644,0.3231,411,99,0.1644,0.3231,,0.2021,0.2845,222
 /product_level/Products with at least one unreleased supported cycle,Products with at least one unreleased supported cycle,ABOVE,,,0.1982,0.1511,0.2556,222,44,0.1511,0.2556,,,,
-/product_level/Products where every tested supported cycle is unreleased,Products where every tested supported cycle is unreleased,ABOVE,,,0.0991,0.0664,0.1455,222,22,0.0664,0.1455,,,,
+/product_level/Products where every tested supported cycle is unreleased,Products where every tested supported cycle is unreleased,ABOVE,,,0.1036,0.07,0.1507,222,23,0.07,0.1507,,,,
 /by_product/amazon-neptune,amazon-neptune,CANNOT_TELL,,,1.0,0.7961,1.0,15,15,0.7961,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/jira-service-management,jira-service-management,CANNOT_TELL,,,0.875,0.5291,0.9776,8,7,0.5291,0.9776,TOO_WIDE_TO_RESOLVE,,,
 /by_product/jira-software,jira-software,CANNOT_TELL,,,0.875,0.5291,0.9776,8,7,0.5291,0.9776,TOO_WIDE_TO_RESOLVE,,,
@@ -26,7 +26,7 @@ path,label,outcome,n,of,share,lo,hi,tested,unreleased,share_lo,share_hi,reason,w
 /by_product/apache-couchdb,apache-couchdb,CANNOT_TELL,,,0.5,0.0945,0.9055,2,1,0.0945,0.9055,TOO_WIDE_TO_RESOLVE,,,
 /by_product/apache-lucene,apache-lucene,CANNOT_TELL,,,0.5,0.0945,0.9055,2,1,0.0945,0.9055,TOO_WIDE_TO_RESOLVE,,,
 /by_product/apache-subversion,apache-subversion,CANNOT_TELL,,,1.0,0.2065,1.0,1,1,0.2065,1.0,TOO_WIDE_TO_RESOLVE,,,
-/by_product/bamboo,bamboo,CANNOT_TELL,,,0.5,0.0945,0.9055,2,1,0.0945,0.9055,TOO_WIDE_TO_RESOLVE,,,
+/by_product/bamboo,bamboo,CANNOT_TELL,,,1.0,0.2065,1.0,1,1,0.2065,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/cachet,cachet,CANNOT_TELL,,,1.0,0.2065,1.0,1,1,0.2065,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/consul,consul,CANNOT_TELL,,,1.0,0.2065,1.0,1,1,0.2065,1.0,TOO_WIDE_TO_RESOLVE,,,
 /by_product/cortex-xdr,cortex-xdr,CANNOT_TELL,,,1.0,0.2065,1.0,1,1,0.2065,1.0,TOO_WIDE_TO_RESOLVE,,,

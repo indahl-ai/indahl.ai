@@ -1,20 +1,20 @@
 {
  "feed": "https://indahl.ai/cadence/live.json",
- "feed_sha256": "52ae15449e8e216b6c43cb697226ead98f642b4def970247b9ac6a385c792a6f",
+ "feed_sha256": "9d62f90aeeaad00df3e803f153f1aa5aaed8494713a9f3455b3a704e231707dc",
  "headline": {
   "desk": "CADENCE",
-  "display": "730 of 1,339",
+  "display": "740 of 1,339",
   "hi": null,
   "keys": [
-   730,
+   740,
    1339
   ],
   "lo": null,
-  "n": 730,
+  "n": 740,
   "of": 1339,
   "outcome": null,
-  "value": 730
+  "value": 740
  },
- "read_at": "2026-12-19T23:49:49Z",
- "stamp": "19 Dec 23:48"
+ "read_at": "2026-12-20T03:49:16Z",
+ "stamp": "20 Dec 03:48"
 }

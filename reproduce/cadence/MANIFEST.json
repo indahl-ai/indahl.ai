@@ -20,11 +20,11 @@
   {
    "bytes": 130182,
    "gzip_added": true,
-   "modified": "2026-12-18T23:48:47Z",
+   "modified": "2026-12-20T00:48:48Z",
    "path": "data/portal_cdc.json",
-   "sha256": "bb17a71da9ae119727c78ca1a1b70c2440c0e7e3dafcdb9a8e1796b74d14add4",
+   "sha256": "519008dffca9864838dd4d919bdce713bcf1a212086d33285c962d43b7b3edb8",
    "stored": "data/portal_cdc.json.gz",
-   "stored_sha256": "bc916afc72337f0f71ccd0b9aad08a84d1d81ae3b2e50e2c4dc2d6d0c4f85dce"
+   "stored_sha256": "b34564e0d3c6bf96c29dc390ff607d988e2cca2a6f23c42f894619eb5218110a"
   },
   {
    "bytes": 2303287,
@@ -36,13 +36,13 @@
    "stored_sha256": "3d59e2773ba9152d72fbd1e73be11fcd8e8b14bdc3d027e18c44b08867919753"
   },
   {
-   "bytes": 98897,
+   "bytes": 98898,
    "gzip_added": true,
-   "modified": "2026-12-19T02:48:07Z",
+   "modified": "2026-12-20T03:48:08Z",
    "path": "data/portal_energy.json",
-   "sha256": "a1f4907df890d9465ebc4dcacfc39e445a0b8d0d495bde87018b07e9c6075c8c",
+   "sha256": "2236ec9ab33a143d166ee67e28b9a21f260d8f517eac70baf3c748775598a2cf",
    "stored": "data/portal_energy.json.gz",
-   "stored_sha256": "0f31873235155b63130bdc00bfbfa373568f09d6fc3ef408a9e222735fb5e6e1"
+   "stored_sha256": "ea5edaff9e3cd73360cddc74e828f400f1e883e0c95cd1478dd321364187fd21"
   },
   {
    "bytes": 39052,
@@ -72,16 +72,16 @@
    "stored_sha256": "f88a2e593e6dc3c3531df75d338ffbb76a195e3e4a17bd82e354572de6c08075"
   },
   {
-   "bytes": 59,
+   "bytes": 60,
    "gzip_added": true,
-   "modified": "2026-12-19T01:48:03Z",
+   "modified": "2026-12-20T02:48:05Z",
    "path": "data/portal_veterans_affairs.json",
-   "sha256": "b33d5637ae5dc581cc6276b781313ec76e30f3136af564c76bf649b8d22a9263",
+   "sha256": "ca37b8ae869eded318a5cfc8ed0582c7326f5d5ee82cb72be1c194184134ba23",
    "stored": "data/portal_veterans_affairs.json.gz",
-   "stored_sha256": "fe69b49bdc9586617eab0b80b9efe8a7138c1f8217b22e058bf21897c48c73df"
+   "stored_sha256": "52ccfbb173298c86b696ceff8f2e6ad937b6a39498cc5d689e9379390f46f4b9"
   }
  ],
- "made": "2026-12-19T23:49:49Z",
+ "made": "2026-12-20T03:49:16Z",
  "mode": "inputs",
  "name": "CADENCE",
  "reference": [

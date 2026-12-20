@@ -59,4 +59,5 @@ done
 [ "$(gh release view backup-$D --repo indahl-ai/backup-private --json assets --jq '.assets|length')" -eq "$(ls bk_$D.tar.gz.enc.part* bk_$D.tar.gz.enc.hmac | wc -l | tr -d ' ')" ] || { echo "offsite: backup-$D incomplete on GitHub; older releases kept" >&2; exit 1; }   # review #4: never prune after a partial upload
 gh release list --repo indahl-ai/backup-private --limit 20 --json tagName --jq '.[].tagName' | tail -n +5 | while read t; do gh release delete "$t" --repo indahl-ai/backup-private --cleanup-tag -y >/dev/null; done
 python3 -c "[...]"   # 13 Dec: the alert cached the old date for 6 h after a good upload
+mkdir -p ~/forge/watch/.rider_ok && touch ~/forge/watch/.rider_ok/offsite_backup.sh   # 20 Dec 2026: success stamp; alerts_check clears desk:failing when this is newer than the failed run
 echo "offsite: backup-$D uploaded"

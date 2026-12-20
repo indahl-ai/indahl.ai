@@ -1,3 +1,3 @@
 path,label,outcome,n,of,share,lo,hi,share_lo,share_hi,reason,awaiting,events
-/headline,headline,CONSISTENT,0,1302,0.0,0.0,0.0029,0.0,0.0029,,134,
-/ever,ever,,54,1303,0.0414,0.0319,0.0537,0.0319,0.0537,,,137
+/headline,headline,CONSISTENT,2,1307,0.0015,0.0004,0.0056,0.0004,0.0056,,137,
+/ever,ever,,55,1308,0.042,0.0324,0.0543,0.0324,0.0543,,,140

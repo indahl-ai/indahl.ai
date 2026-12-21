@@ -1,7 +1,7 @@
 path,label,outcome,n,of,share,lo,hi,posted,no_results,in_review,share_no_results,reason,sponsors,defined,completed_after,scored,share_lo,share_hi,largest_sponsor_n
 /all,all,ABOVE,22586,,0.215,0.2097,0.2205,17729,4857,0,0.215,,,,,,,,
 /all/sponsor_clustered,sponsor_clustered,,,,,0.1953,0.2348,,,,,,5300,"2026-11-10, after the data",,,,,
-/lag_zone,lag_zone,ABOVE,322,,0.5559,0.5013,0.6092,143,179,0,0.5559,,,,2025-09-20,False,,,
+/lag_zone,lag_zone,ABOVE,322,,0.5559,0.5013,0.6092,143,179,0,0.5559,,,,2025-09-21,False,,,
 /by_class/FED,FED,ABOVE,241,,0.2324,0.1835,0.2896,185,56,0,0.2324,,51,,,,,,
 /by_class/INDIV,INDIV,ABOVE,24,,0.4583,0.2789,0.6493,13,11,0,0.4583,,18,,,,,,
 /by_class/INDUSTRY,INDUSTRY,ABOVE,11343,,0.2156,0.2082,0.2233,8897,2446,0,0.2156,,2938,,,,,,

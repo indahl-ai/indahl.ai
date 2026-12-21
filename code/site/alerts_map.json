@@ -3622,7 +3622,7 @@
 "ares": {
 "div": "hermes",
 "every": "checked about every 30 minutes",
-"every_min": 25,
+"every_min": 26,
 "mode": "outcome",
 "name": "ARES",
 "src": "ledger pass",
@@ -3631,7 +3631,7 @@
 "argus": {
 "div": "hermes",
 "every": "checked about every 30 minutes",
-"every_min": 25,
+"every_min": 26,
 "mode": "outcome",
 "name": "ARGUS",
 "src": "ledger pass",
@@ -3777,7 +3777,7 @@
 "deus": {
 "div": "hermes",
 "every": "checked about every 30 minutes",
-"every_min": 25,
+"every_min": 26,
 "mode": "outcome",
 "name": "DEUS",
 "src": "ledger pass",
@@ -3981,7 +3981,7 @@
 "prometheus": {
 "div": "hermes",
 "every": "checked about every 30 minutes",
-"every_min": 25,
+"every_min": 26,
 "mode": "outcome",
 "name": "PROMETHEUS",
 "src": "ledger pass",
@@ -4172,7 +4172,7 @@
 "voightkampff": {
 "div": "hermes",
 "every": "checked about every 30 minutes",
-"every_min": 25,
+"every_min": 26,
 "mode": "outcome",
 "name": "VOIGHT-KAMPFF",
 "src": "ledger pass",
@@ -4313,5 +4313,5 @@
 ]
 }
 },
-"tick_min": 2.08
+"tick_min": 2.14
 }

@@ -1,12 +1,12 @@
 path,label,outcome,n,of,share,lo,hi,rows,inside,above,below,cannot_tell,not_yet,reason,share_beyond_1_sigma,shift_rows,time_rows,time_inside_3_sigma
-/cells[0],cells[0],BELOW,,,0.9719,0.9548,0.9826,6735,553,9,7,247,5919,,0.13,569,389,382
-/cells[1],cells[1],CANNOT_TELL,,,0.9961,0.978,0.9993,323,253,0,1,63,6,STRADDLES_EDGE,0.043,254,157,155
+/cells[0],cells[0],BELOW,,,0.972,0.955,0.9827,6735,555,9,7,247,5917,,0.13,571,391,384
+/cells[1],cells[1],CANNOT_TELL,,,0.9961,0.9782,0.9993,323,255,0,1,63,4,STRADDLES_EDGE,0.043,256,159,157
 /cells[2],cells[2],CANNOT_TELL,,,0.9918,0.955,0.9986,147,121,1,0,11,14,STRADDLES_EDGE,0.066,122,109,107
 /cells[3],cells[3],BELOW,,,0.9278,0.8825,0.9565,6273,180,8,6,173,5906,,0.284,194,123,120
 /august_2026,august_2026,CANNOT_TELL,,,1.0,0.7847,1.0,21,14,0,0,7,0,STRADDLES_EDGE,0.286,14,4,4
-/dependence/cells[0]/without,without,CANNOT_TELL,,,,0.978,0.9974,,393,,,,,STRADDLES_EDGE,,,,
+/dependence/cells[0]/without,without,CANNOT_TELL,,,,0.9781,0.9974,,395,,,,,STRADDLES_EDGE,,,,
 /dependence/cells[0]/against_2d,against_2d,BELOW,,,,,,,,,,,,,,,,
-/dependence/cells[1]/without,without,CANNOT_TELL,,,,0.9773,0.9993,,245,,,,,STRADDLES_EDGE,,,,
+/dependence/cells[1]/without,without,CANNOT_TELL,,,,0.9775,0.9993,,247,,,,,STRADDLES_EDGE,,,,
 /dependence/cells[1]/against_2d,against_2d,CANNOT_TELL,,,,,,,,,,,,STRADDLES_EDGE,,,,
 /dependence/cells[2]/without,without,CANNOT_TELL,,,,0.9547,0.9985,,120,,,,,STRADDLES_EDGE,,,,
 /dependence/cells[2]/against_2d,against_2d,CANNOT_TELL,,,,,,,,,,,,STRADDLES_EDGE,,,,

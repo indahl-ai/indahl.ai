@@ -1,9 +1,9 @@
 path,label,outcome,n,of,share,lo,hi,portal,read,datasets_total,stating_cadence,series,readable,consistent,below,cannot_tell,on_cadence,at_bound,outcome_rule,below_share
 /portals[0],portals[0],,,,,,,CMS,22 Dec 00:48,3582,3582,159,159,136,23,0,136,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
-/portals[1],portals[1],,,,,,,CDC,21 Dec 01:48,1416,343,206,147,130,17,59,130,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
+/portals[1],portals[1],,,,,,,CDC,22 Dec 02:48,1416,343,206,147,130,17,59,130,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
 /portals[2],portals[2],,,,,,,HealthData.gov,21 Dec 08:48,10483,5034,1729,583,272,311,1146,272,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
-/portals[3],portals[3],,,,,,,Veterans Affairs,21 Dec 03:47,2084,0,0,0,0,0,0,0,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
-/portals[4],portals[4],,,,,,,Energy,21 Dec 04:48,487,309,130,103,1,102,27,1,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
-/portals[5],portals[5],,,,,,,Labor,21 Dec 05:48,404,333,264,223,32,191,41,32,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
+/portals[3],portals[3],,,,,,,Veterans Affairs,22 Dec 04:47,2084,0,0,0,0,0,0,0,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
+/portals[4],portals[4],,,,,,,Energy,22 Dec 05:48,487,309,130,103,1,102,27,1,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
+/portals[5],portals[5],,,,,,,Labor,22 Dec 06:48,404,333,264,223,32,191,41,32,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
 /portals[6],portals[6],,,,,,,HealthCare.gov,21 Dec 07:48,347,122,122,122,26,96,0,26,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",
 /portals[7],portals[7],,,,,,,BLS,21 Dec 12:48,31,2,2,2,0,2,0,0,0,"margin 2 x interval minus age, bound 0, no tolerance, closed edge (PLAN_ADDENDUM_std2.md)",

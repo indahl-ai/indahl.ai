@@ -1,38 +1,38 @@
 path,label,outcome,n,of,share,lo,hi,updated,stations,forecasts_stored,period_rows,periods_stored,negative_lead_rows,periods_scored,unscorable,not_stated,periods_in_no_cell,periods_in_cells,cell_periods,original_rule,primary,outcome_rule,bin,lead,mean_stated,observed,reason
-/,,,,,,,,22 Dec 02:48,30,6430,32367,7882,6586,3209,47,0,41,3168,9359,"Any hourly amount above zero, or a present-weather entry for rain, drizzle, snow, sleet, hail, showers or thunderstorm (PLAN.md, committed 28 Oct 2026 before any forecast was stored). Kept beside the primary reading, never deleted.",measurable,"PLAN_ADDENDUM_std2.md (12 Nov 2026): point figure, no tolerance, ABOVE, BELOW or CANNOT_TELL, under 30 periods TOO_WIDE_TO_RESOLVE",,,,,
-/cells[0],cells[0],ABOVE,1998,,,1.77,3.11,,,,,,,,,,,,,,,,0 to 5,under 12 hours,0.93,2.35,
+/,,,,,,,,22 Dec 06:48,30,6450,32467,7908,6606,3215,47,0,41,3174,9373,"Any hourly amount above zero, or a present-weather entry for rain, drizzle, snow, sleet, hail, showers or thunderstorm (PLAN.md, committed 28 Oct 2026 before any forecast was stored). Kept beside the primary reading, never deleted.",measurable,"PLAN_ADDENDUM_std2.md (12 Nov 2026): point figure, no tolerance, ABOVE, BELOW or CANNOT_TELL, under 30 periods TOO_WIDE_TO_RESOLVE",,,,,
+/cells[0],cells[0],ABOVE,1999,,,1.77,3.11,,,,,,,,,,,,,,,,0 to 5,under 12 hours,0.93,2.35,
 /cells[1],cells[1],ABOVE,1954,,,2.17,3.65,,,,,,,,,,,,,,,,0 to 5,12 to 24 hours,0.72,2.81,
-/cells[2],cells[2],ABOVE,1990,,,3.33,5.09,,,,,,,,,,,,,,,,0 to 5,24 to 48 hours,0.83,4.12,
-/cells[3],cells[3],ABOVE,364,,,25.73,35.12,,,,,,,,,,,,,,,,10 to 20,under 12 hours,14.49,30.22,
+/cells[2],cells[2],ABOVE,1991,,,3.33,5.08,,,,,,,,,,,,,,,,0 to 5,24 to 48 hours,0.83,4.12,
+/cells[3],cells[3],ABOVE,365,,,25.66,35.03,,,,,,,,,,,,,,,,10 to 20,under 12 hours,14.5,30.14,
 /cells[4],cells[4],ABOVE,342,,,27.16,36.99,,,,,,,,,,,,,,,,10 to 20,12 to 24 hours,14.4,31.87,
-/cells[5],cells[5],ABOVE,440,,,26.56,35.14,,,,,,,,,,,,,,,,10 to 20,24 to 48 hours,14.71,30.68,
-/cells[6],cells[6],ABOVE,165,,,64.84,78.4,,,,,,,,,,,,,,,,30 to 40,under 12 hours,35.12,72.12,
-/cells[7],cells[7],ABOVE,171,,,58.7,72.76,,,,,,,,,,,,,,,,30 to 40,12 to 24 hours,34.95,66.08,
-/cells[8],cells[8],ABOVE,268,,,49.98,61.79,,,,,,,,,,,,,,,,30 to 40,24 to 48 hours,34.97,55.97,
+/cells[5],cells[5],ABOVE,441,,,26.49,35.07,,,,,,,,,,,,,,,,10 to 20,24 to 48 hours,14.71,30.61,
+/cells[6],cells[6],ABOVE,166,,,64.4,77.99,,,,,,,,,,,,,,,,30 to 40,under 12 hours,35.14,71.69,
+/cells[7],cells[7],ABOVE,172,,,58.33,72.38,,,,,,,,,,,,,,,,30 to 40,12 to 24 hours,34.98,65.7,
+/cells[8],cells[8],ABOVE,269,,,49.79,61.57,,,,,,,,,,,,,,,,30 to 40,24 to 48 hours,34.96,55.76,
 /cells[9],cells[9],ABOVE,139,,,80.46,91.65,,,,,,,,,,,,,,,,50 to 60,under 12 hours,54.96,87.05,
 /cells[10],cells[10],ABOVE,140,,,75.76,88.2,,,,,,,,,,,,,,,,50 to 60,12 to 24 hours,54.54,82.86,
 /cells[11],cells[11],ABOVE,186,,,67.46,79.95,,,,,,,,,,,,,,,,50 to 60,24 to 48 hours,54.7,74.19,
-/cells[12],cells[12],ABOVE,120,,,88.45,97.15,,,,,,,,,,,,,,,,70 to 80,under 12 hours,74.72,94.17,
-/cells[13],cells[13],ABOVE,120,,,88.45,97.15,,,,,,,,,,,,,,,,70 to 80,12 to 24 hours,74.88,94.17,
-/cells[14],cells[14],ABOVE,200,,,83.34,92.21,,,,,,,,,,,,,,,,70 to 80,24 to 48 hours,74.72,88.5,
-/cells[15],cells[15],ABOVE,238,,,97.66,99.93,,,,,,,,,,,,,,,,90 to 100,under 12 hours,96.45,99.58,
-/cells[16],cells[16],CANNOT_TELL,235,,,93.43,98.27,,,,,,,,,,,,,,,,90 to 100,12 to 24 hours,96.7,96.6,STRADDLES_EDGE
-/cells[17],cells[17],CANNOT_TELL,289,,,91.61,96.83,,,,,,,,,,,,,,,,90 to 100,24 to 48 hours,96.14,94.81,STRADDLES_EDGE
-/measurable/cells[0],cells[0],CANNOT_TELL,1989,,,0.42,1.18,,,,,,,,,,,,,,,,0 to 5,under 12 hours,0.93,0.7,STRADDLES_EDGE
-/measurable/cells[1],cells[1],CANNOT_TELL,1945,,,0.43,1.2,,,,,,,,,,,,,,,,0 to 5,12 to 24 hours,0.72,0.72,STRADDLES_EDGE
-/measurable/cells[2],cells[2],ABOVE,1981,,,0.94,1.98,,,,,,,,,,,,,,,,0 to 5,24 to 48 hours,0.83,1.36,
-/measurable/cells[3],cells[3],CANNOT_TELL,363,,,9.4,16.19,,,,,,,,,,,,,,,,10 to 20,under 12 hours,14.49,12.4,STRADDLES_EDGE
-/measurable/cells[4],cells[4],CANNOT_TELL,341,,,9.5,16.55,,,,,,,,,,,,,,,,10 to 20,12 to 24 hours,14.4,12.61,STRADDLES_EDGE
-/measurable/cells[5],cells[5],CANNOT_TELL,438,,,9.98,16.24,,,,,,,,,,,,,,,,10 to 20,24 to 48 hours,14.72,12.79,STRADDLES_EDGE
-/measurable/cells[6],cells[6],CANNOT_TELL,164,,,34.78,49.73,,,,,,,,,,,,,,,,30 to 40,under 12 hours,35.12,42.07,STRADDLES_EDGE
-/measurable/cells[7],cells[7],CANNOT_TELL,170,,,32.94,47.51,,,,,,,,,,,,,,,,30 to 40,12 to 24 hours,34.95,40.0,STRADDLES_EDGE
-/measurable/cells[8],cells[8],CANNOT_TELL,268,,,26.44,37.51,,,,,,,,,,,,,,,,30 to 40,24 to 48 hours,34.97,31.72,STRADDLES_EDGE
+/cells[12],cells[12],ABOVE,121,,,88.54,97.17,,,,,,,,,,,,,,,,70 to 80,under 12 hours,74.76,94.21,
+/cells[13],cells[13],ABOVE,121,,,88.54,97.17,,,,,,,,,,,,,,,,70 to 80,12 to 24 hours,74.93,94.21,
+/cells[14],cells[14],ABOVE,201,,,83.42,92.25,,,,,,,,,,,,,,,,70 to 80,24 to 48 hours,74.75,88.56,
+/cells[15],cells[15],ABOVE,240,,,97.68,99.93,,,,,,,,,,,,,,,,90 to 100,under 12 hours,96.42,99.58,
+/cells[16],cells[16],CANNOT_TELL,236,,,93.45,98.27,,,,,,,,,,,,,,,,90 to 100,12 to 24 hours,96.69,96.61,STRADDLES_EDGE
+/cells[17],cells[17],CANNOT_TELL,290,,,91.64,96.84,,,,,,,,,,,,,,,,90 to 100,24 to 48 hours,96.14,94.83,STRADDLES_EDGE
+/measurable/cells[0],cells[0],CANNOT_TELL,1998,,,0.42,1.17,,,,,,,,,,,,,,,,0 to 5,under 12 hours,0.93,0.7,STRADDLES_EDGE
+/measurable/cells[1],cells[1],CANNOT_TELL,1953,,,0.43,1.2,,,,,,,,,,,,,,,,0 to 5,12 to 24 hours,0.72,0.72,STRADDLES_EDGE
+/measurable/cells[2],cells[2],ABOVE,1990,,,0.93,1.97,,,,,,,,,,,,,,,,0 to 5,24 to 48 hours,0.83,1.36,
+/measurable/cells[3],cells[3],CANNOT_TELL,365,,,9.34,16.1,,,,,,,,,,,,,,,,10 to 20,under 12 hours,14.5,12.33,STRADDLES_EDGE
+/measurable/cells[4],cells[4],CANNOT_TELL,342,,,9.47,16.51,,,,,,,,,,,,,,,,10 to 20,12 to 24 hours,14.4,12.57,STRADDLES_EDGE
+/measurable/cells[5],cells[5],CANNOT_TELL,441,,,9.91,16.13,,,,,,,,,,,,,,,,10 to 20,24 to 48 hours,14.71,12.7,STRADDLES_EDGE
+/measurable/cells[6],cells[6],CANNOT_TELL,166,,,34.34,49.17,,,,,,,,,,,,,,,,30 to 40,under 12 hours,35.14,41.57,STRADDLES_EDGE
+/measurable/cells[7],cells[7],CANNOT_TELL,172,,,32.53,46.99,,,,,,,,,,,,,,,,30 to 40,12 to 24 hours,34.98,39.53,STRADDLES_EDGE
+/measurable/cells[8],cells[8],CANNOT_TELL,269,,,26.33,37.38,,,,,,,,,,,,,,,,30 to 40,24 to 48 hours,34.96,31.6,STRADDLES_EDGE
 /measurable/cells[9],cells[9],CANNOT_TELL,139,,,48.53,64.78,,,,,,,,,,,,,,,,50 to 60,under 12 hours,54.96,56.83,STRADDLES_EDGE
 /measurable/cells[10],cells[10],CANNOT_TELL,140,,,49.57,65.72,,,,,,,,,,,,,,,,50 to 60,12 to 24 hours,54.54,57.86,STRADDLES_EDGE
 /measurable/cells[11],cells[11],CANNOT_TELL,186,,,45.53,59.74,,,,,,,,,,,,,,,,50 to 60,24 to 48 hours,54.7,52.69,STRADDLES_EDGE
-/measurable/cells[12],cells[12],ABOVE,120,,,76.59,89.62,,,,,,,,,,,,,,,,70 to 80,under 12 hours,74.72,84.17,
-/measurable/cells[13],cells[13],ABOVE,120,,,75.65,88.94,,,,,,,,,,,,,,,,70 to 80,12 to 24 hours,74.88,83.33,
-/measurable/cells[14],cells[14],CANNOT_TELL,200,,,67.51,79.59,,,,,,,,,,,,,,,,70 to 80,24 to 48 hours,74.72,74.0,STRADDLES_EDGE
-/measurable/cells[15],cells[15],CANNOT_TELL,237,,,94.03,98.56,,,,,,,,,,,,,,,,90 to 100,under 12 hours,96.46,97.05,STRADDLES_EDGE
-/measurable/cells[16],cells[16],BELOW,234,,,88.17,95.08,,,,,,,,,,,,,,,,90 to 100,12 to 24 hours,96.71,92.31,
-/measurable/cells[17],cells[17],BELOW,288,,,85.91,92.9,,,,,,,,,,,,,,,,90 to 100,24 to 48 hours,96.15,89.93,
+/measurable/cells[12],cells[12],ABOVE,121,,,76.77,89.71,,,,,,,,,,,,,,,,70 to 80,under 12 hours,74.76,84.3,
+/measurable/cells[13],cells[13],ABOVE,121,,,75.84,89.04,,,,,,,,,,,,,,,,70 to 80,12 to 24 hours,74.93,83.47,
+/measurable/cells[14],cells[14],CANNOT_TELL,201,,,67.66,79.69,,,,,,,,,,,,,,,,70 to 80,24 to 48 hours,74.75,74.13,STRADDLES_EDGE
+/measurable/cells[15],cells[15],CANNOT_TELL,240,,,94.1,98.58,,,,,,,,,,,,,,,,90 to 100,under 12 hours,96.42,97.08,STRADDLES_EDGE
+/measurable/cells[16],cells[16],BELOW,236,,,88.27,95.12,,,,,,,,,,,,,,,,90 to 100,12 to 24 hours,96.69,92.37,
+/measurable/cells[17],cells[17],BELOW,290,,,86.01,92.95,,,,,,,,,,,,,,,,90 to 100,24 to 48 hours,96.14,90.0,

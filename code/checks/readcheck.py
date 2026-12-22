@@ -14,7 +14,8 @@ CORE = [('I', 'the none built first, like for like; what the gate drops, by arm'
 # 21 Nov 2026: X (THE CAUSE) joined the core. Entries dated before X_FROM are checked without it, so committed blocks stay valid.
 # The automated writers (desk make_rows.py, fidelity ledger_rows.py, ledger/downloads.py, ledger/zenodo_sync.py) carry an X line from the same change.
 X_FROM = '2026-11-21 18:15'
-PACKS = {'Q': [('QA', "vendor's number is the same quantity; record the job ran under; rebuttal tested"), ('QB', 'idle/none like for like, same job'),
+PACKS = {'S': [('S1', 'the Standard checklist, parts A and B: tallies of yes / no / cannot tell / n/a')],
+         'Q': [('QA', "vendor's number is the same quantity; record the job ran under; rebuttal tested"), ('QB', 'idle/none like for like, same job'),
                ('QC', 'known-good, floor, ceiling, synth plants every alternative'), ('QD', 'four outcomes, copies by gap, chips by value, units'),
                ('QE', 'more than two answers; post hoc labelled; no mechanism named'), ('QF', 'history and times from the job record; plans before jobs'),
                ('QG', 'referees got raw files; flags acted on; paper, site and bill agree')],

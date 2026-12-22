@@ -25,7 +25,7 @@ def patch(path, pairs):
     open(D + '/' + path, 'w', encoding='utf-8').write(t)
 import re as _re
 rc = open(D + '/check-block/readcheck.py', encoding='utf-8').read()
-a0 = rc.index("PACKS = {'Q'"); a1 = rc.index("         'L': [")
+a0 = rc.index("PACKS = {"); a1 = rc.index("         'L': [")   # drops every pack before L (S, Q); 22 Dec: S was added first and broke the old Q-anchored cut
 rc = rc[:a0] + "PACKS = {" + rc[a1 + len("         "):]
 b0 = rc.index(",\n         'O': ["); b1 = rc.index("]}", b0)
 rc = rc[:b0] + "}" + rc[b1 + 2:]

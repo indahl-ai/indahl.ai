@@ -16,5 +16,8 @@ for n in sorted(os.listdir(S)):
     if not n.lower().endswith('.pdf'): continue
     if n not in frozen: bad.append('%s is not frozen (freeze it once, on purpose)' % n)
     elif h(os.path.join(S, n)) != frozen[n]: bad.append('%s changed after it was published' % n)
+for n in sorted(k for k in frozen if '/' in k):   # 22 Dec 2026: published PDFs outside qia-site (path from forge)
+    p = os.path.join(L, '..', n)
+    if not os.path.exists(p) or h(p) != frozen[n]: bad.append('%s changed or is missing after it was published' % n)
 if bad: print('FROZEN DOWNLOADS: REFUSED'); print('\n'.join('  ' + b for b in bad)); sys.exit(1)
 print('frozen downloads: %d PDFs unchanged' % sum(1 for n in os.listdir(S) if n.lower().endswith('.pdf')))

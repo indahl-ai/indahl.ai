@@ -75,6 +75,8 @@ def check(method, url, token):
     import re
     m = re.search(r'/deposit/depositions/(\d+)/actions/publish\b', url or '')
     if not m or str(method).upper() != 'POST': return
+    hold = os.path.expanduser('~/forge/ledger/ZENODO_HOLD.txt')      # 30 Dec 2026, the owner: nothing publishes while this file exists
+    if os.path.exists(hold): raise SystemExit('REFUSED (Zenodo hold): ' + open(hold).read().strip())
     did = int(m.group(1)); api = url[:url.index('/deposit/depositions/')]
     dep = json.loads(urllib.request.urlopen(urllib.request.Request(f'{api}/deposit/depositions/{did}', headers={'Authorization': 'Bearer ' + token}), timeout=60).read())
     concept = str(dep.get('conceptrecid'))

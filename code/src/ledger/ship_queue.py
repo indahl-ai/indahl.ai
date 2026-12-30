@@ -206,6 +206,10 @@ def run():
                 if stale: save(rows)
             while True:
                 hold_for_clock()
+                # 22 Dec 2026: any active ledger/*HOLD* (holds.py) stops the runner before it takes a request; requests wait in line, nothing ships.
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from holds import active_holds as _ah
+                _hh = _ah()
+                if _hh: print('%s ship_queue: held by %s; requests wait in line' % (ts(), ', '.join('ledger/' + n for n, _, _ in _hh)), flush=True); break
                 reqs = take()
                 if not reqs: break
                 labels = []

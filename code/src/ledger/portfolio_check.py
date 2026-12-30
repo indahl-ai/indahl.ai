@@ -16,6 +16,15 @@ SKIP = {
     '24295081': 'QIA list pack, reached from indahl.ai',
     '24311491': 'IRIS list pack, reached from indahl.ai',
 }
+# 22 Dec 2026, his word: these stay off heuremen.com, which carries the papers and the Standard; anyone who wants them finds them on indahl.ai.
+# Keyed by Zenodo CONCEPT id so every new version inherits the skip: the 20 Dec versions got new record ids, missed the record-id SKIP
+# above, and raised portfolio:missing for two days.
+SKIP_CONCEPT = {
+    '23764147': 'heuremen.org site, paper sources and experiment code snapshots, every version (on indahl.ai)',
+    '23764106': 'indahl.ai live records, code and plans snapshots, every version (on indahl.ai)',
+    '23764163': 'nodes second-seat probes snapshots, every version, internal plumbing',
+    '23764161': 'faultsguards catalogue as data, every version (on indahl.ai)',
+}
 # Pulled work: must NOT appear on heuremen.com. The owner 16 Dec.
 PULLED = {'24296305': 'A Pinned Model Is Not a Stable Tool (pulled, not up to the Heuremen Standard)'}
 UA = {'User-Agent': 'heuremen-portfolio-check'}
@@ -40,7 +49,7 @@ def scan():
         if not any(c.get('name') in OURS for c in m.get('creators', [])): continue
         if rid in PULLED: continue
         cid = str(h.get('conceptrecid') or '')   # 16 Dec 2026: desk packs version nightly; the page links the all-versions DOI, which always resolves to the newest
-        if rid in SKIP or ('zenodo.' + rid) in page or (cid and ('zenodo.' + cid) in page): continue
+        if rid in SKIP or cid in SKIP_CONCEPT or ('zenodo.' + rid) in page or (cid and ('zenodo.' + cid) in page): continue
         missing.append('%s %s' % (rid, m['title'][:60]))
     for rid, why in PULLED.items():
         if ('zenodo.' + rid) in page: missing.append('PULLED WORK ON PAGE: %s %s' % (rid, why))

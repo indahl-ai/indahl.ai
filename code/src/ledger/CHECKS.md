@@ -25,6 +25,9 @@ packs: P,O
 - O4: holds: failures write notify_state/<name>_status.json and watch/alerts_check.py 2d opens an alert for the operator
 - O5: holds: webhooks_send.py and websub_ping.py run on the bus's /usr/bin/python3 3.9, push_send.py on notify_state/venv (pywebpush 2.5.0). Absolute paths
 - O6: n/a: no GPU job
+- P8: holds: added 30 Dec 2026 after the ship, the live calendar.ics opens and closes as a calendar with every event dated, and airq/changes.xml parses as a feed
+- O3: n/a: added 30 Dec 2026, this change starts no job on a graphics card
+- O6: n/a: added 30 Dec 2026, this change starts no job on a graphics card
 
 ## 2026-11-10 12:20 LIVE HEADLINES: one live_headline ledger row per live desk headline (cold read row 12), check_ledger reads each against its feed, value rows on a material change only
 packs: P,O
@@ -178,6 +181,9 @@ packs: P,O
 - O4: holds: a gate failure stops the ship, a guard refusal opens the operator alert through alert_receipts
 - O5: holds: standard library only
 - O6: n/a: no GPU job
+- V: n/a: added 30 Dec 2026, no measurement is read, so no ruler applies
+- O3: n/a: added 30 Dec 2026, this change starts no job on a graphics card
+- O6: n/a: added 30 Dec 2026, this change starts no job on a graphics card
 
 ## 2026-11-10 19:40 REPRODUCE FOLLOW-UP: kits for AIRQ, AILUMINATE and TORNADO, the clock pinned in every kit that runs a desk tick, a publish guard on every desk tick's KV put, PKGLICENSE summary-only name list, NEO --no-sbdb, REVISE keeps the BLS flat file
 packs: P,O

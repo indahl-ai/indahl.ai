@@ -30,15 +30,24 @@ def publish():
             try: shutil.copy2(P(v['canonical']), P(cp)); print(f'  copied {k} -> {cp}')
             except OSError as e: print(f'  FAILED   {k} -> {cp}: {type(e).__name__}')   # check() below counts it as MISSING or DIFFERS
     return check()
+def push_waiting():
+    import subprocess; return subprocess.run(['pgrep', '-f', 'public_push_after.sh'], capture_output=True).returncode == 0
 def live():
-    bad = 0
+    # 30 Dec 2026: files on GitHub are put there by the public push, which waits for the site lock the ship holds while it runs this check. Counting
+    # them here made the two wait on each other and the ship fail. While a push is waiting they print LIVE WAITS and don't count; the push then
+    # checks them itself (COPIES_ONLY=github, public_push_after.sh) and raises an alert if they're off.
+    bad = 0; only = os.environ.get('COPIES_ONLY') == 'github'; waiting = not only and push_waiting()
     for k, v in items():
         if not os.path.exists(P(v['canonical'])): print(f'  MISSING  {k}: canonical {v["canonical"]}'); bad += 1; continue   # control audit #8
         hc = h(open(P(v['canonical']), 'rb').read())
         for u in v.get('live', []):
+            gh = u.startswith('https://raw.githubusercontent.com/')
+            if only and not gh: continue
             try: b = urllib.request.urlopen(urllib.request.Request(u + ('&' if '?' in u else '?') + 'v=%d' % time.time(), headers={'User-Agent': 'copies.py', 'Cache-Control': 'no-cache'}), timeout=20).read(); hl = h(b)   # 23 Nov 2026: past the edge cache (max-age 3600); a fresh deploy read as LIVE OFF and rolled back
             except Exception as e: hl = 'ERR ' + type(e).__name__
-            ok = hl == hc; bad += not ok; print(f'  {"LIVE OK " if ok else "LIVE OFF"} {k}: {u} {hl}')
+            ok = hl == hc
+            if not ok and gh and waiting: print(f'  LIVE WAITS {k}: {u} {hl} (the public push has not run yet)'); continue
+            bad += not ok; print(f'  {"LIVE OK " if ok else "LIVE OFF"} {k}: {u} {hl}')
     print(f'live drift: {bad}'); return bad
 if __name__ == '__main__':
     sys.exit(1 if {'check': check, 'publish': publish, 'live': live}[sys.argv[1] if len(sys.argv) > 1 else 'check']() else 0)

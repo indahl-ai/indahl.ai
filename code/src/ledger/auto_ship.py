@@ -41,6 +41,13 @@ def main():
     since = time.time() - st.get('at', 0)
     if since < MIN_GAP: print(f'auto_ship: changed, but the last automatic ship was {int(since / 60)} min ago (gap {MIN_GAP // 3600} h)'); return 0
     if not lock_free(): print('auto_ship: changed, but the site lock is held; next tick'); return 0
+    # 22 Dec 2026: the automatic ship ran during the owner's site and Zenodo hold and was stopped only by unrelated gates; the hold lived in
+    # memory, not in a file this rider read. Every active ledger/*HOLD* file (holds.py) now stops the automatic ship before it requests one.
+    import sys as _s; _s.path.insert(0, L); from holds import active_holds
+    _h = active_holds()
+    if _h:
+        if os.path.exists(STATUS): os.remove(STATUS)
+        print('auto_ship: changed, but held by ' + ', '.join('ledger/' + n for n, _, _ in _h) + '; no ship requested'); return 0
     if dry: print(f'auto_ship: would ship now ({len(files)} desk summaries read, fingerprint changed)'); return 0
     msg = 'auto: desk feeds moved since the last ship, pages, packs, receipts and Zenodo follow'
     # 21 Nov 2026: the ship is requested from the ship queue (ledger/ship_request.sh) and this rider returns; the queue runner ships every

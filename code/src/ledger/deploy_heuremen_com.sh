@@ -36,4 +36,22 @@ done
 rm -rf "$T"
 [ "$P" = ok ] || die "live https://heuremen.com/the-heuremen.pdf is not the Zenodo file"
 [ "$C" = ok ] || die "live heuremen.com has no RESEARCH card with the DOI"
+# 25 Dec 2026: every sub-page is checked live too (only the PDF and the front card were)
+for d in starq; do
+  [ -f "$H/public/$d/index.html" ] || die "local page $d is missing"
+  G=""; for i in 1 2 3 4 5 6; do [ "$(curl -sfL "https://heuremen.com/$d/?v=$i$$" | md5 -q)" = "$(md5 -q "$H/public/$d/index.html")" ] && { G=ok; break; }; sleep 5; done
+  [ "$G" = ok ] || die "live https://heuremen.com/$d/ is not the local page"
+done
+# 26 Dec 2026: StarQA and Wavestack taken down on the owner's word (files in heuremen-home/taken_down_20261226). Both must land on the findings page, and nothing may link to them.
+for d in starqa wavestack; do
+  [ ! -e "$H/public/$d" ] || die "$d is back in public: the owner took it down 26 Dec"
+  ! grep -rqE "href=\"/$d" "$H/public" --include='*.html' || die "a page still links to /$d/"
+  G=""; for i in 1 2 3 4 5 6; do [ "$(curl -sL -o /dev/null -w '%{url_effective}' "https://heuremen.com/$d/?v=$i$$" | cut -d'?' -f1)" = "https://heuremen.org/findings.html" ] && { G=ok; break; }; sleep 5; done
+  [ "$G" = ok ] || die "https://heuremen.com/$d/ does not go to the findings page"
+done
+# 26 Dec 2026: the Findings PDF, live bytes against ours
+if [ -f "$H/public/heuremen-findings.pdf" ]; then G=""
+  for i in 1 2 3 4 5 6; do [ "$(curl -sfL "https://heuremen.com/heuremen-findings.pdf?v=$i$$" | md5 -q)" = "$(md5 -q "$H/public/heuremen-findings.pdf")" ] && { G=ok; break; }; sleep 5; done
+  [ "$G" = ok ] || die "live https://heuremen.com/heuremen-findings.pdf is not the local file"
+fi
 echo "heuremen.com: live PDF matches Zenodo md5, RESEARCH card present"; status 1 "verified $HN"

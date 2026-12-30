@@ -16,6 +16,21 @@ import heuremen_kit as K
 OFF = '--offline' in sys.argv; PUB = '--publish' in sys.argv
 HUB = os.path.join(H, 'data', 'raw', 'hub'); ENS = os.path.join(HUB, 'model-output', 'FluSight-ensemble'); BASE = os.path.join(HUB, 'model-output', 'FluSight-baseline')
 TS = os.path.join(HUB, 'target-data', 'time-series.csv'); SNAP = os.path.join(HUB, 'target-data', 'target-hospital-admissions.csv')
+# 23 Dec 2026: the hub replaced time-series.csv with time-series.parquet (hub commit 6219d884, 16 Dec). The rider ran blind until the
+# csv vanished on 23 Dec. Fix: when the csv is gone, convert the parquet with qvenv's pyarrow into a csv kept OUTSIDE the hub checkout,
+# remade whenever the parquet is newer. If neither file exists, or the convert fails, the rider stops loudly (no silent empty read).
+_TSP = os.path.join(HUB, 'target-data', 'time-series.parquet')
+if not os.path.exists(TS) and os.path.exists(_TSP):
+    _TSC = os.path.join(H, 'data', 'raw', 'time-series_from_parquet.csv')
+    if not os.path.exists(_TSC) or os.path.getmtime(_TSC) < os.path.getmtime(_TSP):
+        import subprocess
+        _r = subprocess.run([os.path.expanduser('~/forge/qvenv/bin/python'), '-I', '-c',
+            'import sys, pyarrow.parquet as pq, pyarrow.csv as pc; pc.write_csv(pq.read_table(sys.argv[1]), sys.argv[2])', _TSP, _TSC + '.tmp'],
+            capture_output=True, text=True, timeout=600)
+        if _r.returncode != 0: sys.exit('flu_tick: parquet convert failed: ' + _r.stderr[-400:])
+        os.replace(_TSC + '.tmp', _TSC)
+    TS = _TSC
+if not os.path.exists(TS): sys.exit('flu_tick: no time-series.csv or .parquet in the hub target-data: ' + TS)
 TARGET = 'wk inc flu hosp'; HORIZONS = (0, 1, 2, 3)
 QS = ('0.01', '0.025', '0.05', '0.1', '0.15', '0.2', '0.25', '0.3', '0.35', '0.4', '0.45', '0.5', '0.55', '0.6', '0.65', '0.7', '0.75', '0.8', '0.85', '0.9', '0.95', '0.975', '0.99')
 LEVELS = {'50': ('0.25', '0.75', 0.50), '95': ('0.025', '0.975', 0.95)}

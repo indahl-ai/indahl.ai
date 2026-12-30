@@ -10,15 +10,15 @@ This kit recomputes the WEIGHTS headline number and its outcome label with the d
 python3 run.py --check
 ```
 
-Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `bdce6e899a3da067e02c2e04eb54cf694c04b3982f864df23a413e306f551fbc`.
+Needs Python 3.9 or later and nothing else. It prints one line of JSON and checks it against expected.json. The line it must print has sha256 `a331f96c1cd35b2b57e19f38909837c9870f5a4797402155a26a620b3f1415ef`.
 
 ## What it reproduces
 
-The headline as the live feed https://indahl.ai/weights/live.json served it at the feed stamp 09 Dec 21:52, read by us at 2026-12-09T22:49:49Z. The feed bytes had sha256 `fbd5885a754c0a8110d80fe50dc43e9e7718cdad50a848e2fae0177c5c54a34d`.
+The headline as the live feed https://indahl.ai/weights/live.json served it at the feed stamp 30 Dec 13:52, read by us at 2026-12-30T15:49:57Z. The feed bytes had sha256 `68bf287beb2e47357fc7195c288cf70ef3a62555c9828877f39c8a2e1b0b9f80`.
 
-- number: 44 of 1,234
-- value: 0.0357
-- interval: 0.0267 to 0.0475
+- number: 66 of 1,371
+- value: 0.0481
+- interval: 0.038 to 0.0608
 - outcome: CONSISTENT
 
 The live page can move inside the interval between releases. Each move outside it, or a change of label, gets a new row in the indahl.ai ledger, and a release is refused until this kit reproduces the number that row covers. The headline fields are the ones the ledger reads (`kit.json`, headline).
@@ -41,7 +41,7 @@ As the WEIGHTS data pack lists them. Credit each source when using its values.
 
 | File | Bytes | sha256 |
 |---|---|---|
-| data/repos.json | 4,561,862 | `4377cdd1aa98258e7b914a2e51e37a406d608f5ff6cd536ec9065dc298972c55` |
+| data/repos.json | 6,656,182 | `5829fb3b8ae3423ba6de47167001af468d2f250c5e5c195a3af3635ef01803cd` |
 
 ## Code
 

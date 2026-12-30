@@ -93,7 +93,10 @@ def main():
             # unchanged stamp the earlier version was overwritten. A second version of one stamp now goes to its own file, named by the stamp, '~', the read
             # time and the first eight characters of its hash, so sorted file names stay in time order.
             if os.path.exists(fn): fn = os.path.join(sd, f'{base}~{int(now)}_{h[:8]}.json.gz')
-            with gzip.open(fn, 'wt') as f: f.write(json.dumps(p, default=str))
+            # 24 Dec 2026: written under a name no reader globs, then moved into place. A reader taking the newest record got an empty one mid-write (LL64's rerun, 19:09).
+            part = os.path.join(sd, '.%s.%d.part' % (os.path.basename(fn), os.getpid()))
+            with gzip.open(part, 'wt') as f: f.write(json.dumps(p, default=str))
+            os.replace(part, fn)
             s = stats(p); changes.write(json.dumps(dict(at=now, backend=n, stamp=stamp, hash=h, values_changed=vchanged, file=os.path.basename(fn), **s)) + '\n'); st = dict(hash=h, vh=vh, stamp=stamp, **s)
         st['last_read'] = now; st['source'] = src; state[n] = st
     json.dump(state, open(state_f, 'w'), indent=1); polls.close(); changes.close()

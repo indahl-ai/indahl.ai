@@ -14,16 +14,16 @@
  "desk": "weights",
  "inputs": [
   {
-   "bytes": 4561862,
+   "bytes": 6656182,
    "gzip_added": true,
-   "modified": "2026-12-09T22:05:44Z",
+   "modified": "2026-12-30T14:06:59Z",
    "path": "data/repos.json",
-   "sha256": "4377cdd1aa98258e7b914a2e51e37a406d608f5ff6cd536ec9065dc298972c55",
+   "sha256": "5829fb3b8ae3423ba6de47167001af468d2f250c5e5c195a3af3635ef01803cd",
    "stored": "data/repos.json.gz",
-   "stored_sha256": "eced6e652ce58752eb0712a281e2c6f5151b4b82f6256441345503aee358f0f6"
+   "stored_sha256": "4a10cf948dd4c742a4d15187a0dda68c3f81c5ab5a581a96c4d163b9f28e8a24"
   }
  ],
- "made": "2026-12-09T22:49:49Z",
+ "made": "2026-12-30T15:49:57Z",
  "mode": "fetch",
  "name": "WEIGHTS",
  "reference": [

@@ -29,6 +29,10 @@ s = sub.add_parser('status'); s.add_argument('id')
 a = ap.parse_args()
 if not TOK: sys.exit('ZENODO_TOKEN is not set')
 if a.cmd == 'draft':
+    import private_scan
+    if not private_scan.IDS: sys.exit('REFUSED: private_scan could not read our account number')
+    n, bad = private_scan.check(list(a.files) + [a.description_file])
+    if bad or not n: [print('PRIVATE', *b, file=sys.stderr) for b in bad[:40]]; sys.exit('REFUSED: %d private hits in the files or their names' % len(bad))
     dep = call('POST', API + '/deposit/depositions', {})
     for f in a.files:
         call('PUT', dep['links']['bucket'] + '/' + os.path.basename(f), raw=open(f, 'rb').read(), ctype='application/octet-stream'); print('uploaded', os.path.basename(f))

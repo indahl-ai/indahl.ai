@@ -4,22 +4,32 @@ Cause it guards: 24 jobs from 30 Oct have two result files, res_<job>.json and i
 Anything that globbed res_*.json counted those jobs twice (F157 printed "2,909 checks" for 2,885 distinct jobs, 17 Dec). Two failed known-good runs
 were also in the file count but not in the printed readings (the 312 gap: 2 x 156).
 Rules: one check per job_id, the correction REPLACES the base file, known_good must be 'passed' to count (failed ones are listed apart).
+A reader that keeps its own loop wraps its file list in one_per_job(); qia_cal/test_one_per_job.py fails on one that does not (22 Dec).
   python3 checks_loader.py            print the counts and the all-weeks / last-week shares
   python3 checks_loader.py --selftest plant duplicates in a temp folder and prove they collapse, then verify the live folder (exit 1 on failure)
   python3 checks_loader.py --consumers list code that still globs res_*.json without this loader (report only)
 Standard library only. Import: from checks_loader import load_checks, summary"""
 import json, os, sys, glob, re, tempfile, shutil
 H = os.path.dirname(os.path.abspath(__file__)); DATA = os.path.join(H, 'data')
+def one_per_job(paths):
+    """A reader's own list of res_*.json paths -> the same list, same order, one file per job id: the Note 3 correction replaces the job's
+    first reading. Any other repeat of a job id stops the run. Every reader that lists the result files passes the list through here
+    (qia_cal/test_one_per_job.py fails on one that does not)."""
+    keep = {}                                   # job id -> (path, is the correction)
+    for p in paths:
+        with open(p) as f: d = json.load(f)
+        jid, corr = d['job_id'], bool(d.get('corrects_results')) or os.path.basename(p)[:-5].endswith('n3')
+        if jid in keep and corr == keep[jid][1]: raise SystemExit('two %s files for job %s: %s and %s' % ('corrected' if corr else 'base', jid, keep[jid][0], p))
+        if jid not in keep or corr: keep[jid] = (p, corr)
+    kept = {p for p, _ in keep.values()}
+    return [p for p in paths if p in kept]
 def load_checks(data=DATA, passed_only=True):
     """-> (checks, failed): checks = one dict per job_id (the n3 correction in place of its base file, key 'file'), failed = known-good failures."""
-    by = {}
-    for f in sorted(glob.glob(os.path.join(data, 'res_*.json'))):
-        d = json.load(open(f)); jid = d['job_id']; corr = bool(d.get('corrects_results')) or os.path.basename(f)[:-5].endswith('n3')
-        d['file'] = os.path.basename(f)
-        if jid in by and not corr and by[jid].get('corrects_results'): continue   # keep the correction
-        if jid in by and not corr and not by[jid].get('corrects_results'): raise SystemExit('two base files for job %s: %s and %s' % (jid, by[jid]['file'], f))
-        by[jid] = d
-    allc = list(by.values()); failed = [d for d in allc if d.get('known_good') != 'passed']
+    allc = []
+    for f in one_per_job(sorted(glob.glob(os.path.join(data, 'res_*.json')))):
+        with open(f) as fh: d = json.load(fh)
+        d['file'] = os.path.basename(f); allc.append(d)
+    failed = [d for d in allc if d.get('known_good') != 'passed']
     ok = [d for d in allc if d.get('known_good') == 'passed'] if passed_only else allc
     assert len({d['job_id'] for d in ok}) == len(ok), 'duplicate job_id survived'
     return ok, failed

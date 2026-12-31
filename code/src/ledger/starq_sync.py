@@ -4,6 +4,7 @@ The owner, 30 Dec
   python3 ledger/starq_sync.py           refill heuremen.org/starq and heuremen.com/starq from heuremen.org/findings.html (files only, no deploy)
   python3 ledger/starq_sync.py --check   exit 1 if either copy differs from the page (deploy_heuremen_org.sh runs this)"""
 import re,json,html,sys,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from finding_rows import rows as as_rows
 B=os.path.expanduser('~/forge/'); PG=B+'heuremen.org/findings.html'; SQ=[B+'heuremen.org/starq/index.html',B+'cloudflare-workers/heuremen-home/public/starq/index.html']
 pg=open(PG,encoding='utf8').read(); st=open(SQ[0],encoding='utf8').read(); J=json.JSONDecoder()
 SUP=str.maketrans('0123456789−-','⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁻')
@@ -15,10 +16,13 @@ def block(name):
 # findings
 heads=[(m.start(),T(m[2]),T(m[3])) for m in re.finditer(r'<h2 id="([^"]+)">(\d+\. .*?)</h2><p class="say">(.*?)</p>',pg,re.S)]
 assert len(heads)==8,len(heads)
-F=[]
+F=[]; loose=[]
 for m in re.finditer(r'<div class="f" id="f-([0-9a-f]+)"><div class="n">([\d.]+)</div><div><h3>(.*?)</h3>(.*?)</div></div>',pg,re.S):
-    b=m[4]; sh=re.search(r'<p class="shows">(.*?)</p>',b,re.S); so=re.search(r'<p class="src">(.*?)</p>',b,re.S)
-    ev=' '.join(T(x) for x in re.findall(r'<p>(.*?)</p>',b,re.S)); src=T(so[1]); assert sh and so and ev,m[2]
+    b=as_rows(m[4]); sh=re.search(r'<p class="shows">(.*?)</p>',b,re.S); so=re.search(r'<p class="src">(.*?)</p>',b,re.S)
+    ev=''; was=''   # 31 Dec 2026: a table's rows are carried too, each on its own line. Anything else in a finding that is not carried is named at the end
+    for r,x in re.findall(r'<p( data-row)?>(.*?)</p>',b,re.S): ev+=('\n' if r or was else ' ')*bool(ev)+T(x); was=r
+    x=T(re.sub(r'<p(?: data-row| class="shows"| class="src")?>.*?</p>',' ',b,flags=re.S)); loose+=[m[2]+' "'+x[:90]+'"']*bool(x)
+    src=T(so[1]); assert sh and so and ev,m[2]
     F.append(dict(id=m[1],n=m[2],section=[h[1] for h in heads if h[0]<m.start()][-1],claim=T(m[3]),evidence=ev,shows=T(sh[1]),source=src,links=re.findall(r'href="([^"]+)"',so[1]),ours=src.lower().find('our data')>=0))
 assert len(F)==pg.count('<div class="f" id="f-') and len({f['id'] for f in F})==len(F)
 # equation terms, in the page's order; keys are what the map prints on each box
@@ -41,6 +45,7 @@ J1='\n'.join; L['theory']=[P[c[0]]]+[J1(P[a:b]) for a,b in zip(c[1:],c[2:]+[len(
 squash=lambda s:re.sub(r'\s+','',s); body=ip[ip.index('</h2>')+5:]; left=[T(x) for x in re.split(r'</(?:p|li|td|th|h[1-6]|div|figcaption)>',body)]; have=squash(''.join(L['theory']))
 left=[x for x in left if x and squash(x) not in have]
 note=' | note: StarQ does not carry '+str(len(left))+' piece(s) of the Interpretation section: '+'; '.join('"'+x[:90]+'"' for x in left) if left else ''
+note+=' | note: StarQ does not carry some words of '+str(len(loose))+' finding(s): '+'; '.join(loose) if loose else ''
 for lst in (L['old_layers'],L1['layers']):
     for o in lst:
         if o['id']=='SQ-4': o['name']='the light stays in its patch'; o['says']='One light turns seats all over its own patch of eight, and mostly not past it. More light close by could explain part of that. Which light and which seat decide who turns, and the one next door is the quiet one.'
@@ -59,6 +64,8 @@ for a,b in (("const tc=nar?4:8,","const tc=nar?4:5,"),
  ("const lt='our interpretation: '+T.word;","const lt=TL;"),
  ("esc((LJ.link||'').replace('ID',tm.fid))+'\">Finding</a>'","esc((LJ.link||'').replace(tm.fid==='mass'?'f-ID':'ID',tm.fid))+'\">'+(tm.fid==='mass'?'Math':'Finding')+'</a>'")):
     if b not in out: assert out.count(a)==1,(out.count(a),a); out=out.replace(a,b)
+a,b="'</b><br>'+esc(f.evidence)+'<br>'","'</b><br>'+f.evidence.split('\\n').map(esc).join('<br>')+'<br>'"   # the panel starts a new line at each table row; put in once a finding holds a table
+if any('\n' in f['evidence'] for f in F) and b not in out: assert out.count(a)==1,(out.count(a),a); out=out.replace(a,b)
 bad=[p for p in SQ if open(p,encoding='utf8').read()!=out]
 if '--check' in sys.argv:
     print('starq matches the findings page'+note if not bad else 'STARQ DIFFERS FROM THE FINDINGS PAGE: run python3 ledger/starq_sync.py, look at it, deploy both ('+', '.join(bad)+')'); sys.exit(bool(bad))

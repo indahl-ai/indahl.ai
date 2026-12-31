@@ -18,12 +18,14 @@ def call(method, url, data=None, raw=None, ctype='application/json'):
     h = {'Authorization': 'Bearer ' + TOK}
     body = raw if raw is not None else (json.dumps(data).encode() if data is not None else None)
     if body is not None: h['Content-Type'] = ctype
+    if hasattr(body, 'fileno'): h['Content-Length'] = str(os.fstat(body.fileno()).st_size)   # 31 Dec 2026: a file goes up block by block, so the 600 s limit is per block. Sent as one lump, a 1.25 GB file hit it
     try: return json.load(urllib.request.urlopen(urllib.request.Request(url, data=body, method=method, headers=h), timeout=600))
     except urllib.error.HTTPError as e:
         print('HTTP', e.code, e.read()[:600].decode('utf8', 'ignore'), file=sys.stderr); sys.exit(1)
 ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd')
 d = sub.add_parser('draft'); d.add_argument('--title', required=True); d.add_argument('--description-file', required=True); d.add_argument('--files', nargs='+', required=True)
 d.add_argument('--license', default='cc-by-4.0'); d.add_argument('--type', default='dataset'); d.add_argument('--keywords', default=''); d.add_argument('--version', default='1.0.0'); d.add_argument('--related', default='https://indahl.ai'); d.add_argument('--publication-type', default='')
+d.add_argument('--into', default='', help='an unpublished draft of ours to finish, by id, in place of a new one')
 p = sub.add_parser('publish'); p.add_argument('id'); p.add_argument('--yes-publish', action='store_true')
 s = sub.add_parser('status'); s.add_argument('id')
 a = ap.parse_args()
@@ -33,9 +35,12 @@ if a.cmd == 'draft':
     if not private_scan.IDS: sys.exit('REFUSED: private_scan could not read our account number')
     n, bad = private_scan.check(list(a.files) + [a.description_file])
     if bad or not n: [print('PRIVATE', *b, file=sys.stderr) for b in bad[:40]]; sys.exit('REFUSED: %d private hits in the files or their names' % len(bad))
-    dep = call('POST', API + '/deposit/depositions', {})
+    dep = call('GET', API + '/deposit/depositions/' + a.into) if a.into else call('POST', API + '/deposit/depositions', {})
+    if dep.get('submitted'): sys.exit('REFUSED: %s is already published' % dep['id'])
+    print('draft', dep['id'], 'private, uploading', flush=True)
     for f in a.files:
-        call('PUT', dep['links']['bucket'] + '/' + os.path.basename(f), raw=open(f, 'rb').read(), ctype='application/octet-stream'); print('uploaded', os.path.basename(f))
+        with open(f, 'rb') as fh: up = call('PUT', dep['links']['bucket'] + '/' + os.path.basename(f), raw=fh, ctype='application/octet-stream')
+        print('uploaded', os.path.basename(f), up.get('checksum'), flush=True)
     md = dict(title=a.title, upload_type=a.type, description=open(a.description_file).read(), creators=[{'name': 'Indahl, the owner', 'affiliation': 'Heuremen LLC'}, {'name': 'the operator's, 'affiliation': 'Heuremen LLC'}],
               access_right='open', license=a.license, version=a.version, language='eng', keywords=[k for k in a.keywords.split(',') if k],
               related_identifiers=[{'identifier': a.related, 'relation': 'isDocumentedBy', 'resource_type': 'other', 'scheme': 'url'}])

@@ -17,6 +17,7 @@ import hashlib, json, os, sys, urllib.request
 PAPERS = {'23169755': 'idle', '23843467': 'kick'}
 NOT_PAPERS = {'24164029': 'The Heuremen Standard (the ruler itself, technical note, its own 2.x process)'}
 ROOT = os.path.expanduser('~/forge/papers')
+ALLOW = os.path.expanduser('~/forge/ledger/ZENODO_ALLOW.json')
 NEED = ('checklist', 'parity', 'two_seed', 'printed_map', 'counting', 'sources')
 
 def _sha(p): return hashlib.sha256(open(os.path.expanduser(p), 'rb').read()).hexdigest()
@@ -76,9 +77,14 @@ def check(method, url, token):
     m = re.search(r'/deposit/depositions/(\d+)/actions/publish\b', url or '')
     if not m or str(method).upper() != 'POST': return
     hold = os.path.expanduser('~/forge/ledger/ZENODO_HOLD.txt')      # 30 Dec 2026, the owner: nothing publishes while this file exists
-    if os.path.exists(hold): raise SystemExit('REFUSED (Zenodo hold): ' + open(hold).read().strip())
-    did = int(m.group(1)); api = url[:url.index('/deposit/depositions/')]
+    did = int(m.group(1)); api = url[:url.index('/deposit/depositions/')]; ok = None
+    if os.path.exists(hold):      # 30 Dec 2026: the owner let one record through and left the hold on. ZENODO_ALLOW.json names the draft, its exact files and their words; anything else is refused
+        ok = next((x for x in json.load(open(ALLOW)) if x.get('draft_id') == did and x.get('word') and x.get('files')), None) if os.path.exists(ALLOW) else None
+        if not ok: raise SystemExit('REFUSED (Zenodo hold): draft %d is not in ledger/ZENODO_ALLOW.json. ' % did + open(hold).read().strip())
     dep = json.loads(urllib.request.urlopen(urllib.request.Request(f'{api}/deposit/depositions/{did}', headers={'Authorization': 'Bearer ' + token}), timeout=60).read())
+    if ok:
+        have = {f.get('filename'): str(f.get('checksum', '')).replace('md5:', '') for f in dep.get('files', [])}
+        if have != ok['files']: raise SystemExit('REFUSED (Zenodo hold): draft %d holds %s, and what was allowed is %s' % (did, have, ok['files']))
     concept = str(dep.get('conceptrecid'))
     is_paper = concept in PAPERS or (concept not in NOT_PAPERS and any(f.get('filename', '').lower().endswith('.pdf') for f in dep.get('files', [])))
     if not is_paper: return

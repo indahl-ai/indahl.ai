@@ -4,6 +4,7 @@ Our superseded Zenodo versions and the version that replaces each. Every live pa
 When a new Zenodo version is published, add its predecessor here the same day."""
 import urllib.request
 SUPERSEDED = {
+    '25819501': '25820379',   # Heuremen Findings: the hotsheet, version 2 (30 Dec 2026). Pages link the all-versions DOI 25819500, which always opens the newest
     '23843468': '24879355',   # kick paper (A Readout's Kick Is a Turn): v1 had a placeholder description and no PDF; v2 has both
 }
 PAGES = ['https://heuremen.com', 'https://heuremen.org', 'https://heuremen.org/darkwave', 'https://indahl.ai', 'https://indahl.ai/darkwave',

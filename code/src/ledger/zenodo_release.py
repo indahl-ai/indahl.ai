@@ -23,7 +23,7 @@ def call(method, url, data=None, raw=None, ctype='application/json'):
         print('HTTP', e.code, e.read()[:600].decode('utf8', 'ignore'), file=sys.stderr); sys.exit(1)
 ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd')
 d = sub.add_parser('draft'); d.add_argument('--title', required=True); d.add_argument('--description-file', required=True); d.add_argument('--files', nargs='+', required=True)
-d.add_argument('--license', default='cc-by-4.0'); d.add_argument('--type', default='dataset'); d.add_argument('--keywords', default=''); d.add_argument('--version', default='1.0.0'); d.add_argument('--related', default='https://indahl.ai')
+d.add_argument('--license', default='cc-by-4.0'); d.add_argument('--type', default='dataset'); d.add_argument('--keywords', default=''); d.add_argument('--version', default='1.0.0'); d.add_argument('--related', default='https://indahl.ai'); d.add_argument('--publication-type', default='')
 p = sub.add_parser('publish'); p.add_argument('id'); p.add_argument('--yes-publish', action='store_true')
 s = sub.add_parser('status'); s.add_argument('id')
 a = ap.parse_args()
@@ -39,6 +39,7 @@ if a.cmd == 'draft':
     md = dict(title=a.title, upload_type=a.type, description=open(a.description_file).read(), creators=[{'name': 'Indahl, the owner', 'affiliation': 'Heuremen LLC'}, {'name': 'the operator's, 'affiliation': 'Heuremen LLC'}],
               access_right='open', license=a.license, version=a.version, language='eng', keywords=[k for k in a.keywords.split(',') if k],
               related_identifiers=[{'identifier': a.related, 'relation': 'isDocumentedBy', 'resource_type': 'other', 'scheme': 'url'}])
+    if a.type == 'publication': md['publication_type'] = a.publication_type or 'report'      # Zenodo refuses a publication without one
     call('PUT', API + '/deposit/depositions/%d' % dep['id'], {'metadata': md})
     print('DRAFT', dep['id'], 'https://zenodo.org/deposit/%d' % dep['id'], '(private, not published)')
 elif a.cmd == 'publish':

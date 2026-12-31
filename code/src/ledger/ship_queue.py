@@ -204,12 +204,17 @@ def run():
                 rows = load(); stale = [r for r in rows if r.get('status') == 'running']
                 for r in stale: r['status'] = 'pending'
                 if stale: save(rows)
+            _told = ''
             while True:
                 hold_for_clock()
                 # 22 Dec 2026: any active ledger/*HOLD* (holds.py) stops the runner before it takes a request; requests wait in line, nothing ships.
                 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from holds import active_holds as _ah
-                _hh = _ah()
-                if _hh: print('%s ship_queue: held by %s; requests wait in line' % (ts(), ', '.join('ledger/' + n for n, _, _ in _hh)), flush=True); break
+                _hh = [h for h in _ah() if h[0] != 'ZENODO_HOLD.txt']   # 30 Dec 2026, the owner's "yes" to shipping indahl.ai with the Zenodo step off: this hold is about Zenodo alone, so ship.sh skips step 7e while it stands and the site still ships
+                if _hh:   # 30 Dec 2026: a held runner with a request in line looped with no pause (99% CPU, 397,000 log lines in a day). It now says so once and looks again every 30 s. What a hold stops has not changed.
+                    if not pending(): break
+                    _w = ', '.join('ledger/' + n for n, _, _ in _hh)
+                    if _w != _told: print('%s ship_queue: held by %s; requests wait in line' % (ts(), _w), flush=True); _told = _w
+                    time.sleep(30); continue
                 reqs = take()
                 if not reqs: break
                 labels = []

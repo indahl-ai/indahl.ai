@@ -13,6 +13,8 @@ status() { [ $CHECK = 1 ] || python3 -c 'import json,sys,time; json.dump({"at":t
 die() { echo "HEUREMEN.ORG DEPLOY FAILED: $*"; status 0 "$*"; exit 1; }
 cd "$R" || die "no heuremen.org folder"
 # 30 Dec 2026: a run file that got renamed is taken out of the site in the same release. Only under runs/, and only a file the site repo already tracks.
+# 31 Dec 2026: two sessions shipped the findings page minutes apart, and one build wiped the other's note. The page now goes out one way only.
+case " $* " in *" findings.html "*|*" runs/"*) [ $CHECK = 1 ] || [ -n "${FINDINGS_SHIP:-}" ] || die "the findings page ships only through the shipping desk. Put your change in with papers/findings/ship_desk/desk.py put";; esac
 KEEP=(); OUT=(); for f in "$@"; do if [ ! -e "$f" ] && [[ "$f" == runs/* ]] && git ls-files --error-unmatch -- "$f" >/dev/null 2>&1; then OUT+=("$f"); echo "to be taken out: $f"; else KEEP+=("$f"); fi; done; set -- "${KEEP[@]}"
 for f in "$@"; do [ -f "$f" ] || die "no file $f"; case "$f" in *.html|*.xml|*.pdf|*.txt|*.text|*.png) ;; runs/*.py|runs/*.json|runs/*.npz|runs/daily/*.zip|runs/raw/*.zip) ;; experiments/*/*.json|experiments/*/*.npz) XD=1 ;; *) die "not a page file: $f";; esac; done
 # 30 Dec 2026: a data file in experiments/ goes out only if every posted one matches our own run files (the three-box page had carried a cancelled job's files).

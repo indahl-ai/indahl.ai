@@ -34,8 +34,13 @@ PARTS={'1':['EMP','q (light)'],'2':['F (time)'],'3':['charges × volts'],'4':['l
 L['sections']=[dict(section=h[1],says=h[2],count=sum(f['section']==h[1] for f in F),first=h[1][0],equation_parts=PARTS[h[1][0]]) for h in heads]
 ip=pg[pg.index('<h2 id="int">'):]; ip=ip[:ip.index('<h2',5)] if '<h2' in ip[5:] else ip
 P=[T(x) for x in re.findall(r'<p(?: class="src")?>(.*?)</p>',ip,re.S)]
-at=lambda s:[p for p in P if p.startswith(s)][0]
-L['theory']=[at('▲ Build.'),at('▼ Split.'),at('This is our interpretation'),at('The standard account')+' '+at('Andersen and others'),at('Nothing we have run')+' '+at('If no part of the turn flips')]
+# 31 Dec 2026: the whole section is carried. Each piece runs from its opening words to the next piece's, one paragraph to a line. What sits between Build and Split is the sixth piece. (Before, seven paragraphs were picked by name and a new one was skipped without a word.)
+at=lambda s:[i for i,p in enumerate(P) if p.startswith(s)][0]
+c=[at(s) for s in ('▲ Build.','▼ Split.','This is our interpretation','The standard account','Nothing we have run')]; assert c==sorted(c),c
+J1='\n'.join; L['theory']=[P[c[0]]]+[J1(P[a:b]) for a,b in zip(c[1:],c[2:]+[len(P)])]+([J1(P[c[0]+1:c[1]])] if c[1]>c[0]+1 else [])
+squash=lambda s:re.sub(r'\s+','',s); body=ip[ip.index('</h2>')+5:]; left=[T(x) for x in re.split(r'</(?:p|li|td|th|h[1-6]|div|figcaption)>',body)]; have=squash(''.join(L['theory']))
+left=[x for x in left if x and squash(x) not in have]
+note=' | note: StarQ does not carry '+str(len(left))+' piece(s) of the Interpretation section: '+'; '.join('"'+x[:90]+'"' for x in left) if left else ''
 for lst in (L['old_layers'],L1['layers']):
     for o in lst:
         if o['id']=='SQ-4': o['name']='the light stays in its patch'; o['says']='One light turns seats all over its own patch of eight, and mostly not past it. More light close by could explain part of that. Which light and which seat decide who turns, and the one next door is the quiet one.'
@@ -45,7 +50,10 @@ out=st
 for i,j,v in sorted([(i1,j1,L),(i2,j2,F),(i3,j3,L1)],reverse=True): out=out[:i]+d(v)+out[j:]
 # drawing code: ten terms in two rows, five theory spots, the mass term's link. Each swap runs once and is skipped after.
 for a,b in (("const tc=nar?4:8,","const tc=nar?4:5,"),
- ("{x:X0,y:L.testY,w:1400,word:'test'}]","{x:X0,y:L.testY,w:1700,word:'prediction'},{x:X0+1850,y:L.testY,w:1700,label:'the standard account'},{x:X0+3700,y:L.testY,w:1700,label:'the test that would tell them apart'}]"),
+ ("{x:X0,y:L.testY,w:1400,word:'test'}]","{x:X0,y:L.testY,w:1700,word:'prediction'},{x:X0+1850,y:L.testY,w:1700,label:'the standard account'},{x:X0+3700,y:L.testY,w:1700,label:'the test that would tell them apart'}"),
+ ("label:'the test that would tell them apart'}]","label:'the test that would tell them apart'},{x:-2600,y:OLD.pic?2100:-600,w:1300,word:'clockbonds'}]"),
+ ("'+TL+'</b><br>'+esc(p);","'+TL+'</b><br>'+p.split('\\n').map(esc).join('<br><br>');"),
+ ("const ls=wrapPx(p,bp,T.w*view.s,false);","const ls=p.split('\\n').flatMap((q,n)=>(n?['']:[]).concat(wrapPx(q,bp,T.w*view.s,false)));"),
  ("L.terms=BAL.map((b,i)=>({t:b.t,","L.terms=BAL.map((b,i)=>({t:(i&&i%tc===0?b.op+' ':'')+b.t,"),  # a sign at a row's start is written in the box, or a phone loses the equals sign
  ("const ph='<b>our interpretation: '+T.word+'</b>","const TL=T.label||'our interpretation: '+T.word;const ph='<b>'+TL+'</b>"),
  ("const lt='our interpretation: '+T.word;","const lt=TL;"),
@@ -53,6 +61,6 @@ for a,b in (("const tc=nar?4:8,","const tc=nar?4:5,"),
     if b not in out: assert out.count(a)==1,(out.count(a),a); out=out.replace(a,b)
 bad=[p for p in SQ if open(p,encoding='utf8').read()!=out]
 if '--check' in sys.argv:
-    print('starq matches the findings page' if not bad else 'STARQ DIFFERS FROM THE FINDINGS PAGE: run python3 ledger/starq_sync.py, look at it, deploy both ('+', '.join(bad)+')'); sys.exit(bool(bad))
+    print('starq matches the findings page'+note if not bad else 'STARQ DIFFERS FROM THE FINDINGS PAGE: run python3 ledger/starq_sync.py, look at it, deploy both ('+', '.join(bad)+')'); sys.exit(bool(bad))
 for p in bad: open(p,'w',encoding='utf8').write(out)
-print(len(F),'findings;',[s['count'] for s in L['sections']],'; wrote',len(bad),'file(s)')
+print(len(F),'findings;',[s['count'] for s in L['sections']],'; wrote',len(bad),'file(s)'+note)

@@ -16,10 +16,12 @@ cd "$R" || die "no heuremen.org folder"
 # 31 Dec 2026: two sessions shipped the findings page minutes apart, and one build wiped the other's note. The page now goes out one way only.
 case " $* " in *" findings.html "*|*" runs/"*) [ $CHECK = 1 ] || [ -n "${FINDINGS_SHIP:-}" ] || die "the findings page ships only through the shipping desk. Put your change in with papers/findings/ship_desk/desk.py put";; esac
 KEEP=(); OUT=(); for f in "$@"; do if [ ! -e "$f" ] && [[ "$f" == runs/* ]] && git ls-files --error-unmatch -- "$f" >/dev/null 2>&1; then OUT+=("$f"); echo "to be taken out: $f"; else KEEP+=("$f"); fi; done; set -- "${KEEP[@]}"
-for f in "$@"; do [ -f "$f" ] || die "no file $f"; case "$f" in *.html|*.xml|*.pdf|*.txt|*.text|*.png) ;; runs/*.py|runs/*.json|runs/*.npz|runs/daily/*.zip|runs/raw/*.zip) ;; experiments/*/*.json|experiments/*/*.npz) XD=1 ;; *) die "not a page file: $f";; esac; done
+XP=(); for f in "$@"; do [ -f "$f" ] || die "no file $f"; case "$f" in *.html|*.xml|*.pdf|*.txt|*.text|*.png) ;; runs/*.py|runs/*.json|runs/*.npz|runs/daily/*.zip|runs/raw/*.zip) ;; experiments/*/*.json|experiments/*/*.npz) XD=1 ;; experiments/*/*.py) XP+=("$f") ;; *) die "not a page file: $f";; esac; done
 # 30 Dec 2026: a data file in experiments/ goes out only if every posted one matches our own run files (the three-box page had carried a cancelled job's files).
 [ -z "${XD:-}" ] || python3 "$B/papers/findings/posted_data_check.py" || die "a posted data file does not match ours"
 git fetch -q origin || die "git fetch failed"; [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || die "local main is not origin/main"
+# 31 Dec 2026: 26 posted scripts named our own folders and could not be corrected, because every script here was refused. One already on the site may now change, if it holds nothing private.
+[ ${#XP[@]} = 0 ] || python3 "$B/ledger/posted_scripts_check.py" "$R" "${XP[@]}" || die "a script under experiments/ may not go out"
 OTHER=$(git status --porcelain -uall | cut -c4- | grep -v -x -F -f <(printf "%s\n" "$@" ${OUT[@]+"${OUT[@]}"}) || true); [ -z "$OTHER" ] || die "other changes in the repo: $(echo $OTHER | cut -c1-200)"
 python3 "$B/ledger/house_terms.py" pending "$R" "$MSG" || die "house terms"
 python3 "$R/tools/verify_hashes.py" >/dev/null || die "published hashes no longer verify"
@@ -52,9 +54,12 @@ case " $* " in *" findings.html "*) python3 "$B/papers/findings/links_check.py" 
 case " $* " in *" runs/"*) python3 "$B/papers/findings/runs_scan.py" || die "a private word in a run file";; esac
 SG=$(python3 "$B/heuremen-specbook/site_gate.py" 2>&1 || true); for f in "$@"; do echo "$SG" | grep -F "heuremen.org/$f:" && die "the page rules (site_gate.py) refuse $f"; done; echo "$SG" | tail -1
 python3 "$B/ledger/runs_private_scan.py" "$R" "$@" || die "a run file carries a private word"
+# 31 Dec 2026: ship 76 passed its dry run and then stopped at git add, over a posted script in a folder .gitignore covers. A file git already has goes in as an update; a new one there is still refused. The dry run rehearses it.
+stage(){ local D=() T=() N=() f; while [ "$1" != -- ]; do D+=("$1"); shift; done; shift; for f in "$@"; do if git ls-files --error-unmatch -- "$f" >/dev/null 2>&1; then T+=("$f"); else N+=("$f"); fi; done; [ ${#T[@]} = 0 ] || git add ${D[@]+"${D[@]}"} -u -- "${T[@]}" || return 1; [ ${#N[@]} = 0 ] || git add ${D[@]+"${D[@]}"} -- "${N[@]}" || return 1; }
+stage -n -- "$@" >/dev/null || die "git add would refuse a file"
 [ $CHECK = 1 ] && { echo "heuremen.org: gates clean, nothing pushed"; exit 0; }
 # 30 Dec 2026: run files come from our working folders, so every one is read for house words and account numbers before it goes out.
-git add -- "$@" || die "git add"
+stage -- "$@" || die "git add"
 [ ${#OUT[@]} = 0 ] || git rm -q --cached -- "${OUT[@]}" || die "git rm"
 if git diff --cached --quiet; then echo "heuremen.org: nothing new to commit"
 else git -c "user.name=Heuremen LLC" -c user.email=349448817+indahl-ai@users.noreply.github.com commit -q -m "$MSG" || { git reset -q; die "commit refused"; }; fi

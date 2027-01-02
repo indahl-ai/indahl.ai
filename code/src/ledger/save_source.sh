@@ -61,6 +61,13 @@ EOF
 !/cloudflare-workers/
 /cloudflare-workers/*
 !/cloudflare-workers/quantumplaykit/
+# 1 Jan 2027 (the Seat): the free activities, the paid activities and heuremen.com were in no repo at all.
+!/cloudflare-workers/kit-demos/
+/cloudflare-workers/kit-demos/shots/
+!/cloudflare-workers/kit-paid/
+/cloudflare-workers/kit-paid/served/
+!/cloudflare-workers/heuremen-home/
+/cloudflare-workers/heuremen-home/public/*.pdf
 !/playkit/
 /playkit/DECK*
 /playkit/CONTACT_*
@@ -91,6 +98,12 @@ fi
 # 23 Nov 2026 (the designer review #18): the qia and all scopes keep separate locks (qia.com never waits on an indahl.ai ship), so two saves can
 # meet in one repo. git's own index.lock is the guard; a step that loses that race waits and tries again instead of failing the save.
 gtry() { local o i; for i in 1 2 3 4 5; do o=$("$@" 2>&1) && { printf '%s' "$o"; return 0; }; case "$o" in *index.lock*) sleep 3;; *) printf '%s' "$o"; return 1;; esac; done; printf '%s' "$o"; return 1; }
+# 1 Jan 2027: a hand run only pushes the Play Kit, and "every source repo saved" read as if the changed files were in. This says plainly when they are not. A note, never a stop.
+qpk_note() {   # one line when Play Kit files differ from the last commit, nothing when they don't
+  local f n; f=$(git --git-dir="$QG" --work-tree="$B" status --porcelain --untracked-files=all 2>/dev/null | cut -c4-); [ -n "$f" ] || return 0
+  n=$(printf '%s\n' "$f" | wc -l | tr -d ' ')
+  echo "NOTE quantum-play-kit: NOT COMMITTED: $n Play Kit files have changed and this script did not save them ($(printf '%s\n' "$f" | sed 's#.*/##' | head -4 | paste -sd ' ' - | cut -c1-160)$([ "$n" -gt 4 ] && echo ' ...')). Only a green tools/ship.sh commits them."
+}
 save() {   # save NAME REMOTE BRANCH git-args...   (env PATHS: only these paths, for SAVE_SCOPE=qia)
   local name="$1" remote="$2" branch="$3"; shift 3; local g=(git "$@") i r out n ahead; local pa=(); [ -n "${PATHS:-}" ] && read -r -a pa <<< "$PATHS"
   for i in $(seq 1 30); do   # a ship's own commit may hold the index for a moment
@@ -130,10 +143,11 @@ else
   # wrapper) commit and push; anywhere else push only, so no other caller can sweep half-built work into HEAD.
   if [ -d "$QG" ]; then
     if [ "${QPK_SHIP_LOCKED:-}" = "1" ]; then save quantum-play-kit origin main --git-dir="$QG" --work-tree="$B"
-    else out=$(gtry git --git-dir="$QG" --work-tree="$B" push -q origin main 2>&1) && OUT+=("quantum-play-kit: push only (commits come from ship.sh)") || { OUT+=("quantum-play-kit: push failed: $(echo "$out" | head -1)"); BAD=1; }; fi
+    else out=$(gtry git --git-dir="$QG" --work-tree="$B" push -q origin main 2>&1) && OUT+=("quantum-play-kit: push only (commits come from ship.sh)") || { OUT+=("quantum-play-kit: push failed: $(echo "$out" | head -1)"); BAD=1; }; QPKN=$(qpk_note); fi
   fi
 fi
 
 for o in "${OUT[@]}"; do echo "  save_source $o"; done
 [ $BAD = 0 ] && echo "save_source: every source repo saved" || echo "save_source: FAILED (see the lines above)"
+[ -z "${QPKN:-}" ] || echo "  save_source $QPKN"   # last, so it is the line a reader sees
 exit $BAD
